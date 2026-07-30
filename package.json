@@ -21,6 +21,7 @@
     "@maplibre/maplibre-gl-leaflet": "0.1.4",
     "@react-leaflet/core": "^2.1.0",
     "@turf/turf": "^6.5.0",
+    "@babel/runtime": "7.29.7",
     "@uppy/compressor": "^3.1.0",
     "@uppy/core": "^5.2.0",
     "@uppy/dashboard": "^5.1.1",

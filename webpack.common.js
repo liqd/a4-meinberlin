@@ -375,11 +375,7 @@ module.exports = {
       // wrapper that does this (and still re-exports everything).
       'maplibre-gl$': path.resolve('./meinberlin/assets/js/maplibre-gl.js')
     },
-    // when using `npm link`, dependencies are resolved against the linked
-    // folder by default. This may result in dependencies being included twice.
-    // Setting `resolve.root` forces webpack to resolve all dependencies
-    // against the local directory.
-    modules: [path.resolve('./node_modules')]
+    modules: [path.resolve('./node_modules'), 'node_modules']
   },
   plugins: [
     new webpack.ProvidePlugin({

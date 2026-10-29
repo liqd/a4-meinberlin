@@ -20,14 +20,12 @@ msgstr ""
 "X-Generator: Weblate 5.4.2\n"
 
 #: adhocracy4/comments/static/comments/Comment.jsx:23
-#: adhocracy4/comments/static/comments/Comment.jsx:23
 #, javascript-format
 msgid "hide one reply"
 msgid_plural "hide %s replies"
 msgstr[0] "Antwort ausblenden"
 msgstr[1] "%s Antworten ausblenden"
 
-#: adhocracy4/comments/static/comments/Comment.jsx:25
 #: adhocracy4/comments/static/comments/Comment.jsx:25
 #, javascript-format
 msgid "view one reply"
@@ -36,17 +34,13 @@ msgstr[0] "Antwort einblenden"
 msgstr[1] "%s Antworten einblenden"
 
 #: adhocracy4/comments/static/comments/Comment.jsx:30
-#: adhocracy4/comments/static/comments/Comment.jsx:30
 msgid "Answer"
 msgstr "Antwort"
 
 #: adhocracy4/comments/static/comments/Comment.jsx:31
-#: adhocracy4/comments/static/comments/Comment.jsx:31
 msgid "Your reply here"
 msgstr "Ihre Antwort hier"
 
-#: adhocracy4/comments/static/comments/Comment.jsx:32
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:18
 #: adhocracy4/comments/static/comments/Comment.jsx:32
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:18
 msgid ""
@@ -60,13 +54,9 @@ msgstr ""
 
 #: adhocracy4/comments/static/comments/Comment.jsx:97
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:33
-#: adhocracy4/comments/static/comments/Comment.jsx:97
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:33
 msgid "Moderator"
 msgstr "Moderation"
 
-#: adhocracy4/comments/static/comments/Comment.jsx:106
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:32
 #: adhocracy4/comments/static/comments/Comment.jsx:106
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:32
 msgid "Latest edit on"
@@ -74,20 +64,14 @@ msgstr "Letzte Änderung am"
 
 #: adhocracy4/comments/static/comments/Comment.jsx:111
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:29
-#: adhocracy4/comments/static/comments/Comment.jsx:111
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:29
 msgid "Deleted by creator on"
 msgstr "Von Ersteller*in gelöscht"
 
 #: adhocracy4/comments/static/comments/Comment.jsx:113
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:30
-#: adhocracy4/comments/static/comments/Comment.jsx:113
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:30
 msgid "Deleted by moderator on"
 msgstr "Von Moderation gelöscht"
 
-#: adhocracy4/comments/static/comments/Comment.jsx:154
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:26
 #: adhocracy4/comments/static/comments/Comment.jsx:154
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:26
 msgid "Do you really want to delete this comment?"
@@ -101,26 +85,18 @@ msgstr "Möchten Sie diesen Kommentar wirklich löschen?"
 #: adhocracy4/polls/static/PollDashboard/EditPollOpenQuestion.jsx:97
 #: adhocracy4/polls/static/PollDashboard/EditPollQuestion.jsx:165
 #: adhocracy4/polls/static/PollDashboard/EditPollQuestion.jsx:170
-#: adhocracy4/comments/static/comments/Comment.jsx:155
-#: adhocracy4/comments/static/comments/CommentManageDropdown.jsx:6
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:28
-#: adhocracy4/comments_async/static/comments_async/comment_manage_dropdown.jsx:6
 msgid "Delete"
 msgstr "Löschen"
 
-#: adhocracy4/comments/static/comments/Comment.jsx:156
 #: adhocracy4/comments/static/comments/Comment.jsx:156
 msgid "Abort"
 msgstr "Abbrechen"
 
 #: adhocracy4/comments/static/comments/CommentBox.jsx:164
 #: adhocracy4/comments/static/comments/CommentEditForm.jsx:33
-#: adhocracy4/comments/static/comments/CommentBox.jsx:164
-#: adhocracy4/comments/static/comments/CommentEditForm.jsx:33
 msgid "Your comment here"
 msgstr "Ihr Kommentar hier"
 
-#: adhocracy4/comments/static/comments/CommentBox.jsx:167
 #: adhocracy4/comments/static/comments/CommentBox.jsx:167
 msgid "comment"
 msgid_plural "comments"
@@ -128,22 +104,17 @@ msgstr[0] "Kommentar"
 msgstr[1] "Kommentare"
 
 #: adhocracy4/comments/static/comments/CommentEditForm.jsx:34
-#: adhocracy4/comments/static/comments/CommentEditForm.jsx:34
 msgid "save changes"
 msgstr "Änderungen speichern"
 
-#: adhocracy4/comments/static/comments/CommentEditForm.jsx:35
 #: adhocracy4/comments/static/comments/CommentEditForm.jsx:35
 msgid "cancel"
 msgstr "Abbrechen"
 
 #: adhocracy4/comments/static/comments/CommentForm.jsx:39
-#: adhocracy4/comments/static/comments/CommentForm.jsx:39
 msgid "post"
 msgstr "Senden"
 
-#: adhocracy4/comments/static/comments/CommentForm.jsx:40
-#: adhocracy4/comments_async/static/comments_async/comment_form.jsx:18
 #: adhocracy4/comments/static/comments/CommentForm.jsx:40
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:18
 msgid "Please login to comment"
@@ -151,20 +122,14 @@ msgstr "Bitte melden Sie sich zum Kommentieren an."
 
 #: adhocracy4/comments/static/comments/CommentForm.jsx:41
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:20
-#: adhocracy4/comments/static/comments/CommentForm.jsx:41
-#: adhocracy4/comments_async/static/comments_async/comment_form.jsx:20
 msgid "The currently active phase doesn't allow to comment."
 msgstr "Die aktuell laufende Phase erlaubt keine Kommentare."
 
 #: adhocracy4/comments/static/comments/CommentForm.jsx:42
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:19
-#: adhocracy4/comments/static/comments/CommentForm.jsx:42
-#: adhocracy4/comments_async/static/comments_async/comment_form.jsx:19
 msgid "Only invited users can actively participate."
 msgstr "Nur eingeladene Nutzer*innen können sich aktiv beteiligen."
 
-#: adhocracy4/comments/static/comments/CommentManageDropdown.jsx:5
-#: adhocracy4/comments_async/static/comments_async/comment_manage_dropdown.jsx:5
 #: adhocracy4/comments/static/comments/CommentManageDropdown.jsx:5
 #: adhocracy4/comments_async/static/comments_async/comment_manage_dropdown.jsx:5
 #: meinberlin/assets/js/map_layers_dashboard.js:254
@@ -175,25 +140,19 @@ msgstr "Bearbeiten"
 
 #: adhocracy4/comments/static/comments/CommentManageDropdown.jsx:7
 #: adhocracy4/reports/static/reports/ReportModal.jsx:12
-#: adhocracy4/comments/static/comments/CommentManageDropdown.jsx:7
-#: adhocracy4/reports/static/reports/ReportModal.jsx:12
 msgid "Report"
 msgstr "Melden"
 
-#: adhocracy4/comments/static/comments/CommentManageDropdown.jsx:8
-#: adhocracy4/comments_async/static/comments_async/comment_manage_dropdown.jsx:7
 #: adhocracy4/comments/static/comments/CommentManageDropdown.jsx:8
 #: adhocracy4/comments_async/static/comments_async/comment_manage_dropdown.jsx:7
 msgid "Comment Actions"
 msgstr "Kommentaraktionen"
 
 #: adhocracy4/comments_async/static/comments_async/ai_report.jsx:6
-#: adhocracy4/comments_async/static/comments_async/ai_report.jsx:6
 msgctxt "defakts"
 msgid "The defakt AI has found evidence of disinformation."
 msgstr "Die defakt KI hat Hinweise auf Desinformation gefunden."
 
-#: adhocracy4/comments_async/static/comments_async/ai_report.jsx:7
 #: adhocracy4/comments_async/static/comments_async/ai_report.jsx:7
 msgctxt "defakts"
 msgid ""
@@ -203,7 +162,6 @@ msgstr ""
 "Defakts nutzt künstliche Intelligenz, um Inhalte anhand bestimmter "
 "sprachlicher Merkmale auf Desinformation zu überprüfen."
 
-#: adhocracy4/comments_async/static/comments_async/ai_report.jsx:8
 #: adhocracy4/comments_async/static/comments_async/ai_report.jsx:8
 msgctxt "defakts"
 msgid ""
@@ -216,7 +174,6 @@ msgstr ""
 "wird in % für jedes Merkmal angegeben."
 
 #: adhocracy4/comments_async/static/comments_async/ai_report.jsx:9
-#: adhocracy4/comments_async/static/comments_async/ai_report.jsx:9
 msgctxt "defakts"
 msgid ""
 "If you want to know more about what the characteristics mean, please visit "
@@ -228,12 +185,10 @@ msgstr ""
 "konstruktiv auf Desinformation reagieren können."
 
 #: adhocracy4/comments_async/static/comments_async/ai_report.jsx:10
-#: adhocracy4/comments_async/static/comments_async/ai_report.jsx:10
 msgctxt "defakts"
 msgid "Click to view the AI explanation for reporting this comment."
 msgstr "Klicken Sie hier, um die Erklärung der KI zu dieser Meldung anzusehen."
 
-#: adhocracy4/comments_async/static/comments_async/ai_report.jsx:11
 #: adhocracy4/comments_async/static/comments_async/ai_report.jsx:11
 msgctxt "defakts"
 msgid "Click to hide the AI explanation for reporting this comment."
@@ -242,101 +197,82 @@ msgstr ""
 "auszublenden."
 
 #: adhocracy4/comments_async/static/comments_async/ai_report.jsx:12
-#: adhocracy4/comments_async/static/comments_async/ai_report.jsx:12
 msgctxt "defakts"
 msgid "Read more"
 msgstr "Mehr lesen"
 
-#: adhocracy4/comments_async/static/comments_async/ai_report.jsx:13
 #: adhocracy4/comments_async/static/comments_async/ai_report.jsx:13
 msgctxt "defakts"
 msgid "Show less"
 msgstr "Weniger anzeigen"
 
 #: adhocracy4/comments_async/static/comments_async/ai_report.jsx:14
-#: adhocracy4/comments_async/static/comments_async/ai_report.jsx:14
 msgctxt "defakts"
 msgid "Show AI info to users"
 msgstr "Informationen zur KI anzeigen"
 
-#: adhocracy4/comments_async/static/comments_async/ai_report.jsx:15
 #: adhocracy4/comments_async/static/comments_async/ai_report.jsx:15
 msgctxt "defakts"
 msgid "Hide AI info from users"
 msgstr "Informationen zur KI ausblenden"
 
 #: adhocracy4/comments_async/static/comments_async/category_list.jsx:5
-#: adhocracy4/comments_async/static/comments_async/category_list.jsx:5
 msgid "Choose categories for your comment"
 msgstr "Wähle mindestens eine Kategorie"
 
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:19
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:19
 msgid "Share link"
 msgstr "Link teilen"
 
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:20
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:20
 msgid "Categories: "
 msgstr "Kategorien: "
 
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:21
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:21
 msgid "Entry successfully created"
 msgstr "Beitrag erstellt"
 
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:22
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:22
 msgid "Read more..."
 msgstr "Weiterlesen..."
 
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:23
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:23
 msgid "Read less"
 msgstr "Weniger anzeigen"
 
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:24
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:24
 msgid "Show moderator's feedback"
 msgstr "Feedback der Moderation anzeigen"
 
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:25
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:25
 msgid "Hide moderator's feedback"
 msgstr "Feedback der Moderation verbergen"
 
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:27
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:27
 msgid "Delete comment"
 msgstr "Kommentar löschen"
 
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:31
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:31
 msgid "Blocked by moderator"
 msgstr "Von der Moderation blockiert"
 
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:34
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:34
 msgid "hide replies"
 msgstr "Antworten ausblenden"
 
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:35
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:35
 msgctxt "verb"
 msgid "Reply"
 msgstr "Antworten"
 
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:36
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:36
 msgid "Click to view rest of comment text."
 msgstr "Klicken Sie, um den Rest des Kommentars zu sehen."
 
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:37
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:37
 msgid "Click to hide expanded text."
 msgstr "Klicken Sie, um den erweiterten Text auszublenden."
 
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:46
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:46
 #, javascript-format
 msgid "1 reply"
@@ -345,31 +281,25 @@ msgstr[0] "Eine Antwort"
 msgstr[1] "%s Antworten"
 
 #: adhocracy4/comments_async/static/comments_async/comment_box.jsx:14
-#: adhocracy4/comments_async/static/comments_async/comment_box.jsx:14
 msgid "Newest"
 msgstr "Neueste"
 
-#: adhocracy4/comments_async/static/comments_async/comment_box.jsx:15
 #: adhocracy4/comments_async/static/comments_async/comment_box.jsx:15
 msgid "Most up votes"
 msgstr "Meiste Zustimmung"
 
 #: adhocracy4/comments_async/static/comments_async/comment_box.jsx:16
-#: adhocracy4/comments_async/static/comments_async/comment_box.jsx:16
 msgid "Most down votes"
 msgstr "Meiste Ablehnung"
 
-#: adhocracy4/comments_async/static/comments_async/comment_box.jsx:17
 #: adhocracy4/comments_async/static/comments_async/comment_box.jsx:17
 msgid "Most answers"
 msgstr "Meiste Antworten"
 
 #: adhocracy4/comments_async/static/comments_async/comment_box.jsx:18
-#: adhocracy4/comments_async/static/comments_async/comment_box.jsx:18
 msgid "Last discussed"
 msgstr "Zuletzt diskutiert"
 
-#: adhocracy4/comments_async/static/comments_async/comment_box.jsx:22
 #: adhocracy4/comments_async/static/comments_async/comment_box.jsx:22
 msgid "Discussion"
 msgstr "Diskussion"
@@ -377,9 +307,7 @@ msgstr "Diskussion"
 #: adhocracy4/comments_async/static/comments_async/comment_box.jsx:40
 #: adhocracy4/comments_async/static/comments_async/comment_box.jsx:289
 #: adhocracy4/comments_async/static/comments_async/filter_category.jsx:6
-#: adhocracy4/comments_async/static/comments_async/comment_box.jsx:40
 #: adhocracy4/comments_async/static/comments_async/comment_box.jsx:293
-#: adhocracy4/comments_async/static/comments_async/filter_category.jsx:6
 #: meinberlin/react/plans/FilterNav.jsx:6
 #: meinberlin/react/plans/FilterOptions.jsx:3
 #: meinberlin/react/plans/FilterRadio.jsx:3
@@ -387,12 +315,9 @@ msgid "all"
 msgstr "Alle"
 
 #: adhocracy4/comments_async/static/comments_async/comment_box.jsx:62
-#: adhocracy4/comments_async/static/comments_async/comment_box.jsx:62
 msgid "Highlighted"
 msgstr "Hervorgehoben"
 
-#: adhocracy4/comments_async/static/comments_async/comment_control_bar.jsx:7
-#: adhocracy4/comments_async/static/comments_async/comment_filters.jsx:14
 #: adhocracy4/comments_async/static/comments_async/comment_control_bar.jsx:7
 #: adhocracy4/comments_async/static/comments_async/comment_filters.jsx:14
 #: meinberlin/react/contrib/ControlBar.jsx:13
@@ -402,8 +327,6 @@ msgstr "Mehr anzeigen"
 
 #: adhocracy4/comments_async/static/comments_async/comment_control_bar.jsx:8
 #: adhocracy4/comments_async/static/comments_async/comment_filters.jsx:15
-#: adhocracy4/comments_async/static/comments_async/comment_control_bar.jsx:8
-#: adhocracy4/comments_async/static/comments_async/comment_filters.jsx:15
 #: meinberlin/react/contrib/ControlBar.jsx:14
 #: meinberlin/react/projects/ProjectsControlBar.jsx:14
 msgid "Show less"
@@ -411,18 +334,14 @@ msgstr "Weniger anzeigen"
 
 #: adhocracy4/comments_async/static/comments_async/comment_control_bar.jsx:9
 #: adhocracy4/comments_async/static/comments_async/comment_filters.jsx:17
-#: adhocracy4/comments_async/static/comments_async/comment_control_bar.jsx:9
-#: adhocracy4/comments_async/static/comments_async/comment_filters.jsx:17
 msgid "Ordering"
 msgstr "Reihenfolge"
 
-#: adhocracy4/comments_async/static/comments_async/comment_filters.jsx:16
 #: adhocracy4/comments_async/static/comments_async/comment_filters.jsx:16
 #: meinberlin/react/contrib/ControlBar.jsx:15
 msgid "Filters"
 msgstr "Filter"
 
-#: adhocracy4/comments_async/static/comments_async/comment_filters.jsx:21
 #: adhocracy4/comments_async/static/comments_async/comment_filters.jsx:21
 msgid "entry"
 msgid_plural "entries"
@@ -430,28 +349,23 @@ msgstr[0] "Beitrag"
 msgstr[1] "Beiträge"
 
 #: adhocracy4/comments_async/static/comments_async/comment_filters.jsx:25
-#: adhocracy4/comments_async/static/comments_async/comment_filters.jsx:25
 msgid "entry found for "
 msgid_plural "entries found for "
 msgstr[0] "Beitrag gefunden zu: "
 msgstr[1] "Beiträge gefunden zu: "
 
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:11
-#: adhocracy4/comments_async/static/comments_async/comment_form.jsx:11
 msgid "Join the discussion"
 msgstr "Mitdiskutieren"
 
-#: adhocracy4/comments_async/static/comments_async/comment_form.jsx:12
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:12
 msgid "Your comment"
 msgstr "Ihr Kommentar"
 
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:13
-#: adhocracy4/comments_async/static/comments_async/comment_form.jsx:13
 msgid "Please add a comment."
 msgstr "Bitte fügen Sie einen Kommentar hinzu."
 
-#: adhocracy4/comments_async/static/comments_async/comment_form.jsx:14
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:14
 msgid "Something seems to have gone wrong, please try again."
 msgstr ""
@@ -459,17 +373,14 @@ msgstr ""
 "einmal."
 
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:15
-#: adhocracy4/comments_async/static/comments_async/comment_form.jsx:15
 msgid "Your reply"
 msgstr "Ihre Antwort"
 
-#: adhocracy4/comments_async/static/comments_async/comment_form.jsx:16
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:16
 #: meinberlin/react/livequestions/QuestionForm.jsx:10
 msgid " characters"
 msgstr " Zeichen"
 
-#: adhocracy4/comments_async/static/comments_async/comment_form.jsx:17
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:17
 #: meinberlin/react/livequestions/QuestionForm.jsx:11
 msgid "Post"
@@ -478,55 +389,43 @@ msgstr "Senden"
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:21
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:110
 #: adhocracy4/static/Modal.jsx:8
-#: adhocracy4/comments_async/static/comments_async/comment_form.jsx:21
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:110
-#: adhocracy4/static/Modal.jsx:8
 #: meinberlin/react/kiezradar/SearchProfile.jsx:11
 msgid "Cancel"
 msgstr "Abbrechen"
 
 #: adhocracy4/comments_async/static/comments_async/filter_category.jsx:5
-#: adhocracy4/comments_async/static/comments_async/filter_category.jsx:5
 msgid "display: "
 msgstr "anzeigen: "
 
-#: adhocracy4/comments_async/static/comments_async/filter_search.jsx:5
 #: adhocracy4/comments_async/static/comments_async/filter_search.jsx:5
 msgid "Search contributions"
 msgstr "Beiträge durchsuchen"
 
 #: adhocracy4/comments_async/static/comments_async/filter_search.jsx:6
-#: adhocracy4/comments_async/static/comments_async/filter_search.jsx:6
 msgid "Clear search"
 msgstr "Suche aufheben"
 
-#: adhocracy4/comments_async/static/modals/UrlModal.jsx:7
 #: adhocracy4/comments_async/static/modals/UrlModal.jsx:7
 msgid "Share"
 msgstr "Teilen"
 
 #: adhocracy4/comments_async/static/modals/UrlModal.jsx:8
-#: adhocracy4/comments_async/static/modals/UrlModal.jsx:8
 msgid "Copy"
 msgstr "Kopieren"
 
-#: adhocracy4/comments_async/static/modals/UrlModal.jsx:9
 #: adhocracy4/comments_async/static/modals/UrlModal.jsx:9
 msgid "Copied"
 msgstr "Kopiert"
 
 #: adhocracy4/comments_async/static/modals/UrlModal.jsx:47
-#: adhocracy4/comments_async/static/modals/UrlModal.jsx:47
 msgid "Share URL"
 msgstr "URL teilen"
 
-#: adhocracy4/follows/static/follows/FollowButton.jsx:16
 #: adhocracy4/follows/static/follows/FollowButton.jsx:16
 msgid "Click to be updated about this project via email."
 msgstr ""
 "Klicken Sie hier, um per E-Mail über dieses Projekt informiert zu werden."
 
-#: adhocracy4/follows/static/follows/FollowButton.jsx:19
 #: adhocracy4/follows/static/follows/FollowButton.jsx:19
 msgid "Click to no longer be updated about this project via email."
 msgstr ""
@@ -534,42 +433,35 @@ msgstr ""
 "werden."
 
 #: adhocracy4/follows/static/follows/FollowButton.jsx:22
-#: adhocracy4/follows/static/follows/FollowButton.jsx:22
 msgid ""
 "From now on, we'll keep you updated on all changes.<br/>Make sure email "
-"notifications are enabled in your %(linkStart)s notification settings%"
-"(linkEnd)s"
+"notifications are enabled in your %(linkStart)s notification "
+"settings%(linkEnd)s"
 msgstr ""
 "Ab jetzt halten wir Sie über alle Änderungen auf dem Laufenden.<br/>Stellen "
-"Sie sicher, dass E-Mail-Benachrichtigungen in den %"
-"(linkStart)sBenachrichtigungsoptionen%(linkEnd)s  aktiviert sind"
+"Sie sicher, dass E-Mail-Benachrichtigungen in den "
+"%(linkStart)sBenachrichtigungsoptionen%(linkEnd)s  aktiviert sind"
 
-#: adhocracy4/follows/static/follows/FollowButton.jsx:24
 #: adhocracy4/follows/static/follows/FollowButton.jsx:24
 msgid "You will no longer be updated via email."
 msgstr "Sie werden nicht mehr via E-Mail auf dem Laufenden gehalten."
 
 #: adhocracy4/follows/static/follows/FollowButton.jsx:25
-#: adhocracy4/follows/static/follows/FollowButton.jsx:25
 msgid "Follow"
 msgstr "Folgen"
 
-#: adhocracy4/follows/static/follows/FollowButton.jsx:26
 #: adhocracy4/follows/static/follows/FollowButton.jsx:26
 msgid "Following"
 msgstr "Folge ich"
 
 #: adhocracy4/maps/static/a4maps/a4maps_address.js:104
-#: adhocracy4/maps/static/a4maps/a4maps_address.js:104
 msgid "No matches found within the project area"
 msgstr "Keine Treffer im Bereich des Projekts gefunden"
 
 #: adhocracy4/maps/static/a4maps/a4maps_address.js:107
-#: adhocracy4/maps/static/a4maps/a4maps_address.js:107
 msgid "Did you mean:"
 msgstr "Meinten Sie:"
 
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:70
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:70
 msgid "Export polygon as GeoJSON"
 msgstr "Polygon als GeoJSON exportierten"
@@ -577,25 +469,17 @@ msgstr "Polygon als GeoJSON exportierten"
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:71
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:81
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:93
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:71
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:81
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:93
 msgid "Import polygon via file upload"
 msgstr "Polygon aus Datei importieren"
 
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:88
-#: adhocracy4/static/Alert.jsx:6
-#: adhocracy4/static/Modal.jsx:7
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:88
-#: adhocracy4/static/Alert.jsx:6
-#: adhocracy4/static/Modal.jsx:7
+#: adhocracy4/static/Alert.jsx:6 adhocracy4/static/Modal.jsx:7
 #: meinberlin/apps/embed/assets/embed.js:59
 #: meinberlin/apps/embed/assets/embed.js:60
 #: meinberlin/react/contrib/Modal.jsx:4 meinberlin/react/plans/FilterNav.jsx:15
 msgid "Close"
 msgstr "Schließen"
 
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:95
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:95
 msgid ""
 "Upload a polygon from a GeoJSON (.geojson) or a zipped Shapefile (.zip)."
@@ -604,7 +488,6 @@ msgstr ""
 "hoch."
 
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:96
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:96
 msgid ""
 "Note that uploading Shapefiles is not supported with Internet Explorer 10"
 msgstr ""
@@ -612,40 +495,32 @@ msgstr ""
 "nicht unterstützt wird"
 
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:97
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:97
 msgid "Attention importing a file will delete the existing polygons."
 msgstr ""
 "Achtung der Import einer Datei wird alle vorher ausgewählten Polygone "
 "entfernen."
 
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:102
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:102
 msgid "Upload"
 msgstr "Hochladen"
 
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:145
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:148
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:145
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:148
 msgid "The uploaded file is not a valid shapefile."
 msgstr "Die hochgeladene Datei ist kein gültiges Shapefile."
 
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:150
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:150
 msgid "The uploaded file could not be imported."
 msgstr "Die hochgeladene Datei kann nicht importiert werden."
 
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:164
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:164
 msgid "The uploaded file is not a valid geojson file."
 msgstr "Die hochgeladene Datei ist keine gültiges GeoJSON Datei."
 
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:169
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:169
 msgid "Invalid file format."
 msgstr "Ungültiges Dateiformat."
 
-#: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:286
 #: adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js:286
 #: meinberlin/assets/js/map_layers_dashboard.js:342
 msgid "Do you want to load this preset and delete all the existing polygons?"
@@ -675,11 +550,9 @@ msgstr[0] "Person hat sich zu diesem Vorschlag geäußert."
 msgstr[1] "Personen haben sich zu diesem Vorschlag geäußert."
 
 #: adhocracy4/maps_react/static/a4maps_react/AddressSearch.jsx:7
-#: adhocracy4/maps_react/static/a4maps_react/AddressSearch.jsx:7
 msgid "Address Search"
 msgstr "Adresssuche"
 
-#: adhocracy4/maps_react/static/a4maps_react/ChoosePointMap.jsx:8
 #: adhocracy4/maps_react/static/a4maps_react/ChoosePointMap.jsx:8
 msgid ""
 "The chosen address is outside this map's bounds. Please choose another one."
@@ -687,7 +560,6 @@ msgstr ""
 "Die gewählte Adresse befindet sich außerhalb von Berlin. Bitte wählen Sie "
 "eine andere."
 
-#: adhocracy4/maps_react/static/a4maps_react/GeoJsonMarker.js:29
 #: adhocracy4/maps_react/static/a4maps_react/GeoJsonMarker.js:29
 msgid "Project pin"
 msgstr "Projektmarker"
@@ -721,7 +593,7 @@ msgstr "Offene Frage"
 
 #: adhocracy4/polls/static/PollDashboard/EditPollManagement.jsx:16
 msgid "Voting Options"
-msgstr ""
+msgstr "Weblate"
 
 #: adhocracy4/polls/static/PollDashboard/EditPollManagement.jsx:17
 #: adhocracy4/polls/static/PollDashboard/PollManagement.jsx:21
@@ -857,7 +729,6 @@ msgid "Alt text"
 msgstr "Alternativtext"
 
 #: adhocracy4/polls/static/PollDetail/CharCounter.jsx:5
-#: adhocracy4/polls/static/PollDetail/CharCounter.jsx:5
 msgid "characters"
 msgstr "Zeichen"
 
@@ -886,7 +757,7 @@ msgstr "Ihre Antwort wurde gespeichert."
 
 #: adhocracy4/polls/static/PollDetail/PollQuestions.jsx:21
 msgid "In order to participate please <a href=\"%(url)s\">log in</a>."
-msgstr ""
+msgstr "<a href=\"%(url)s\">Bitte melden Sie sich zum Antworten an</a>."
 
 #: adhocracy4/polls/static/PollDetail/PollQuestions.jsx:42
 #: adhocracy4/polls/static/PollDetail/utils/alerts.js:10
@@ -990,7 +861,6 @@ msgid "no one has answered this question"
 msgstr "Keine Person hat diese Frage beantwortet"
 
 #: adhocracy4/polls/static/PollDetail/PollResults.jsx:112
-#: adhocracy4/polls/static/PollDetail/PollResults.jsx:112
 #, javascript-format
 msgid "%s response submitted"
 msgid_plural "%s responses submitted"
@@ -1022,11 +892,9 @@ msgid "Open answers carousel"
 msgstr "Offene Antworten"
 
 #: adhocracy4/polls/static/PollDetail/TextareaWithCounter.jsx:7
-#: adhocracy4/polls/static/PollDetail/TextareaWithCounter.jsx:7
 msgid "Please specify:"
 msgstr "Bitte ergänzen:"
 
-#: adhocracy4/ratings/static/ratings/RatingBox.jsx:9
 #: adhocracy4/ratings/static/ratings/RatingBox.jsx:9
 #: meinberlin/react/livequestions/LikeCard.jsx:7
 #: meinberlin/react/livequestions/QuestionPresent.jsx:4
@@ -1034,51 +902,41 @@ msgid "Likes"
 msgstr "gefällt"
 
 #: adhocracy4/ratings/static/ratings/RatingBox.jsx:10
-#: adhocracy4/ratings/static/ratings/RatingBox.jsx:10
 msgid "Dislikes"
 msgstr "gefällt nicht"
 
-#: adhocracy4/ratings/static/ratings/RatingButton.jsx:5
 #: adhocracy4/ratings/static/ratings/RatingButton.jsx:5
 msgid "Click to like"
 msgstr "Klicken für gefällt mir"
 
 #: adhocracy4/ratings/static/ratings/RatingButton.jsx:6
-#: adhocracy4/ratings/static/ratings/RatingButton.jsx:6
 msgid "Click to dislike"
 msgstr "Klicken für gefällt mir nicht"
 
-#: adhocracy4/reports/static/reports/ReportModal.jsx:7
 #: adhocracy4/reports/static/reports/ReportModal.jsx:7
 msgid "Report Content"
 msgstr "Inhalt melden"
 
 #: adhocracy4/reports/static/reports/ReportModal.jsx:8
-#: adhocracy4/reports/static/reports/ReportModal.jsx:8
 msgid "Report sent"
 msgstr "Meldung gesendet"
 
-#: adhocracy4/reports/static/reports/ReportModal.jsx:9
 #: adhocracy4/reports/static/reports/ReportModal.jsx:9
 msgid "Thank you! We are taking care of it."
 msgstr "Vielen Dank! Wir werden uns darum kümmern."
 
 #: adhocracy4/reports/static/reports/ReportModal.jsx:10
-#: adhocracy4/reports/static/reports/ReportModal.jsx:10
 msgid "Your message"
 msgstr "Ihre Nachricht"
 
-#: adhocracy4/reports/static/reports/ReportModal.jsx:11
 #: adhocracy4/reports/static/reports/ReportModal.jsx:11
 msgid "Send Report"
 msgstr "Meldung senden"
 
 #: adhocracy4/reports/static/reports/ReportModal.jsx:13
-#: adhocracy4/reports/static/reports/ReportModal.jsx:13
 msgid "Please enter a message before submitting."
 msgstr "Bitte fügen Sie einen Nachricht ein."
 
-#: adhocracy4/reports/static/reports/react_reports.jsx:16
 #: adhocracy4/reports/static/reports/react_reports.jsx:16
 msgid ""
 "Do you want to report this content? Your message will be sent to our "
@@ -1090,35 +948,29 @@ msgstr ""
 "er nicht unseren Diskussionsregeln (Netiquette) entspricht."
 
 #: adhocracy4/static/Captcha.jsx:5
-#: adhocracy4/static/Captcha.jsx:5
 #: meinberlin/apps/captcha/assets/captcheck.js:29
 msgid "Click for image-based question"
 msgstr "Hier klicken für bildbasierte Frage"
 
-#: adhocracy4/static/Captcha.jsx:6
 #: adhocracy4/static/Captcha.jsx:6
 #: meinberlin/apps/captcha/assets/captcheck.js:30
 msgid "Click for text-based question"
 msgstr "Hier klicken für textbasierte Frage"
 
 #: adhocracy4/static/Captcha.jsx:7
-#: adhocracy4/static/Captcha.jsx:7
 #: meinberlin/apps/captcha/assets/captcheck.js:31
 msgid "Image mode"
 msgstr "Bild-Modus"
 
-#: adhocracy4/static/Captcha.jsx:8
 #: adhocracy4/static/Captcha.jsx:8
 #: meinberlin/apps/captcha/assets/captcheck.js:32
 msgid "Text mode"
 msgstr "Textmodus"
 
 #: adhocracy4/static/Captcha.jsx:9
-#: adhocracy4/static/Captcha.jsx:9
 msgid "I am not a robot"
 msgstr "Ich bin kein Roboter"
 
-#: adhocracy4/static/Captcha.jsx:11
 #: adhocracy4/static/Captcha.jsx:11
 msgid ""
 "Solve the math problem and click on the correct result. <strong>If you are "
@@ -1129,7 +981,6 @@ msgstr ""
 "strong>"
 
 #: adhocracy4/static/Captcha.jsx:13
-#: adhocracy4/static/Captcha.jsx:13
 msgid "There was a problem loading the CAPTCHA."
 msgstr "Es gab ein Problem beim Laden des CAPTCHA."
 
@@ -1137,7 +988,6 @@ msgstr "Es gab ein Problem beim Laden des CAPTCHA."
 msgid "Please enable JavaScript to complete the captcha."
 msgstr "Bitte aktivieren Sie JavaScript, um das Captcha zu vervollständigen."
 
-#: adhocracy4/static/TermsOfUseCheckbox.jsx:5
 #: adhocracy4/static/TermsOfUseCheckbox.jsx:5
 msgid ""
 "Yes, I have read and agree to this organisation's %(linkStart)s terms of use "
@@ -1147,19 +997,16 @@ msgstr ""
 "Organisation gelesen und stimme ihnen zu."
 
 #: adhocracy4/static/TermsOfUseCheckbox.jsx:6
-#: adhocracy4/static/TermsOfUseCheckbox.jsx:6
 msgid "You can still manage all your preferences on User Agreements."
 msgstr ""
 "Sie können weiterhin alle Ihre Einstellungen unter Benutzervereinbarungen "
 "verwalten."
 
 #: adhocracy4/static/control_bar/ControlBarSearch.jsx:5
-#: adhocracy4/static/control_bar/ControlBarSearch.jsx:5
 #: meinberlin/react/projects/ProjectsControlBar.jsx:11
 msgid "Search"
 msgstr "Suche"
 
-#: adhocracy4/static/control_bar/ControlBarSearch.jsx:6
 #: adhocracy4/static/control_bar/ControlBarSearch.jsx:6
 msgid "Start search"
 msgstr "Suche starten"
@@ -1670,8 +1517,8 @@ msgid ""
 "project <a href=\"%(url)s\">%(title)s</a> begins on %(date)s at %(time)s"
 msgstr ""
 "Die Veranstaltung %(eventName)s (<a href=\"%(eventUrl)s\">Link zur "
-"Veranstaltung</a>) im Projekt <a href=\"%(url)s\">%(title)s</a> beginnt am %"
-"(date)s um %(time)s"
+"Veranstaltung</a>) im Projekt <a href=\"%(url)s\">%(title)s</a> beginnt am "
+"%(date)s um %(time)s"
 
 #: meinberlin/react/account/notification_data.js:14
 msgid ""
@@ -1706,30 +1553,30 @@ msgstr "Beteiligungsprojekte finden"
 #: meinberlin/react/account/notification_data.js:43
 msgid "A user supported your proposal in <a href=\"%(url)s\">%(title)s</a>"
 msgstr ""
-"Eine Person hat Ihren Kommentar unterstützt in <a href=\"%(url)s\">%"
-"(title)s</a>."
+"Eine Person hat Ihren Kommentar unterstützt in <a "
+"href=\"%(url)s\">%(title)s</a>."
 
 #: meinberlin/react/account/notification_data.js:48
 msgid ""
 "A moderator has remarked on your idea in <a href=\"%(url)s\">%(title)s</a>"
 msgstr ""
-"Die Moderation hat ein Feedback auf Ihre Idee in <a href=\"%(url)s\">%"
-"(title)s</a> gegeben."
+"Die Moderation hat ein Feedback auf Ihre Idee in <a "
+"href=\"%(url)s\">%(title)s</a> gegeben."
 
 #: meinberlin/react/account/notification_data.js:53
 msgid ""
 "A moderator has remarked on your proposal in <a href=\"%(url)s\">%(title)s</"
 "a>"
 msgstr ""
-"Die Moderation hat ein Feedback auf Ihren Vorschlag in <a href=\"%(url)s\">%"
-"(title)s</a> gegeben."
+"Die Moderation hat ein Feedback auf Ihren Vorschlag in <a "
+"href=\"%(url)s\">%(title)s</a> gegeben."
 
 #: meinberlin/react/account/notification_data.js:58
 msgid ""
 "A moderator has responded to your idea in <a href=\"%(url)s\">%(title)s</a>"
 msgstr ""
-"Die Moderation hat auf Ihre Idee geantwortet in <a href=\"%(url)s\">%"
-"(title)s</a>."
+"Die Moderation hat auf Ihre Idee geantwortet in <a "
+"href=\"%(url)s\">%(title)s</a>."
 
 #: meinberlin/react/account/notification_data.js:63
 msgid "A user has replied to your idea in <a href=\"%(url)s\">%(title)s</a>"
@@ -2886,8 +2733,8 @@ msgstr "Gespeicherte Suche erfolgreich erstellt"
 #: meinberlin/react/projects/ProjectsControlBar.jsx:35
 msgid ""
 "You will be informed about new projects that meet the selected filters. You "
-"can manage your search profiles in the User Settings under <a href=\"%"
-"(url)s\">Search Profiles</a>."
+"can manage your search profiles in the User Settings under <a "
+"href=\"%(url)s\">Search Profiles</a>."
 msgstr ""
 "Sie werden über neue Projekte mit den ausgewählten Filtern benachrichtigt. "
 "Sie können Ihre gespeicherten Suchen in den Nutzerkontoeinstellungen unter "
@@ -2900,8 +2747,8 @@ msgstr "Suche konnte nicht gespeichert werden."
 #: meinberlin/react/projects/ProjectsControlBar.jsx:42
 msgid ""
 "You have saved the maximum number of 10 search profiles. To save a new one, "
-"delete an existing profile in the User Settings under <a href=\"%"
-"(url)s\">Search Profiles</a>."
+"delete an existing profile in the User Settings under <a "
+"href=\"%(url)s\">Search Profiles</a>."
 msgstr ""
 "Sie haben die maximale Anzahl an 10 gespeicherten Suchen erstellt. Um ein "
 "neues zu erstellen, löschen Sie eine bestehende gespeicherte Suche in den "
@@ -3052,3 +2899,7 @@ msgstr ""
 #: dsgvo-video-embed/js/dsgvo-video-embed.js:20
 msgid "play video"
 msgstr "Video abspielen"
+
+#: adhocracy4/moderation/assets/moderation.js
+msgid "The list was updated."
+msgstr "Die Liste wurde aktualisiert."

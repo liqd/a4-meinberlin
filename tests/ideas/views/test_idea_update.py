@@ -120,3 +120,25 @@ def test_moderators_can_always_update(client, idea_factory):
     assert response.status_code == 302
     updated_idea = models.Idea.objects.get(id=idea.pk)
     assert updated_idea.description == "changed description"
+
+
+@pytest.mark.django_db
+def test_update_view_is_not_a_multistep_wizard(
+    client, phase_factory, idea_factory, category_factory
+):
+    phase, module, project, idea = setup_phase(
+        phase_factory, idea_factory, phases.IssuePhase
+    )
+    category_factory(module=module)
+    user = idea.creator
+    url = reverse(
+        "meinberlin_ideas:idea-update",
+        kwargs={"pk": idea.pk, "year": idea.created.year},
+    )
+    with freeze_phase(phase):
+        client.login(username=user.email, password="password")
+        response = client.get(url)
+        assert response.status_code == 200
+        html = response.content.decode()
+        assert "data-step-wizard" not in html
+        assert 'data-step-wizard-step="1"' not in html

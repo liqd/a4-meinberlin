@@ -225,3 +225,33 @@ def test_idea_contact_requires_consent(client, phase_factory, user, category_fac
         response = client.post(url, idea)
         assert response.status_code == 200
         assert models.Idea.objects.all().count() == 0
+
+
+@pytest.mark.django_db
+def test_create_view_renders_multistep_wizard(
+    client, phase_factory, user, category_factory
+):
+    phase = phase_factory(phase_content=phases.IssuePhase())
+    module = phase.module
+    category_factory(module=module)
+    url = reverse("meinberlin_ideas:idea-create", kwargs={"module_slug": module.slug})
+    with freeze_phase(phase):
+        client.login(username=user.email, password="password")
+        response = client.get(url)
+        assert response.status_code == 200
+        html = response.content.decode()
+        assert "data-step-wizard" in html
+        assert 'data-step-wizard-step="1"' in html
+        assert 'data-step-wizard-step="2"' in html
+        assert 'data-step-wizard-step="3"' in html
+        # Ideas without a map do not have a location step.
+        assert 'data-step-wizard-step="4"' not in html
+        assert "data-step-wizard-progress" in html
+        assert "data-step-wizard-status" in html
+        assert "data-step-wizard-next" in html
+        assert "data-step-wizard-submit" in html
+        # Progressive enhancement: the next button starts hidden and the submit
+        # button stays available when no JavaScript runs.
+        assert 'class="button d-none" data-step-wizard-next' in html
+        assert 'class="button" data-step-wizard-submit' in html
+        assert '<fieldset class="step-wizard__step" data-step-wizard-step="1">' in html

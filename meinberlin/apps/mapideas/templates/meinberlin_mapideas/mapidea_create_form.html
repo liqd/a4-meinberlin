@@ -26,6 +26,6 @@
         {% endif %}
     </div>
 
-    {% include "meinberlin_mapideas/includes/mapidea_form.html" with cancel=module.get_absolute_url %}
+    {% include "meinberlin_mapideas/includes/mapidea_form.html" with cancel=module.get_absolute_url wizard=True %}
 </div>
 {% endblock content %}

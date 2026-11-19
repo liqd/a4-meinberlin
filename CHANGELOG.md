@@ -19,6 +19,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
   unsaved form values.
 - Kiez: notifications for custom Kieze can be enabled with a toggle; a matching saved search is created automatically and kept in sync
 - Add an "Add to calendar" button to event pages with links for Apple Calendar, Google Calendar, Outlook and an iCalendar (.ics) download
+- Idea and map idea submission: multi step form with progress indicator
 
 ### Changed
 

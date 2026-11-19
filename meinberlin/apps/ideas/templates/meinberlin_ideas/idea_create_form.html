@@ -25,6 +25,6 @@
         <p>{{ project.description }}</p>
         {% endif %}
     </div>
-    {% include "meinberlin_ideas/includes/idea_form.html" with idea=idea cancel=module.get_absolute_url %}
+    {% include "meinberlin_ideas/includes/idea_form.html" with idea=idea cancel=module.get_absolute_url wizard=True %}
 </div>
 {% endblock content %}

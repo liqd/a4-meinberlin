@@ -1,0 +1,72 @@
+// meinBerlin adjustments on top of the shared adhocracy4 wizard styles.
+// The base layout, behaviour and the dropzone image upload live in adhocracy4;
+// this file only maps the indicator onto the Figma design.
+.step-wizard {
+    margin-top: 1.5 * $spacer;
+}
+
+// The indicator is only meaningful once JavaScript hides the inactive steps.
+// Without JavaScript all steps stay visible and the whole form is submitted.
+.step-wizard__progress,
+.step-wizard__status {
+    display: none;
+}
+
+.step-wizard .step-wizard__progress {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0 7px;
+    margin-bottom: 8px;
+}
+
+.step-wizard .step-wizard__status {
+    display: block;
+    color: $text-base;
+}
+
+.step-wizard__segment {
+    background-color: $message-light-green;
+}
+
+.step-wizard .step-wizard__title {
+    font-size: $font-size-md;
+    font-weight: bold;
+}
+
+.step-wizard__step {
+    min-width: 0;
+}
+
+.step-wizard__actions {
+    margin-top: 1.5 * $spacer;
+}
+
+.step-wizard__back {
+    color: $link-color;
+    text-decoration: underline;
+}
+
+.step-wizard__back:hover,
+.step-wizard__back:focus {
+    text-decoration: none;
+}
+
+// The shared dropzone replaces the legacy upload wrapper row. Hide the parts
+// the meinBerlin upload widget still renders for the non-dropzone layout.
+.uppy-image-upload-field--dropzone {
+    .upload-wrapper__fields {
+        .form-control-file-dummy,
+        .formgroup__help {
+            display: none;
+        }
+    }
+
+    .upload-wrapper__action {
+        display: none;
+    }
+
+    .upload-wrapper__preview {
+        width: auto;
+        height: auto;
+    }
+}

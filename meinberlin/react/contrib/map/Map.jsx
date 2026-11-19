@@ -5,6 +5,7 @@ import BaseMap from 'adhocracy4/adhocracy4/maps_react/static/a4maps_react/Map'
 import MarkerClusterLayer from 'adhocracy4/adhocracy4/maps_react/static/a4maps_react/MarkerClusterLayer'
 import GeoJsonMarker from 'adhocracy4/adhocracy4/maps_react/static/a4maps_react/GeoJsonMarker'
 import { ItemPopup } from './ItemPopup'
+import { ShowMyLocationControl } from './ShowMyLocationControl'
 
 const translations = {
   beginningMap: django.gettext('A map representation follows.'),
@@ -98,6 +99,7 @@ export const MapWithMarkers = ({
   return (
     <Map {...props}>
       {markerLayer}
+      <ShowMyLocationControl />
       {children}
     </Map>
   )

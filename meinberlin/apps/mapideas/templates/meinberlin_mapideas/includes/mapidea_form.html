@@ -1,12 +1,34 @@
 {% load i18n %}
 
-<form class="form--base panel--heavy" novalidate enctype="multipart/form-data" action="{{ request.path }}" method="post">
+<form {% if wizard %}data-step-wizard{% endif %} class="form--base panel--heavy" novalidate enctype="multipart/form-data" action="{{ request.path }}" method="post">
     {% csrf_token %}
     {{ form.media }}
+
+    {% if wizard %}
+        <div class="step-wizard__progress" data-step-wizard-progress aria-hidden="true"></div>
+        <p class="step-wizard__status" data-step-wizard-status aria-live="polite" data-label="{% translate 'Step %(current)s of %(total)s' %}"></p>
+    {% endif %}
+
+    {% if wizard %}
+        <fieldset class="step-wizard__step" data-step-wizard-step="1">
+            <legend class="step-wizard__title">{% translate "Title and description" %}</legend>
+    {% endif %}
 
     {% include 'meinberlin_contrib/includes/form_field.html' with field=form.name %}
 
     {% include 'meinberlin_contrib/includes/form_field.html' with field=form.description %}
+
+    {% if wizard %}
+        </fieldset>
+
+        <fieldset class="step-wizard__step" data-step-wizard-step="2">
+            <legend class="step-wizard__title">{% translate "Image and details" %}</legend>
+    {% endif %}
+
+    {% include 'a4images/uppy_image_upload_field.html' with field=form.image form_field_template='meinberlin_contrib/includes/form_field.html' aspect_ratio='2' output_width=1000 output_height=500 trigger_class='btn btn--primary' %}
+    {% include 'a4images/uppy_image_upload_assets.html' %}
+
+    {% include 'meinberlin_contrib/includes/form_checkbox_field.html' with field=form.right_of_use %}
 
     {% if form.show_categories %}
         {% include 'meinberlin_contrib/includes/form_field_select.html' with field=form.category %}
@@ -16,16 +38,42 @@
         {% include 'meinberlin_contrib/includes/form_field.html' with field=form.labels %}
     {% endif %}
 
-    {% include 'a4images/uppy_image_upload_field.html' with field=form.image form_field_template='meinberlin_contrib/includes/form_field.html' aspect_ratio='2' output_width=1000 output_height=500 trigger_class='btn btn--primary' %}
-    {% include 'a4images/uppy_image_upload_assets.html' %}
+    {% if wizard %}
+        </fieldset>
 
-    {% include 'meinberlin_contrib/includes/form_checkbox_field.html' with field=form.right_of_use %}
+        <fieldset class="step-wizard__step" data-step-wizard-step="3">
+            <legend class="step-wizard__title">{% translate "Location" %}</legend>
+    {% endif %}
 
     {% include 'meinberlin_contrib/includes/form_field.html' with field=form.point %}
 
     {% include 'meinberlin_contrib/includes/form_field.html' with field=form.point_label %}
 
-    {% include 'meinberlin_contrib/includes/contact_information.html' %}
+    {% if wizard %}
+        </fieldset>
 
-    {% include 'meinberlin_contrib/includes/form_submit_actions.html' with button_text='Send' %}
+        <fieldset class="step-wizard__step" data-step-wizard-step="4">
+            <legend class="step-wizard__title">{% translate "Contact information" %}</legend>
+    {% endif %}
+
+    {% include 'meinberlin_contrib/includes/contact_information.html' with hide_heading=wizard %}
+
+    {% if wizard %}
+        </fieldset>
+    {% endif %}
+
+    {% if wizard %}
+        <div class="form-actions step-wizard__actions">
+            <div class="form-actions__left">
+                <button type="button" class="step-wizard__back d-none" data-step-wizard-back>{% translate "Back" %}</button>
+                <a href="{{ cancel }}" class="link--back">{% translate "Cancel" %}</a>
+            </div>
+            <div class="form-actions__right">
+                <button type="button" class="button d-none" data-step-wizard-next>{% translate "Next" %}</button>
+                <button type="submit" class="button" data-step-wizard-submit>{% translate "Send" %}</button>
+            </div>
+        </div>
+    {% else %}
+        {% include 'meinberlin_contrib/includes/form_submit_actions.html' with button_text='Send' %}
+    {% endif %}
 </form>

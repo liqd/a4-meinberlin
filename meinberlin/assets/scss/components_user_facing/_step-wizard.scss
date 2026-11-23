@@ -101,6 +101,18 @@
     margin-bottom: 0 !important;
 }
 
+.step-wizard__step .contact-information__title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: bold;
+    line-height: 1.35;
+}
+
+.uppy-image-upload-field--dropzone > .formgroup__help {
+    display: block;
+    margin-bottom: 0.5 * $spacer;
+}
+
 .step-wizard__actions {
     margin-top: 0;
 }

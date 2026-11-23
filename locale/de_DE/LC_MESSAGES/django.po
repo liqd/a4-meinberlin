@@ -2859,7 +2859,7 @@ msgstr "Breadcrumb-Navigation"
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_detail.html:125
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_information.html:45
 msgid "Contact Information"
-msgstr "Kontaktinformation"
+msgstr "Kontaktinformationen"
 
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/contact_information.html:15
 #, python-format
@@ -6770,3 +6770,8 @@ msgstr "Dateien auswählen"
 #: adhocracy4/images/templates/a4images/uppy_image_upload_field.html
 msgid "Change image"
 msgstr "Bild ändern"
+
+#: meinberlin/apps/ideas/forms.py
+#: meinberlin/apps/mapideas/forms.py
+msgid "File upload"
+msgstr "Datei Upload"

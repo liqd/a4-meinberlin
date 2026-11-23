@@ -32,3 +32,24 @@ def test_idea_form_with_mixins(module, category_alias_factory, label_alias_facto
 
     assert form.fields["category"].label == category_alias.title
     assert form.fields["labels"].label == label_alias.title
+
+
+@pytest.mark.django_db
+def test_idea_form_labels_and_help_texts(module):
+    form = IdeaForm(module=module)
+
+    assert str(form.fields["image"].label) == str(_("File upload"))
+    assert str(form.fields["category"].help_text) == str(
+        _(
+            "Assign your proposal to a category. This automatically appears in "
+            "the display of your proposal. The list of all proposals can be "
+            "filtered by category."
+        )
+    )
+    assert str(form.fields["labels"].help_text) == str(
+        _(
+            "Specify your proposal with one or more labels. These will "
+            "automatically appear in the display of your proposal. In addition, "
+            "the list of all proposals can be filtered by labels."
+        )
+    )

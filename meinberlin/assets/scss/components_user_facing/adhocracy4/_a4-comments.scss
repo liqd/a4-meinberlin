@@ -61,6 +61,13 @@
     @extend .button--fullwidth-palm;
 }
 
+// adhocracy4 PR #1907 (compact comment section) changed the comment submit
+// button to btn--transparent-bordered. The poll styles for that class remove
+// the right padding that the Berlin button needs for its arrow block.
+.btn.btn--transparent-bordered.a4-comments__submit-input {
+    padding: 0 59px 0 16px;
+}
+
 .a4-comments__cancel-edit-input {
     @extend .button;
     @extend .button--light;

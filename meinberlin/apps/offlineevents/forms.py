@@ -1,8 +1,11 @@
 from django import forms
+from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
 from adhocracy4.dashboard.components.forms import ModuleDashboardForm
 from adhocracy4.forms.fields import DateTimeField
+from adhocracy4.registrations.forms import EventRegistrationForm
+from meinberlin.apps.captcha.fields import CaptcheckCaptchaField
 
 from . import models
 
@@ -57,3 +60,16 @@ class OfflineEventBasicForm(forms.ModelForm):
             ),
         }
         required_for_project_publish = "__all__"
+
+
+class OfflineEventRegistrationForm(EventRegistrationForm):
+    """Registration form with the platform captcha."""
+
+    captcha = CaptcheckCaptchaField(label=_("I am not a robot"))
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not (hasattr(settings, "CAPTCHA_URL") and settings.CAPTCHA_URL):
+            del self.fields["captcha"]
+        else:
+            self.order_fields(["name", "email", "captcha", "consent"])

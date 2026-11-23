@@ -1,0 +1,64 @@
+{% extends "a4dashboard/base_dashboard_project.html" %}
+{% load i18n %}
+
+{% block dashboard_project_content %}
+    <h1 class="u-first-heading">{% translate "Registration" %}</h1>
+    {% if form.non_field_errors %}
+        <ul class="errorlist" aria-live="assertive" aria-atomic="true">
+            {% for error in form.non_field_errors %}<li>{{ error|escape }}</li>{% endfor %}
+        </ul>
+    {% endif %}
+
+    <form novalidate
+          enctype="multipart/form-data"
+          action="{{ request.path }}"
+          method="post">
+        {% csrf_token %}
+        {% include 'a4forms/includes/form_checkbox_field.html' with field=form.registration_enabled %}
+        {% include 'meinberlin_contrib/includes/form_field.html' with field=form.max_participants %}
+        <div class="u-spacer-bottom">
+            <input type="submit" class="btn btn--primary" value="{% translate 'Save' %}" />
+        </div>
+    </form>
+
+    <hr aria-hidden="true" />
+
+    <section aria-labelledby="registrations-title">
+        <h2 id="registrations-title">{% translate "Confirmed registrations" %}</h2>
+        <dl class="u-spacer-bottom">
+            <dt>{% translate "Confirmed registrations" %}</dt>
+            <dd>{{ confirmed_count }}</dd>
+            {% if has_limit %}
+                <dt>{% translate "Places left" %}</dt>
+                <dd>{{ places_left }}</dd>
+            {% endif %}
+        </dl>
+
+        {% if registrations %}
+            <table class="table">
+                <caption class="aural">{% translate "List of confirmed registrations" %}</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">{% translate "Name" %}</th>
+                        <th scope="col">{% translate "Email address" %}</th>
+                        <th scope="col">{% translate "Confirmed at" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for registration in registrations %}
+                        <tr>
+                            <td>{{ registration.name }}</td>
+                            <td>{{ registration.email }}</td>
+                            <td>{{ registration.confirmed_at|date:"d.m.Y H:i" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <p>
+                <a class="btn btn--light" href="{{ export_url }}">{% translate "Download as CSV" %}</a>
+            </p>
+        {% else %}
+            <p>{% translate "There are no confirmed registrations yet." %}</p>
+        {% endif %}
+    </section>
+{% endblock dashboard_project_content %}

@@ -5,6 +5,7 @@ from adhocracy4.dashboard import DashboardComponent
 from adhocracy4.dashboard import components
 from adhocracy4.dashboard.dashboard import ModuleBasicComponent
 from adhocracy4.dashboard.dashboard import ModulePhasesComponent
+from adhocracy4.registrations import views as registration_views
 from meinberlin.apps.dashboard import register_event_module
 
 from . import models as offline_models
@@ -87,6 +88,44 @@ class OfflineEventSettingsComponent(DashboardComponent):
 
 
 components.register_module(OfflineEventSettingsComponent())
+
+
+class OfflineEventRegistrationComponent(DashboardComponent):
+    identifier = "offlineevent_registration"
+    weight = 13
+    label = _("Registration")
+
+    def is_effective(self, module):
+        return module.blueprint_type == "OE"
+
+    def get_progress(self, module):
+        # Registration settings are optional and must not block publishing.
+        return 0, 0
+
+    def get_base_url(self, module):
+        return reverse(
+            "a4dashboard:offlineevent-registration",
+            kwargs={
+                "module_slug": module.slug,
+            },
+        )
+
+    def get_urls(self):
+        return [
+            (
+                r"^modules/(?P<module_slug>[-\w_]+)/offlineevent-registration/$",
+                views.OfflineEventRegistrationDashboardView.as_view(component=self),
+                "offlineevent-registration",
+            ),
+            (
+                r"^modules/(?P<module_slug>[-\w_]+)/offlineevent-registration/export/$",
+                registration_views.EventRegistrationCsvExportView.as_view(),
+                "offlineevent-registration-export",
+            ),
+        ]
+
+
+components.register_module(OfflineEventRegistrationComponent())
 
 ModulePhasesComponent.hide_for("OE")
 ModuleBasicComponent.hide_for("OE")

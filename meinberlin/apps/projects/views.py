@@ -29,6 +29,7 @@ from adhocracy4.projects import models as project_models
 from adhocracy4.projects.mixins import PhaseDispatchMixin
 from adhocracy4.projects.mixins import ProjectMixin
 from meinberlin.apps.dashboard import is_event_module
+from meinberlin.apps.offlineevents import utils as offlineevent_utils
 
 from ..bplan.views import BplanProjectDispatchMixin
 from . import forms
@@ -394,6 +395,7 @@ class ModuleDetailview(PermissionRequiredMixin, PhaseDispatchMixin):
         if is_event_module(self.module):
             item = self.module.item_set.first()
             kwargs["offline_event_item"] = item
+            kwargs.update(offlineevent_utils.get_registration_context(self.module))
 
         return super().get_context_data(**kwargs)
 

@@ -270,7 +270,7 @@ def test_repeated_event_date_changes_are_batched(
 
 @pytest.mark.django_db
 def test_deleting_event_informs_confirmed_participants(
-    phase_factory, offline_event_item_factory
+    phase_factory, offline_event_item_factory, django_capture_on_commit_callbacks
 ):
     module = create_future_event(phase_factory, offline_event_item_factory)
     enable_registration(module)
@@ -279,11 +279,45 @@ def test_deleting_event_informs_confirmed_participants(
     services.register(module, "John", "john@example.com")
     mail.outbox.clear()
 
-    module.delete()
+    with django_capture_on_commit_callbacks(execute=True):
+        module.delete()
 
     assert len(mail.outbox) == 1
     assert mail.outbox[0].to == ["jane@example.com"]
     assert module.name in mail.outbox[0].subject
+
+
+@pytest.mark.django_db
+def test_logged_in_user_gets_prefilled_form(
+    client, phase_factory, offline_event_item_factory, user_factory
+):
+    module = create_future_event(phase_factory, offline_event_item_factory)
+    enable_registration(module)
+    user = user_factory(username="jane", email="jane@example.com")
+    client.force_login(user)
+    url = reverse("a4registrations:register", kwargs={"module_slug": module.slug})
+
+    response = client.get(url)
+
+    assert response.status_code == 200
+    assert response.context["form"].initial["name"] == "jane"
+    assert response.context["form"].initial["email"] == "jane@example.com"
+
+
+@pytest.mark.django_db
+def test_clearing_event_date_records_change(phase_factory, offline_event_item_factory):
+    module = create_future_event(phase_factory, offline_event_item_factory)
+    enable_registration(module)
+    registration = services.register(module, "Jane", "jane@example.com")
+    services.confirm(registration.confirm_token)
+    item = module.item_set.first()
+
+    item.event_date = None
+    item.save()
+
+    change = EventChange.objects.get(module=module)
+    assert change.changes[0]["field"] == "event_date"
+    assert change.changes[0]["new"] is None
 
 
 @pytest.mark.django_db

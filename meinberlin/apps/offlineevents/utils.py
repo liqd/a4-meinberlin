@@ -16,14 +16,8 @@ def get_event_description(module):
 
 def get_registration_context(module):
     """Return the template context needed to render the registration section."""
-    settings = services.get_event_settings(module)
-    return {
-        "event_settings": settings,
-        "registration_status": services.registration_status(module),
-        "places_left": settings.places_left()
-        if settings.registration_enabled
-        else None,
-        "registration_url": reverse(
-            "a4registrations:register", kwargs={"module_slug": module.slug}
-        ),
-    }
+    context = services.get_registration_context(module)
+    context["registration_url"] = reverse(
+        "a4registrations:register", kwargs={"module_slug": module.slug}
+    )
+    return context

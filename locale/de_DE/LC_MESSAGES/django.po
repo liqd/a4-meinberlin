@@ -6600,3 +6600,11 @@ msgstr "Ort"
 #: meinberlin/apps/offlineevents/views.py
 msgid "The registration settings have been updated."
 msgstr "Die Anmeldeeinstellungen wurden aktualisiert."
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_cancel.html
+msgid "Cancel registration"
+msgstr "Anmeldung stornieren"
+
+#: adhocracy4/registrations/models.py
+msgid "Consent given at"
+msgstr "Einwilligung erteilt am"

@@ -1,4 +1,5 @@
 from django.db import models
+from django.db import transaction
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django_ckeditor_5.fields import CKEditor5Field
@@ -44,24 +45,24 @@ class OfflineEventItem(module_models.Item):
             )
             event_date_changed = old_event_date != self.event_date
 
-        super().save(*args, **kwargs)
-        if not self.event_date or not self.module_id:
-            return
-        phase = self.module.phase_set.order_by("weight").first()
-        phase.start_date = self.event_date
-        phase.end_date = self.event_date
-        phase.save(update_fields=["start_date", "end_date"])
+        with transaction.atomic():
+            super().save(*args, **kwargs)
 
-        if self.name:
-            self.module.name = self.name
-            self.module.save()
+            if self.event_date and self.module_id:
+                phase = self.module.phase_set.order_by("weight").first()
+                phase.start_date = self.event_date
+                phase.end_date = self.event_date
+                phase.save(update_fields=["start_date", "end_date"])
 
-        if event_date_changed:
-            from adhocracy4.registrations import services as registration_services
+                if self.name:
+                    self.module.name = self.name
+                    self.module.save()
 
-            # The module might have cached its old start date.
-            self.module.__dict__.pop("module_start", None)
-            self.module.__dict__.pop("module_end", None)
-            registration_services.record_event_change(
-                self.module, "event_date", old_event_date, self.event_date
-            )
+            if event_date_changed and self.module_id:
+                from adhocracy4.registrations import services as registration_services
+
+                # Use a fresh module so its cached start/end date is not stale.
+                module = type(self.module).objects.get(pk=self.module_id)
+                registration_services.record_event_change(
+                    module, "event_date", old_event_date, self.event_date
+                )

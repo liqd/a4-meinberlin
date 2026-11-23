@@ -51,7 +51,7 @@
                                 {% blocktranslate count counter=places_left %}{{ counter }} place is still available.{% plural %}{{ counter }} places are still available.{% endblocktranslate %}
                             </p>
                         {% endif %}
-                        <a class="btn btn--primary" href="{{ registration_url }}">{% translate "Register now" %}</a>
+                        <a class="btn btn--primary button" href="{{ registration_url }}">{% translate "Register now" %}</a>
                     {% elif registration_status == "full" %}
                         <p class="message message--info" role="status">
                             {% translate "The event is fully booked." %}

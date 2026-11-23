@@ -5181,7 +5181,7 @@ msgstr ""
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_actions.html:6
 msgid "Back"
-msgstr "zurück"
+msgstr "Zurück"
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_confirm_delete.html:4
 msgid "Confirm Project Deletion"
@@ -6631,11 +6631,6 @@ msgstr "Eine Frage pro Schritt"
 #: adhocracy4/polls/models.py
 msgid "All questions on one page"
 msgstr "Alle Fragen auf einer Seite"
-
-#: meinberlin/apps/ideas/templates/meinberlin_ideas/idea_create_form.html
-#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/mapidea_create_form.html
-msgid "Back to project"
-msgstr "Zurück zum Projekt"
 
 #: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html
 #: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html

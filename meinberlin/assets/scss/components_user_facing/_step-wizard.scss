@@ -62,7 +62,7 @@
 
 .step-wizard .step-wizard__progress {
     display: flex;
-    gap: 10px;
+    gap: 0;
     padding: 6px 0 7px;
     margin-bottom: 8px;
 }
@@ -113,10 +113,6 @@
 .step-wizard__cancel:hover,
 .step-wizard__cancel:focus {
     text-decoration: underline;
-}
-
-.step-wizard__actions .fa-arrow-right {
-    margin-left: 0.5em;
 }
 
 // The shared dropzone replaces the legacy upload wrapper row. Hide the parts

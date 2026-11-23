@@ -1,8 +1,56 @@
 // meinBerlin adjustments on top of the shared adhocracy4 wizard styles.
 // The base layout, behaviour and the dropzone image upload live in adhocracy4;
-// this file only maps the indicator onto the Figma design.
+// this file maps the page and indicator onto the Figma design.
+.step-wizard-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5 * $spacer;
+    margin-bottom: 1.5 * $spacer;
+}
+
+.step-wizard-header__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5 * $spacer;
+    align-self: flex-start;
+    padding: 0.25 * $spacer 0;
+    color: $link-color;
+    font-size: $font-size-base;
+    line-height: 1.5;
+}
+
+.step-wizard-header__back .fa {
+    color: inherit;
+}
+
+.step-wizard-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5 * $spacer;
+}
+
+.step-wizard-intro__title {
+    margin: 0;
+    font-size: 1.6875rem;
+    font-weight: bold;
+    line-height: 1.15;
+}
+
+.step-wizard-intro__module {
+    margin: 0;
+    font-size: $font-size-base;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.step-wizard-intro__description {
+    margin: 0;
+    font-size: $font-size-base;
+    line-height: 1.5;
+}
+
 .step-wizard {
-    margin-top: 1.5 * $spacer;
+    margin-top: 0;
 }
 
 // The indicator is only meaningful once JavaScript hides the inactive steps.
@@ -21,6 +69,7 @@
 
 .step-wizard .step-wizard__status {
     display: block;
+    margin-bottom: 1.5 * $spacer;
     color: $text-base;
 }
 
@@ -28,27 +77,46 @@
     background-color: $message-light-green;
 }
 
-.step-wizard .step-wizard__title {
-    font-size: $font-size-md;
-    font-weight: bold;
+// Each step is the light panel from the design. The indicator and the actions
+// stay on the white page background.
+.step-wizard__step {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5 * $spacer;
+    min-width: 0;
+    padding: 1.5 * $spacer 1.125 * $spacer;
+    margin: 0 0 1.5 * $spacer;
+    border: 0;
+    background-color: $panel-heavy;
 }
 
-.step-wizard__step {
-    min-width: 0;
+// adhocracy4 hides the inactive steps with the `.d-none` utility; the flex
+// display above must not override it.
+.step-wizard__step.d-none {
+    display: none;
+}
+
+.step-wizard__step > .form-group,
+.step-wizard__step > .form-check {
+    margin-bottom: 0 !important;
 }
 
 .step-wizard__actions {
-    margin-top: 1.5 * $spacer;
+    margin-top: 0;
 }
 
-.step-wizard__back {
-    color: $link-color;
+.step-wizard__cancel,
+.step-wizard__cancel:link {
+    color: $text-base;
+}
+
+.step-wizard__cancel:hover,
+.step-wizard__cancel:focus {
     text-decoration: underline;
 }
 
-.step-wizard__back:hover,
-.step-wizard__back:focus {
-    text-decoration: none;
+.step-wizard__actions .fa-arrow-right {
+    margin-left: 0.5em;
 }
 
 // The shared dropzone replaces the legacy upload wrapper row. Hide the parts

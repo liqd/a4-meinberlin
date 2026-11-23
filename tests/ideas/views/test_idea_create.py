@@ -254,4 +254,8 @@ def test_create_view_renders_multistep_wizard(
         # button stays available when no JavaScript runs.
         assert 'class="button d-none" data-step-wizard-next' in html
         assert 'class="button" data-step-wizard-submit' in html
-        assert '<fieldset class="step-wizard__step" data-step-wizard-step="1">' in html
+        assert "data-step-wizard-back-link" in html
+        assert (
+            '<fieldset class="step-wizard__step" data-step-wizard-step="1" aria-label="'
+            in html
+        )

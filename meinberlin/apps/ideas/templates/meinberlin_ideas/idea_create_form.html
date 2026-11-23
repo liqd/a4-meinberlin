@@ -3,28 +3,32 @@
 
 {% block title %}{% translate 'Create a new proposal' %} - {{ block.super }}{% endblock title %}
 
-{% block breadcrumbs %}
-    {% translate "Create idea" as final_title %}
-    {% render_breadcrumbs final_title=final_title %}
-{% endblock breadcrumbs %}
+{% block breadcrumbs %}{% endblock breadcrumbs %}
 
 {% block content %}
 <div id="layout-grid__area--maincontent">
-    <h1>{% translate 'Submit a new idea for this project' %}</h1>
+    <div class="step-wizard-header">
+        <a href="{{ module.get_absolute_url }}" class="step-wizard-header__back" data-step-wizard-back-link>
+            <i class="fa fa-arrow-left" aria-hidden="true"></i>
+            {% translate 'Back to project' %}
+        </a>
+
+        <div class="step-wizard-intro">
+            <h1 class="step-wizard-intro__title">{% translate 'Submit a new idea for this project' %}</h1>
+            <h2 class="step-wizard-intro__module">{{ module.name }}</h2>
+            {% if module.description %}
+                <p class="step-wizard-intro__description">{{ module.description }}</p>
+            {% else %}
+                <p class="step-wizard-intro__description">{{ project.description }}</p>
+            {% endif %}
+        </div>
+    </div>
 
     {% if form.errors %}
         {% trans 'Error during validation. Please check your entries.' as alert_message %}
         {% include 'meinberlin_contrib/components/alert.html' with alert_message=alert_message alert_type='danger' %}
     {% endif %}
 
-    <div class="u-bottom-divider">
-        <h3>{{ module.name }}</h3>
-        {% if module.description %}
-        <p>{{ module.description }}</p>
-        {% else %}
-        <p>{{ project.description }}</p>
-        {% endif %}
-    </div>
     {% include "meinberlin_ideas/includes/idea_form.html" with idea=idea cancel=module.get_absolute_url wizard=True %}
 </div>
 {% endblock content %}

@@ -6,8 +6,10 @@ from django.urls import reverse
 from django.utils import timezone
 
 from adhocracy4.registrations import services
+from adhocracy4.registrations.models import EventChange
 from adhocracy4.registrations.models import EventRegistration
 from adhocracy4.registrations.models import EventSettings
+from adhocracy4.registrations.tasks import send_registration_reminders
 
 
 def create_future_event(phase_factory, offline_event_item_factory):
@@ -229,3 +231,82 @@ def test_dashboard_csv_export(client, phase_factory, offline_event_item_factory)
     assert "jane@example.com" in content
     assert "John Doe" not in content
     assert pending.email not in content
+
+
+@pytest.mark.django_db
+def test_changing_event_date_records_change(phase_factory, offline_event_item_factory):
+    module = create_future_event(phase_factory, offline_event_item_factory)
+    enable_registration(module)
+    registration = services.register(module, "Jane", "jane@example.com")
+    services.confirm(registration.confirm_token)
+    item = module.item_set.first()
+
+    item.event_date = item.event_date + timedelta(hours=2)
+    item.save()
+
+    change = EventChange.objects.get(module=module)
+    assert change.changes[0]["field"] == "event_date"
+    assert change.due_at > timezone.now()
+
+
+@pytest.mark.django_db
+def test_repeated_event_date_changes_are_batched(
+    phase_factory, offline_event_item_factory
+):
+    module = create_future_event(phase_factory, offline_event_item_factory)
+    enable_registration(module)
+    registration = services.register(module, "Jane", "jane@example.com")
+    services.confirm(registration.confirm_token)
+    item = module.item_set.first()
+
+    item.event_date = item.event_date + timedelta(hours=2)
+    item.save()
+    item.event_date = item.event_date + timedelta(hours=2)
+    item.save()
+
+    change = EventChange.objects.get(module=module)
+    assert len(change.changes) == 1
+
+
+@pytest.mark.django_db
+def test_deleting_event_informs_confirmed_participants(
+    phase_factory, offline_event_item_factory
+):
+    module = create_future_event(phase_factory, offline_event_item_factory)
+    enable_registration(module)
+    confirmed = services.register(module, "Jane", "jane@example.com")
+    services.confirm(confirmed.confirm_token)
+    services.register(module, "John", "john@example.com")
+    mail.outbox.clear()
+
+    module.delete()
+
+    assert len(mail.outbox) == 1
+    assert mail.outbox[0].to == ["jane@example.com"]
+    assert module.name in mail.outbox[0].subject
+
+
+@pytest.mark.django_db
+def test_reminder_task_sends_to_confirmed_participants(
+    phase_factory, offline_event_item_factory
+):
+    event_date = timezone.now() + timedelta(hours=40)
+    phase = phase_factory(
+        module__blueprint_type="OE",
+        start_date=event_date,
+        end_date=event_date + timedelta(hours=2),
+    )
+    module = phase.module
+    offline_event_item_factory(module=module, event_date=event_date)
+    enable_registration(module)
+    registration = services.register(module, "Jane", "jane@example.com")
+    services.confirm(registration.confirm_token)
+    EventRegistration.objects.filter(pk=registration.pk).update(
+        confirmed_at=timezone.now() - timedelta(hours=10)
+    )
+    mail.outbox.clear()
+
+    send_registration_reminders()
+
+    assert len(mail.outbox) == 1
+    assert mail.outbox[0].to == ["jane@example.com"]

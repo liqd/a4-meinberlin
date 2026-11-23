@@ -6588,3 +6588,15 @@ msgstr[1] "Noch %(counter)s Plätze sind frei."
 #: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html
 msgid "Registration for this event has ended."
 msgstr "Die Anmeldung für diese Veranstaltung ist beendet."
+
+#: adhocracy4/registrations/models.py
+msgid "Send at"
+msgstr "Senden am"
+
+#: adhocracy4/registrations/emails.py
+msgid "Place"
+msgstr "Ort"
+
+#: meinberlin/apps/offlineevents/views.py
+msgid "The registration settings have been updated."
+msgstr "Die Anmeldeeinstellungen wurden aktualisiert."

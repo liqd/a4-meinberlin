@@ -20,7 +20,9 @@ def get_registration_context(module):
     return {
         "event_settings": settings,
         "registration_status": services.registration_status(module),
-        "places_left": settings.places_left(),
+        "places_left": settings.places_left()
+        if settings.registration_enabled
+        else None,
         "registration_url": reverse(
             "a4registrations:register", kwargs={"module_slug": module.slug}
         ),

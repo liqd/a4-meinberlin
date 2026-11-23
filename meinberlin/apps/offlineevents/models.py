@@ -33,6 +33,17 @@ class OfflineEventItem(module_models.Item):
         )
 
     def save(self, *args, **kwargs):
+        old_event_date = None
+        event_date_changed = False
+        if self.pk:
+            old_event_date = (
+                type(self)
+                .objects.filter(pk=self.pk)
+                .values_list("event_date", flat=True)
+                .first()
+            )
+            event_date_changed = old_event_date != self.event_date
+
         super().save(*args, **kwargs)
         if not self.event_date or not self.module_id:
             return
@@ -44,3 +55,13 @@ class OfflineEventItem(module_models.Item):
         if self.name:
             self.module.name = self.name
             self.module.save()
+
+        if event_date_changed:
+            from adhocracy4.registrations import services as registration_services
+
+            # The module might have cached its old start date.
+            self.module.__dict__.pop("module_start", None)
+            self.module.__dict__.pop("module_end", None)
+            registration_services.record_event_change(
+                self.module, "event_date", old_event_date, self.event_date
+            )

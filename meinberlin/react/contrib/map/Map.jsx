@@ -56,6 +56,7 @@ export const Map = React.forwardRef(function Map (
               />
             )}
             {children}
+            <ShowMyLocationControl />
           </BaseMap>
           {hasLayer && (
             <p className="geomap__layer-note">
@@ -99,7 +100,6 @@ export const MapWithMarkers = ({
   return (
     <Map {...props}>
       {markerLayer}
-      <ShowMyLocationControl />
       {children}
     </Map>
   )

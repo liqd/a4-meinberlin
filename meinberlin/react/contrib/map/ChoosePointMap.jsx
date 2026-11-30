@@ -15,7 +15,7 @@ const translations = {
  * Choose-point map with the address search and the "show my location" action
  * from the design. The geolocation itself is handled by the shared
  * ShowMyLocationControl inside the map; this component only adds the labelled
- * button and forwards the found position to the point marker.
+ * button that triggers it.
  */
 const ChoosePointMap = ({ BaseMap = Map, apiUrl, input, ...mapProps }) => {
   const mapRef = useRef(null)
@@ -66,12 +66,6 @@ const ChoosePointMap = ({ BaseMap = Map, apiUrl, input, ...mapProps }) => {
     }
   }
 
-  const handleShowMyLocation = (latlng) => {
-    if (controlRef.current) {
-      setShowOutsideBoundsError(!controlRef.current.updateMarker(latlng))
-    }
-  }
-
   const handleShowMyLocationClick = () => {
     const container = mapRef.current?.getContainer()
     const button = container?.querySelector('.a4-show-my-location__button')
@@ -114,7 +108,6 @@ const ChoosePointMap = ({ BaseMap = Map, apiUrl, input, ...mapProps }) => {
         {...mapProps}
         ref={setMapRef}
         id="choose-point"
-        onShowMyLocation={handleShowMyLocation}
       >
         <AddMarkerControl
           point={mapProps.point}

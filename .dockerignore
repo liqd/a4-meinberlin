@@ -1,5 +1,5 @@
-venv/
 .venv/
+venv/
 node_modules/
 .git/
 .github/

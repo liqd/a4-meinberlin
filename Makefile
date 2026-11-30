@@ -1,4 +1,23 @@
-VIRTUAL_ENV ?= venv
+# One environment path for everything: uv syncs into it and every target runs
+# the binaries from it. An explicit UV_PROJECT_ENVIRONMENT wins over VIRTUAL_ENV,
+# absolute paths are kept and relative ones resolve against the checkout.
+VIRTUAL_ENV ?= .venv
+CHECKOUT_DIR := $(shell python3 -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$(CURDIR)")
+ENV_PATH := $(or $(UV_PROJECT_ENVIRONMENT),$(VIRTUAL_ENV),.venv)
+ENV_DIR := $(shell python3 -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "$(ENV_PATH)")
+ENV_BIN := $(ENV_DIR)/bin
+ENV_IGNORE := $(shell python3 -c 'import os, sys; print(os.path.relpath(sys.argv[1], sys.argv[2]))' "$(ENV_DIR)" "$(CHECKOUT_DIR)")
+DEFAULT_ENV_DIR := $(CHECKOUT_DIR)/.venv
+LEGACY_ENV_DIR := $(CHECKOUT_DIR)/venv
+ifeq ($(strip $(CHECKOUT_DIR)),)
+$(error python3 is required to resolve the checkout directory)
+endif
+ifeq ($(strip $(ENV_DIR)),)
+$(error python3 is required to resolve the project environment)
+endif
+override UV_PROJECT_ENVIRONMENT := $(ENV_DIR)
+export UV_PROJECT_ENVIRONMENT
+CLEAN_EXTERNAL_ENV ?= 0
 MEDIA_ROOT = media
 NODE_BIN = node_modules/.bin
 SOURCE_DIRS = meinberlin tests
@@ -39,13 +58,13 @@ all: help
 help:
 	@echo mein.berlin development tools
 	@echo
-	@echo It will either use an exisiting virtualenv if it was entered
-	@echo before or create a new one in the venv subdirectory.
+	@echo It manages the Python environment with uv in the .venv directory.
 	@echo
 	@echo usage:
 	@echo
 	@echo "  make install					-- install dev setup"
-	@echo "  make clean						-- delete node modules and venv"
+	@echo "  make clean						-- delete node modules and checkout-local environments"
+	@echo "  CLEAN_EXTERNAL_ENV=1 make clean	-- also remove the configured external environment"
 	@echo "  make fixtures					-- install regions"
 	@echo "  make server					-- start a dev server"
 	@echo "  make watch						-- start a dev server and rebuild js and css files on changes"
@@ -74,6 +93,7 @@ help:
 	@echo "  make postgres-stop				-- stops the local postgres cluster"
 	@echo "  make postgres-create			-- create the local postgres cluster (only works on ubuntu 20.04)"
 	@echo "  make local-a4					-- patch to use local a4 (needs to have path ../adhocracy4)"
+	@echo "  make bump-a4					-- update a4 to the latest commit on its configured branch"
 	@echo "  make celery-worker-start		-- starts the celery worker in the foreground"
 	@echo "  make celery-worker-status		-- lists all registered tasks and active worker nodes"
 	@echo "  make celery-worker-dummy-task	-- calls the dummy task and prints result from redis"
@@ -84,16 +104,32 @@ help:
 install:
 	npm install --no-save
 	npm run build
-	if [ ! -f $(VIRTUAL_ENV)/bin/python3 ]; then python3 -m venv $(VIRTUAL_ENV); fi
-	$(VIRTUAL_ENV)/bin/python3 -m pip install --upgrade -r requirements/dev.txt
-	$(VIRTUAL_ENV)/bin/python3 manage.py migrate
+	uv sync
+	"$(ENV_BIN)/python" manage.py migrate
 	mkdir -p $(MEDIA_ROOT)
 
 .PHONY: clean
 clean:
+	@case "$(CHECKOUT_DIR)" in /*) ;; *) echo "Invalid checkout path: $(CHECKOUT_DIR)" >&2; exit 1 ;; esac
+	@case "$(ENV_DIR)" in /*) ;; *) echo "Invalid environment path: $(ENV_DIR)" >&2; exit 1 ;; esac
 	if [ -f package-lock.json ]; then rm package-lock.json; fi
 	if [ -d node_modules ]; then rm -rf node_modules; fi
-	if [ -d venv ]; then rm -rf venv; fi
+	@for env_dir in "$(ENV_DIR)" "$(DEFAULT_ENV_DIR)" "$(LEGACY_ENV_DIR)"; do \
+		[ -d "$$env_dir" ] || continue; \
+		case "$(CHECKOUT_DIR)" in \
+			"$$env_dir"/*) echo "Refusing to remove directory containing the checkout: $$env_dir"; continue ;; \
+		esac; \
+		case "$$env_dir" in \
+			"/"|"$(CHECKOUT_DIR)") echo "Refusing to remove protected path: $$env_dir" ;; \
+			"$(CHECKOUT_DIR)"/*) rm -rf "$$env_dir" || exit 1 ;; \
+			*) \
+				if [ "$(CLEAN_EXTERNAL_ENV)" = "1" ]; then \
+					rm -rf "$$env_dir" || exit 1; \
+				else \
+					echo "Skipping external environment: $$env_dir (set CLEAN_EXTERNAL_ENV=1 to remove it)"; \
+				fi ;; \
+		esac; \
+	done
 
 .PHONY: fixtures
 fixtures:
@@ -106,34 +142,34 @@ fixtures:
 	# set start date of last phase to today + 62
 	$(SED) -i "s/2023-02-28T23:00:00Z/$(START_3)/g" meinberlin/fixtures/phases.json
 	$(SED) -i "s/2023-03-31T21:59:00Z/$(END_3)/g" meinberlin/fixtures/phases.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/site-dev.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/users.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/accounts.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/administrative_districts.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/map-preset.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/organisations.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/projects.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/modules.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/phases.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/maps.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/polls.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/live_questions.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/categories.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/documents.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/labels.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/moderationtasks.json
-	$(VIRTUAL_ENV)/bin/python3 manage.py loaddata meinberlin/fixtures/votes.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/site-dev.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/users.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/accounts.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/administrative_districts.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/map-preset.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/organisations.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/projects.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/modules.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/phases.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/maps.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/polls.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/live_questions.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/categories.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/documents.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/labels.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/moderationtasks.json
+	"$(ENV_BIN)/python" manage.py loaddata meinberlin/fixtures/votes.json
 	git restore meinberlin/fixtures/phases.json
 
 .PHONY: server
 server:
-	$(VIRTUAL_ENV)/bin/python3 manage.py runserver 8003
+	"$(ENV_BIN)/python" manage.py runserver 8003
 
 .PHONY: watch
 watch:
 	trap 'kill %1' KILL; \
 	npm run watch & \
-	$(VIRTUAL_ENV)/bin/python3 manage.py runserver $(WATCH_ADDRESS)
+	"$(ENV_BIN)/python" manage.py runserver $(WATCH_ADDRESS)
 
 .PHONY: run
 run:
@@ -145,33 +181,33 @@ run:
 			*) PORT="$$ARG";; \
 		esac; \
 	elif [ "$(origin RUN_PORT)" = "file" ]; then \
-		PORT="$$($(VIRTUAL_ENV)/bin/python3 scripts/free_port.py "$$HOST" "$$PORT")"; \
+		PORT="$$("$(ENV_BIN)/python" scripts/free_port.py "$$HOST" "$$PORT")"; \
 	fi; \
 	echo "Serving on http://$$HOST:$$PORT"; \
 	npm run build && \
-	$(VIRTUAL_ENV)/bin/granian --interface wsgi --host "$$HOST" --port "$$PORT" meinberlin.config.wsgi:application
+	"$(ENV_BIN)/granian" --interface wsgi --host "$$HOST" --port "$$PORT" meinberlin.config.wsgi:application
 
 .PHONY: background
 background:
-	$(VIRTUAL_ENV)/bin/python3 manage.py process_tasks
+	"$(ENV_BIN)/python" manage.py process_tasks
 
 .PHONY: test
 test:
-	$(VIRTUAL_ENV)/bin/py.test --reuse-db
+	"$(ENV_BIN)/py.test" --reuse-db
 	npm run testNoCov
 
 .PHONY: pytest
 pytest:
-	$(VIRTUAL_ENV)/bin/py.test --reuse-db
+	"$(ENV_BIN)/py.test" --reuse-db
 
 .PHONY: pytest-lastfailed
 pytest-lastfailed:
-	$(VIRTUAL_ENV)/bin/py.test --reuse-db --last-failed
+	"$(ENV_BIN)/py.test" --reuse-db --last-failed
 
 .PHONY: pytest-clean
 pytest-clean:
 	if [ -f test_db.sqlite3 ]; then rm test_db.sqlite3; fi
-	$(VIRTUAL_ENV)/bin/py.test
+	"$(ENV_BIN)/py.test"
 
 .PHONY: jstest
 jstest:
@@ -191,22 +227,22 @@ jstest-updateSnapshots:
 
 .PHONY: coverage
 coverage:
-	$(VIRTUAL_ENV)/bin/py.test --reuse-db --cov --cov-report=html
+	"$(ENV_BIN)/py.test" --reuse-db --cov --cov-report=html
 
 .PHONY: lint
 lint:
 	EXIT_STATUS=0; \
-	$(VIRTUAL_ENV)/bin/isort --diff -c $(SOURCE_DIRS) ||  EXIT_STATUS=$$?; \
-	$(VIRTUAL_ENV)/bin/flake8 $(SOURCE_DIRS) --exclude migrations,settings ||  EXIT_STATUS=$$?; \
+	"$(ENV_BIN)/isort" --diff -c $(SOURCE_DIRS) ||  EXIT_STATUS=$$?; \
+	"$(ENV_BIN)/flake8" $(SOURCE_DIRS) --exclude migrations,settings ||  EXIT_STATUS=$$?; \
 	npm run lint ||  EXIT_STATUS=$$?; \
-	$(VIRTUAL_ENV)/bin/python manage.py makemigrations --dry-run --check --noinput || EXIT_STATUS=$$?; \
+	"$(ENV_BIN)/python" manage.py makemigrations --dry-run --check --noinput || EXIT_STATUS=$$?; \
 	exit $${EXIT_STATUS}
 
 .PHONY: lint-quick
 lint-quick:
 	EXIT_STATUS=0; \
 	npm run lint-staged ||  EXIT_STATUS=$$?; \
-	$(VIRTUAL_ENV)/bin/python manage.py makemigrations --dry-run --check --noinput || EXIT_STATUS=$$?; \
+	"$(ENV_BIN)/python" manage.py makemigrations --dry-run --check --noinput || EXIT_STATUS=$$?; \
 	exit $${EXIT_STATUS}
 
 .PHONY: lint-js-fix
@@ -219,27 +255,27 @@ lint-js-fix:
 .PHONY: lint-html-fix
 lint-html-fix:
 	EXIT_STATUS=0; \
-	$(VIRTUAL_ENV)/bin/djlint $(ARGUMENTS) --reformat --profile=django --ignore=H030,H031,T002 || EXIT_STATUS=$$?; \
+	"$(ENV_BIN)/djlint" $(ARGUMENTS) --reformat --profile=django --ignore=H030,H031,T002 || EXIT_STATUS=$$?; \
 	exit $${EXIT_STATUS}
 
 .PHONY: lint-html-files
 lint-html-files:
 	EXIT_STATUS=0; \
-	$(VIRTUAL_ENV)/bin/djlint $(ARGUMENTS) --profile=django --ignore=H030,H031,T002 || EXIT_STATUS=$$?; \
+	"$(ENV_BIN)/djlint" $(ARGUMENTS) --profile=django --ignore=H030,H031,T002 || EXIT_STATUS=$$?; \
 	exit $${EXIT_STATUS}
 
 .PHONY: lint-python-files
 lint-python-files:
 	EXIT_STATUS=0; \
-	$(VIRTUAL_ENV)/bin/black $(ARGUMENTS) || EXIT_STATUS=$$?; \
-	$(VIRTUAL_ENV)/bin/isort $(ARGUMENTS) --filter-files || EXIT_STATUS=$$?; \
-	$(VIRTUAL_ENV)/bin/flake8 $(ARGUMENTS) || EXIT_STATUS=$$?; \
+	"$(ENV_BIN)/black" $(ARGUMENTS) || EXIT_STATUS=$$?; \
+	"$(ENV_BIN)/isort" $(ARGUMENTS) --filter-files || EXIT_STATUS=$$?; \
+	"$(ENV_BIN)/flake8" $(ARGUMENTS) || EXIT_STATUS=$$?; \
 	exit $${EXIT_STATUS}
 
 .PHONY: po
 po:
-	$(VIRTUAL_ENV)/bin/python manage.py makemessages --all --no-obsolete -d django --extension html,email,py --ignore '$(CURDIR)/node_modules/adhocracy4/adhocracy4/*'
-	$(VIRTUAL_ENV)/bin/python manage.py makemessages --all --no-obsolete -d djangojs --ignore '$(VIRTUAL_ENV)/*' --ignore '$(CURDIR)/node_modules/dsgvo-video-embed/dist/*'
+	"$(ENV_BIN)/python" manage.py makemessages --all --no-obsolete -d django --extension html,email,py --ignore '$(ENV_IGNORE)/*' --ignore 'node_modules/adhocracy4/adhocracy4/*'
+	"$(ENV_BIN)/python" manage.py makemessages --all --no-obsolete -d djangojs --ignore '$(ENV_IGNORE)/*' --ignore 'node_modules/dsgvo-video-embed/dist/*'
 	$(foreach file, $(wildcard locale/*/LC_MESSAGES/django*.po), \
 		$(SED) -i 's%#: .*/adhocracy4%#: adhocracy4%' $(file);)
 	$(foreach file, $(wildcard locale/*/LC_MESSAGES/django*.po), \
@@ -249,16 +285,16 @@ po:
 
 .PHONY: mo
 mo:
-	$(VIRTUAL_ENV)/bin/python manage.py compilemessages
+	"$(ENV_BIN)/python" manage.py compilemessages
 
 .PHONY: release
 release: export DJANGO_SETTINGS_MODULE ?= meinberlin.config.settings.build
 release:
-	npm install --silent
+	npm install
 	npm run build:prod
-	$(VIRTUAL_ENV)/bin/python3 -m pip install -r requirements.txt -q
-	$(VIRTUAL_ENV)/bin/python3 manage.py compilemessages -v0
-	$(VIRTUAL_ENV)/bin/python3 manage.py collectstatic --noinput -v0
+	uv sync --locked --no-default-groups --extra prod
+	"$(ENV_BIN)/python" manage.py compilemessages -v0
+	"$(ENV_BIN)/python" manage.py collectstatic --noinput -v0
 
 .PHONY: postgres-start
 start-postgres:
@@ -284,10 +320,16 @@ create-postgres:
 .PHONY: local-a4
 local-a4:
 	if [ -d "../adhocracy4" ]; then \
-		$(VIRTUAL_ENV)/bin/python -m pip install --upgrade ../adhocracy4; \
-		$(VIRTUAL_ENV)/bin/python manage.py migrate; \
+		uv pip install --python "$(ENV_BIN)/python" --reinstall ../adhocracy4; \
+		"$(ENV_BIN)/python" manage.py migrate; \
 		npm link ../adhocracy4; \
 	fi
+
+.PHONY: bump-a4
+bump-a4:
+	uv lock --upgrade-package adhocracy4
+	npm update adhocracy4
+	./scripts/a4-check.sh
 
 .PHONY: local-dsgvo
 local-dsgvo:
@@ -297,19 +339,19 @@ local-dsgvo:
 
 .PHONY: celery-worker-start
 celery-worker-start:
-	$(VIRTUAL_ENV)/bin/celery --app meinberlin worker --loglevel INFO
+	"$(ENV_BIN)/celery" --app meinberlin worker --loglevel INFO
 
 .PHONY: celery-worker-status
 celery-worker-status:
-	$(VIRTUAL_ENV)/bin/celery --app meinberlin inspect registered
+	"$(ENV_BIN)/celery" --app meinberlin inspect registered
 
 .PHONY: celery-worker-dummy-task
 celery-worker-dummy-task:
-	$(VIRTUAL_ENV)/bin/celery --app meinberlin call dummy_task | awk '{print "celery-task-meta-"$$0}' | xargs redis-cli get | python3 -m json.tool
+	"$(ENV_BIN)/celery" --app meinberlin call dummy_task | awk '{print "celery-task-meta-"$$0}' | xargs redis-cli get | python3 -m json.tool
 
 .PHONY: celery-beat
 celery-beat:
-	$(VIRTUAL_ENV)/bin/celery --app meinberlin beat --loglevel INFO -S django
+	"$(ENV_BIN)/celery" --app meinberlin beat --loglevel INFO -S django
 
 # allow positional arguments for other targets (e.g. `make watch 8017`)
 %:

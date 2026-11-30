@@ -1029,7 +1029,7 @@ msgstr "Bitte fügen Sie jedem Bild einen Alternativtext hinzu."
 
 #: adhocracy4/images/widgets.py:27
 msgid "Select a picture from a local folder."
-msgstr "Wählen Sie ein Bild von Ihrem Gerät aus."
+msgstr "Wählen Sie ein Bild"
 
 #: adhocracy4/labels/dashboard.py:15
 #: meinberlin/templates/a4labels/includes/module_labels_form.html:6
@@ -6712,22 +6712,6 @@ msgstr ""
 "                        <a href=\"%(privacy_policy)s\" "
 "target=\"_blank\">Datenschutzbestimmungen</a>\n"
 "                        gelesen habe und akzeptiere."
-
-#: adhocracy4/polls/templates/a4polls/poll_detail.html
-msgid "Start poll"
-msgstr "Umfrage beginnen"
-
-#: adhocracy4/polls/models.py
-msgid "Presentation"
-msgstr "Darstellung"
-
-#: adhocracy4/polls/models.py
-msgid "One question per step"
-msgstr "Eine Frage pro Schritt"
-
-#: adhocracy4/polls/models.py
-msgid "All questions on one page"
-msgstr "Alle Fragen auf einer Seite"
 
 #: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html
 #: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html

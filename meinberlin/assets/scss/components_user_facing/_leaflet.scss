@@ -167,9 +167,11 @@
   min-height: 43px;
 }
 
-// adhocracy4 adds a browser focus ring around the address field. The wizard
-// already draws a 2px black border there, so the ring looks like a second,
-// slightly offset border. The black border stays the visual focus indicator.
-.a4-choose-point-map .a4-combo-box__input-wrapper:has(input:focus) {
+// adhocracy4 adds a browser focus ring around the address field. In the wizard
+// it collides with the 2px black design border and reads as a second, thinner
+// border. Replace it with a thicker inner frame, which keeps a visible focus
+// indicator without an offset double border.
+.step-wizard__step--location .a4-combo-box__input-wrapper:has(input:focus) {
   outline: none;
+  box-shadow: inset 0 0 0 2px $black;
 }

@@ -125,9 +125,6 @@ class AbstractIdeaCreateView(
         form.instance.module = self.module
         return super().form_valid(form)
 
-    def get_success_url(self):
-        return f"{self.object.get_absolute_url()}?created=1"
-
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
         kwargs["module"] = self.module
@@ -143,6 +140,9 @@ class IdeaCreateView(AbstractIdeaCreateView):
     form_class = forms.IdeaForm
     permission_required = "meinberlin_ideas.add_idea"
     template_name = "meinberlin_ideas/idea_create_form.html"
+
+    def get_success_url(self):
+        return f"{self.object.get_absolute_url()}?created=1"
 
 
 class AbstractIdeaUpdateView(

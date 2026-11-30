@@ -192,3 +192,118 @@ def test_unknown_selected_layer_is_cleared(module, area_settings_factory):
         form.save()
 
     assert MapLayer.objects.get(module=module).is_active is False
+
+
+@pytest.mark.django_db
+def test_service_is_resolved_once_for_all_its_layers(module, area_settings_factory):
+    area_settings = area_settings_factory(module=module)
+    layers = [
+        {
+            "name": "Straßenbäume",
+            "service_url": "https://gdi.berlin.de/services/wms/baumbestand",
+            "layer_name": "strassenbaeume",
+            "title": "Straßenbäume",
+            "attribution": "GDI Berlin",
+            "is_available": True,
+            "opacity": 100,
+            "key": "https://gdi.berlin.de/services/wms/baumbestand|strassenbaeume",
+        },
+        {
+            "name": "Anlagenbäume",
+            "service_url": "https://gdi.berlin.de/services/wms/baumbestand",
+            "layer_name": "anlagenbaeume",
+            "title": "Anlagenbäume",
+            "attribution": "GDI Berlin",
+            "is_available": True,
+            "opacity": 100,
+            "key": "https://gdi.berlin.de/services/wms/baumbestand|anlagenbaeume",
+        },
+    ]
+
+    with patch(
+        "meinberlin.apps.maps.dashboard.gdi_wms.get_service_layers",
+        return_value=service_layers(layers),
+    ) as get_service_layers:
+        form = ExtendedAreaSettingsForm(
+            data=form_data(area_settings.polygon, layers),
+            instance=module,
+        )
+        assert form.is_valid(), form.errors
+
+    assert get_service_layers.call_count == 1
+
+
+@pytest.mark.django_db
+def test_unreachable_service_is_resolved_once_for_all_its_layers(
+    module, area_settings_factory
+):
+    area_settings = area_settings_factory(module=module)
+    layers = [
+        {
+            "name": "Straßenbäume",
+            "service_url": "https://gdi.berlin.de/services/wms/baumbestand",
+            "layer_name": "strassenbaeume",
+            "title": "Straßenbäume",
+            "attribution": "GDI Berlin",
+            "key": "https://gdi.berlin.de/services/wms/baumbestand|strassenbaeume",
+        },
+        {
+            "name": "Anlagenbäume",
+            "service_url": "https://gdi.berlin.de/services/wms/baumbestand",
+            "layer_name": "anlagenbaeume",
+            "title": "Anlagenbäume",
+            "attribution": "GDI Berlin",
+            "key": "https://gdi.berlin.de/services/wms/baumbestand|anlagenbaeume",
+        },
+    ]
+
+    with patch(
+        "meinberlin.apps.maps.dashboard.gdi_wms.get_service_layers",
+        side_effect=gdi_wms.MapLayerError("unreachable", "unreachable"),
+    ) as get_service_layers:
+        form = ExtendedAreaSettingsForm(
+            data=form_data(area_settings.polygon, layers, layers[0]["key"]),
+            instance=module,
+        )
+        assert form.is_valid(), form.errors
+        form.save()
+
+    assert get_service_layers.call_count == 1
+    assert MapLayer.objects.filter(module=module, is_available=False).count() == 2
+
+
+@pytest.mark.django_db
+def test_submitted_attribution_is_treated_as_plain_text(module, area_settings_factory):
+    area_settings = area_settings_factory(module=module)
+    layer = {
+        "name": "Straßenbäume",
+        "service_url": "https://gdi.berlin.de/services/wms/baumbestand",
+        "layer_name": "strassenbaeume",
+        "title": "Straßenbäume",
+        "attribution": '<img src=x onerror="alert(1)">',
+        "key": "https://gdi.berlin.de/services/wms/baumbestand|strassenbaeume",
+    }
+
+    with patch(
+        "meinberlin.apps.maps.dashboard.gdi_wms.get_service_layers",
+        side_effect=gdi_wms.MapLayerError("unreachable", "unreachable"),
+    ):
+        form = ExtendedAreaSettingsForm(
+            data=form_data(area_settings.polygon, [layer], layer["key"]),
+            instance=module,
+        )
+        assert form.is_valid(), form.errors
+        form.save()
+
+    saved = MapLayer.objects.get(module=module)
+    assert saved.attribution == ("&lt;img src=x onerror=&quot;alert(1)&quot;&gt;")
+
+
+def test_attribution_is_trimmed_limited_and_escaped_once():
+    clean = ExtendedAreaSettingsForm._clean_attribution
+
+    assert clean({"attribution": "  GDI Berlin  "}) == "GDI Berlin"
+    assert clean({"attribution": "x" * 600}) == "x" * 500
+
+    once = clean({"attribution": "<b>GDI</b>"})
+    assert clean({"attribution": once}) == once

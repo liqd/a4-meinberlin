@@ -1,8 +1,10 @@
 import json
+from html import unescape
 
 from django import forms
 from django.db import transaction
 from django.utils import timezone
+from django.utils.html import escape
 from django.utils.translation import gettext_lazy as _
 
 from adhocracy4.dashboard import components
@@ -73,7 +75,8 @@ class ExtendedAreaSettingsForm(AreaSettingsForm):
     def clean_map_layers(self):
         layers = self._parse_map_layers()
         seen = set()
-        return [self._clean_layer(layer, seen) for layer in layers]
+        services = {}
+        return [self._clean_layer(layer, seen, services) for layer in layers]
 
     def _parse_map_layers(self):
         raw_layers = self.cleaned_data.get("map_layers") or "[]"
@@ -91,7 +94,7 @@ class ExtendedAreaSettingsForm(AreaSettingsForm):
             )
         return layers
 
-    def _clean_layer(self, layer_data, seen):
+    def _clean_layer(self, layer_data, seen, services):
         if not isinstance(layer_data, dict):
             raise forms.ValidationError(_("The map layers could not be read."))
 
@@ -107,11 +110,10 @@ class ExtendedAreaSettingsForm(AreaSettingsForm):
         except gdi_wms.MapLayerError as error:
             raise forms.ValidationError(error.message)
 
-        try:
-            service = gdi_wms.get_service_layers(service_id)
-        except gdi_wms.MapLayerError as error:
-            if error.code != "unreachable":
-                raise forms.ValidationError(error.message)
+        service = self._resolve_service(service_id, services)
+        if isinstance(service, gdi_wms.MapLayerError):
+            if service.code != "unreachable":
+                raise forms.ValidationError(service.message)
             return self._unavailable_layer(layer_data, service_id, layer_name, seen)
 
         layer = next(
@@ -158,12 +160,30 @@ class ExtendedAreaSettingsForm(AreaSettingsForm):
             "service_url": service_url,
             "layer_name": layer_name[:255],
             "title": str(layer_data.get("title", "")).strip()[:500],
-            "attribution": str(layer_data.get("attribution", "")).strip()[:500],
+            "attribution": self._clean_attribution(layer_data),
             "is_available": False,
             "opacity": self._clean_opacity(layer_data),
             "last_checked_at": timezone.now(),
             "key": key,
         }
+
+    @staticmethod
+    def _resolve_service(service_id, services):
+        """Resolve each service at most once per form validation."""
+        if service_id not in services:
+            try:
+                services[service_id] = gdi_wms.get_service_layers(service_id)
+            except gdi_wms.MapLayerError as error:
+                services[service_id] = error
+        return services[service_id]
+
+    @staticmethod
+    def _clean_attribution(layer_data):
+        # Leaflet renders attribution as HTML, so submitted text is escaped to
+        # keep it plain text. Unescaping first keeps repeated saves from
+        # double-escaping a value that was already escaped before.
+        attribution = unescape(str(layer_data.get("attribution", "")).strip())
+        return escape(attribution)[:500]
 
     @staticmethod
     def _clean_opacity(layer_data):

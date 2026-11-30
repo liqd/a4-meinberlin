@@ -1,8 +1,9 @@
+import django from 'django'
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import { widget as ReactWidget } from 'adhocracy4'
+import ChoosePointMap from 'adhocracy4/adhocracy4/maps_react/static/a4maps_react/ChoosePointMap'
 import { Map } from './Map'
-import ChoosePointMap from './ChoosePointMap'
 
 function init () {
   ReactWidget.initialise('a4', 'react-choose-point', function (el) {
@@ -14,6 +15,8 @@ function init () {
           BaseMap={Map}
           input={el.nextElementSibling}
           apiUrl="/api/geodata/search"
+          showMyLocation
+          showMyLocationLabel={django.gettext('Show my location')}
           {...props.map}
         />
       </React.StrictMode>

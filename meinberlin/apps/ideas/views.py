@@ -125,6 +125,9 @@ class AbstractIdeaCreateView(
         form.instance.module = self.module
         return super().form_valid(form)
 
+    def get_success_url(self):
+        return f"{self.object.get_absolute_url()}?created=1"
+
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
         kwargs["module"] = self.module

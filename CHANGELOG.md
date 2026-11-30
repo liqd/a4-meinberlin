@@ -11,6 +11,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 - Initiators can add additional map layers from Berlin GDI
 - Captcha: self-hosted Cap captcha for registration, guest registration, contact forms and polls
+- Maps: "Show my location" button with a location marker on the project, map idea and Kiezradar maps
 
 ### Changed
 

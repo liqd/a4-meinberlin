@@ -6608,3 +6608,11 @@ msgstr "Anmeldung stornieren"
 #: adhocracy4/registrations/models.py
 msgid "Consent given at"
 msgstr "Einwilligung erteilt am"
+
+#: adhocracy4/registrations/models.py
+msgid "Site URL"
+msgstr "Seiten-URL"
+
+#: adhocracy4/registrations/models.py
+msgid "Base URL of the site the registration was made on. Used for the links in the registration emails."
+msgstr "Basis-URL der Seite, auf der die Anmeldung erfolgt ist. Wird für die Links in den Anmelde-E-Mails verwendet."

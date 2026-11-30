@@ -14,7 +14,7 @@
           action="{{ request.path }}"
           method="post">
         {% csrf_token %}
-        {% include 'a4forms/includes/form_checkbox_field.html' with field=form.registration_enabled %}
+        {% include 'a4dashboard/includes/form_checkbox_field.html' with field=form.registration_enabled %}
         {% include 'meinberlin_contrib/includes/form_field.html' with field=form.max_participants %}
         <div class="u-spacer-bottom">
             <input type="submit" class="btn btn--primary" value="{% translate 'Save' %}" />

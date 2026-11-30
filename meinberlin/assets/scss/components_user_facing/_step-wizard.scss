@@ -124,6 +124,12 @@
 
 .step-wizard__step .ck.ck-editor .ck-editor__main > .ck-editor__editable {
     border: 2px solid $black;
+    min-height: 96px;
+    height: 96px;
+}
+
+.step-wizard__step--location {
+    gap: 0.5 * $spacer;
 }
 
 .step-wizard__step input.js-contact-email {
@@ -168,13 +174,25 @@
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: $spacer;
+        gap: 0;
     }
 
     .step-wizard__actions > .form-actions__left,
     .step-wizard__actions > .form-actions__right {
-        flex: 0 0 auto;
+        flex: 1 1 0;
         flex-direction: row;
+        width: auto;
+    }
+
+    .step-wizard__actions > .form-actions__left {
+        justify-content: center;
+    }
+
+    .step-wizard__actions > .form-actions__right {
+        justify-content: flex-end;
+    }
+
+    .step-wizard__actions .step-wizard__cancel {
         width: auto;
     }
 

@@ -126,3 +126,34 @@
     animation-duration: 1.6s;
   }
 }
+
+.a4-choose-point-map__search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.a4-choose-point-map__search .a4-address-search {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.a4-choose-point-map__location {
+  gap: 8px;
+  white-space: nowrap;
+}
+
+@media (max-width: $breakpoint-palm) {
+  .a4-choose-point-map__location {
+    width: 100%;
+  }
+}
+
+// Berlin's generic [class*="modul-"] rule adds a 50px bottom margin to the
+// map wrapper. Inside the location step it would create a large gap before
+// the location label.
+.a4-choose-point-map .modul-geomap {
+  margin-bottom: 0;
+}

@@ -72,6 +72,9 @@ module.exports = {
     unload_warning: {
       import: './meinberlin/assets/js/unload_warning.js'
     },
+    ckeditor_heading_shortcuts: {
+      import: './meinberlin/assets/js/ckeditor_heading_shortcuts.js'
+    },
     contact_information: {
       import: './meinberlin/assets/js/contact_information.js'
     },
@@ -230,6 +233,10 @@ module.exports = {
         'leaflet-draw/dist/leaflet.draw.css',
         'adhocracy4/adhocracy4/maps/static/a4maps/a4maps_choose_polygon_with_preset.js'
       ],
+      dependOn: 'adhocracy4'
+    },
+    map_layers_dashboard: {
+      import: ['./meinberlin/assets/js/map_layers_dashboard.js'],
       dependOn: 'adhocracy4'
     },
     category_formset: {

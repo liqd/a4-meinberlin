@@ -9,6 +9,8 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 ### Added
 - Follow suggestion banner after submitting an idea/proposal or interacting with a project via comments, ratings or votes; shown to users only once per 30 days
+- Initiators can add additional map layers from Berlin GDI
+- Captcha: self-hosted Cap captcha for registration, guest registration, contact forms and polls
 
 ### Changed
 

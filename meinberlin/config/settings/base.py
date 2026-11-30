@@ -80,6 +80,7 @@ INSTALLED_APPS = (
     "widget_tweaks",
     "adhocracy4.actions",
     "adhocracy4.administrative_districts",
+    "adhocracy4.captcha",
     "adhocracy4.categories",
     "adhocracy4.ckeditor",
     "adhocracy4.comments",  # needed for comment model
@@ -459,6 +460,13 @@ BLEACH_LIST = {
     },
 }
 
+# Email bodies (newsletters, platform emails) may additionally contain
+# headings. Derived from "image-editor" so both profiles stay in sync.
+BLEACH_LIST["email-editor"] = {
+    **BLEACH_LIST["image-editor"],
+    "tags": sorted(BLEACH_LIST["image-editor"]["tags"] + ["h2", "h3", "h4"]),
+}
+
 # adhocracy4
 
 A4_ORGANISATIONS_MODEL = "meinberlin_organisations.Organisation"
@@ -587,9 +595,37 @@ A4_DASHBOARD = {
 A4_ACTIONS_PHASE_ENDS_HOURS = 48
 ACTIONS_OFFLINE_EVENT_STARTING_HOURS = 72
 
-# Add a Captcheck captcha URL in the production server's local.py to use it
-# Captcha software we use: https://source.netsyms.com/Netsyms/Captcheck
+# Captcha defaults live in local.py (see local.py.template) and deployment
+# configuration. The legacy Captcheck URL is disabled when empty.
 CAPTCHA_URL = ""
+
+
+def add_csp_nonce_to_policies(settings_globals):
+    """Add django-csp's per-request nonce to the effective CSP directives."""
+    from csp.constants import NONCE
+
+    for setting_name in (
+        "CONTENT_SECURITY_POLICY",
+        "CONTENT_SECURITY_POLICY_REPORT_ONLY",
+    ):
+        policy = settings_globals.get(setting_name)
+        if not policy:
+            continue
+        directives = policy.setdefault("DIRECTIVES", {})
+        for directive in ("script-src-elem", "style-src-elem"):
+            values = directives.get(directive)
+            if values is None:
+                values = ["'self'"]
+                directives[directive] = values
+            elif isinstance(values, str):
+                values = [values]
+                directives[directive] = values
+            elif not isinstance(values, list):
+                values = list(values)
+                directives[directive] = values
+            if NONCE not in values:
+                values.append(NONCE)
+
 
 # Celery configuration
 CELERY_BROKER_URL = "redis://localhost:6379"
@@ -796,6 +832,48 @@ CKEDITOR_5_CONFIGS = {
             ],
             "previewsInData": True,
         },
+    },
+}
+
+# Email editor: same as "image-editor", plus headings. The email template
+# renders the subject as <h1> and the greeting as <h3>, so in-body headings
+# start at <h2>: "Heading 1" -> h2, "Heading 2" -> h3, "Heading 3" -> h4.
+CKEDITOR_5_CONFIGS["email-editor"] = {
+    **CKEDITOR_5_CONFIGS["image-editor"],
+    "toolbar": {
+        **CKEDITOR_5_CONFIGS["image-editor"]["toolbar"],
+        "items": [
+            "heading",
+            "|",
+            *CKEDITOR_5_CONFIGS["image-editor"]["toolbar"]["items"],
+        ],
+    },
+    "heading": {
+        "options": [
+            {
+                "model": "paragraph",
+                "title": "Absatz",
+                "class": "ck-heading_paragraph",
+            },
+            {
+                "model": "heading1",
+                "view": "h2",
+                "title": "Überschrift 1",
+                "class": "ck-heading_heading1",
+            },
+            {
+                "model": "heading2",
+                "view": "h3",
+                "title": "Überschrift 2",
+                "class": "ck-heading_heading2",
+            },
+            {
+                "model": "heading3",
+                "view": "h4",
+                "title": "Überschrift 3",
+                "class": "ck-heading_heading3",
+            },
+        ],
     },
 }
 # BO external footer

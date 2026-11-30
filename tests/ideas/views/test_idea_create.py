@@ -45,6 +45,7 @@ def test_user_can_create_idea_during_active_phase(
         response = client.post(url, idea)
         assert response.status_code == 302
         assert redirect_target(response) == "idea-detail"
+        assert response.url.endswith("?created=1")
         count = models.Idea.objects.all().count()
         assert count == 1
 

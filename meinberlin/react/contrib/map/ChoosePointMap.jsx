@@ -1,5 +1,5 @@
 import django from 'django'
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import AddressSearch from 'adhocracy4/adhocracy4/maps_react/static/a4maps_react/AddressSearch'
 import AddMarkerControl from 'adhocracy4/adhocracy4/maps_react/static/a4maps_react/AddMarkerControl'
 import Alert from 'adhocracy4/adhocracy4/static/Alert'
@@ -20,6 +20,30 @@ const ChoosePointMap = ({ BaseMap = Map, apiUrl, input, ...mapProps }) => {
   const mapRef = useRef(null)
   const controlRef = useRef(null)
   const [showOutsideBoundsError, setShowOutsideBoundsError] = useState(false)
+
+  useEffect(() => {
+    let observer
+    let retry
+
+    const setup = () => {
+      const map = mapRef.current
+      if (!map) {
+        retry = window.setTimeout(setup, 100)
+        return
+      }
+
+      map.invalidateSize()
+      observer = new ResizeObserver(() => map.invalidateSize())
+      observer.observe(map.getContainer())
+    }
+
+    setup()
+
+    return () => {
+      window.clearTimeout(retry)
+      observer?.disconnect()
+    }
+  }, [])
 
   const flyToCoordinates = (coordinates) => {
     const map = mapRef.current

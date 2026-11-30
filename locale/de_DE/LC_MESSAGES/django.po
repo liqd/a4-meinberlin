@@ -6702,3 +6702,11 @@ msgstr "Die Standortbestimmung hat zu lange gedauert. Bitte versuchen Sie es ern
 #: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
 msgid "Your location is outside the map area. The map was not moved."
 msgstr "Ihr Standort liegt außerhalb des Kartenbereichs. Die Karte wurde nicht verschoben."
+
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html
+msgid "Your idea has been created."
+msgstr "Ihre Idee wurde erstellt."
+
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html
+msgid "You can edit it anytime: click the ⋯ menu and choose Edit."
+msgstr "Sie können sie jederzeit bearbeiten: Klicken Sie dazu auf das Menü ⋯ und wählen Sie Bearbeiten."

@@ -142,6 +142,8 @@
 
 .a4-choose-point-map__location {
   gap: 8px;
+  height: 43px;
+  min-height: 43px;
   white-space: nowrap;
 }
 
@@ -156,4 +158,9 @@
 // the location label.
 .a4-choose-point-map .modul-geomap {
   margin-bottom: 0;
+}
+
+.a4-choose-point-map .a4-address-search .form-control {
+  height: 43px;
+  min-height: 43px;
 }

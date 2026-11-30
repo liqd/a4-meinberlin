@@ -7,24 +7,8 @@
 
 {% block content %}
 <div id="layout-grid__area--maincontent">
-    <div class="step-wizard-header">
-        <a href="{{ module.get_absolute_url }}" class="step-wizard-header__back" data-step-wizard-back-link data-wizard-anchor>
-            <i class="fa fa-arrow-left" aria-hidden="true"></i>
-            {% translate 'Back' %}
-        </a>
-
-        <div class="step-wizard-intro">
-            <h1 class="step-wizard-intro__title">{% translate 'Submit a new idea for this project' %}</h1>
-            <div class="step-wizard-intro__details">
-                <h2 class="step-wizard-intro__module">{{ module.name }}</h2>
-                {% if module.description %}
-                    <p class="step-wizard-intro__description">{{ module.description }}</p>
-                {% else %}
-                    <p class="step-wizard-intro__description">{{ project.description }}</p>
-                {% endif %}
-            </div>
-        </div>
-    </div>
+    {% translate 'Submit a new idea for this project' as form_title %}
+    {% include 'meinberlin_contrib/includes/step_wizard_header.html' with title=form_title back_url=module.get_absolute_url module=module project=project %}
 
     {% if form.errors %}
         {% trans 'Error during validation. Please check your entries.' as alert_message %}

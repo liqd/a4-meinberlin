@@ -117,6 +117,15 @@
     border: 2px solid $black;
 }
 
+.step-wizard__step .ck.ck-toolbar {
+    border: 2px solid $black !important;
+    border-bottom: 0 !important;
+}
+
+.step-wizard__step .ck.ck-editor .ck-editor__main > .ck-editor__editable {
+    border: 2px solid $black;
+}
+
 .step-wizard__step input.js-contact-email {
     width: calc(100% - 1.5 * $spacer);
     margin-left: 1.5 * $spacer;
@@ -152,4 +161,24 @@
 .step-wizard__cancel:hover,
 .step-wizard__cancel:focus {
     text-decoration: underline;
+}
+
+@media (max-width: $breakpoint-palm) {
+    .step-wizard__actions {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: $spacer;
+    }
+
+    .step-wizard__actions > .form-actions__left,
+    .step-wizard__actions > .form-actions__right {
+        flex: 0 0 auto;
+        flex-direction: row;
+        width: auto;
+    }
+
+    .step-wizard__actions .button {
+        width: auto;
+    }
 }

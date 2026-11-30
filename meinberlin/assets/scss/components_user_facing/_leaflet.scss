@@ -141,9 +141,19 @@
 }
 
 .a4-choose-point-map__location {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 8px;
   height: 43px;
   min-height: 43px;
+  padding: 0 14px;
+  border: 2px solid $black;
+  border-radius: 0;
+  background-color: $white;
+  color: $black;
+  font-size: 16px;
+  line-height: 24px;
   white-space: nowrap;
 }
 

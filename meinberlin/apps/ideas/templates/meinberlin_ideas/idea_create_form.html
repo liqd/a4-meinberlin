@@ -15,12 +15,14 @@
 
         <div class="step-wizard-intro">
             <h1 class="step-wizard-intro__title">{% translate 'Submit a new idea for this project' %}</h1>
-            <h2 class="step-wizard-intro__module">{{ module.name }}</h2>
-            {% if module.description %}
-                <p class="step-wizard-intro__description">{{ module.description }}</p>
-            {% else %}
-                <p class="step-wizard-intro__description">{{ project.description }}</p>
-            {% endif %}
+            <div class="step-wizard-intro__details">
+                <h2 class="step-wizard-intro__module">{{ module.name }}</h2>
+                {% if module.description %}
+                    <p class="step-wizard-intro__description">{{ module.description }}</p>
+                {% else %}
+                    <p class="step-wizard-intro__description">{{ project.description }}</p>
+                {% endif %}
+            </div>
         </div>
     </div>
 

@@ -160,7 +160,16 @@
   margin-bottom: 0;
 }
 
-.a4-choose-point-map .a4-address-search .form-control {
+// Only size the wrapper. The inner combobox has its own borderless styles and
+// would otherwise overflow the 43px field and paint over its black border.
+.a4-choose-point-map .a4-address-search .a4-combo-box__input-wrapper {
   height: 43px;
   min-height: 43px;
+}
+
+// adhocracy4 adds a browser focus ring around the address field. The wizard
+// already draws a 2px black border there, so the ring looks like a second,
+// slightly offset border. The black border stays the visual focus indicator.
+.a4-choose-point-map .a4-combo-box__input-wrapper:has(input:focus) {
+  outline: none;
 }

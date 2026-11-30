@@ -124,7 +124,7 @@ class AbstractIdeaCreateView(
     def form_valid(self, form):
         form.instance.creator = self.request.user
         form.instance.module = self.module
-        follow_suggestions.trigger(self.request, self.project)
+        follow_suggestions.trigger(self.request, self.project, form.instance)
         return super().form_valid(form)
 
     def get_form_kwargs(self):

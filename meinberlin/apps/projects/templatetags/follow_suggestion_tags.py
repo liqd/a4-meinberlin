@@ -17,10 +17,12 @@ def follow_suggestion(context, project):
     confirmed_project = getattr(request, "follow_suggestion_confirmed_project", None)
     confirmation_auth = confirmed_project == project.pk
 
+    initial_type = None
     if confirmation_auth:
         initial_trigger = False
     else:
-        initial_trigger = follow_suggestions.pop_trigger(request, project)
+        initial_type = follow_suggestions.pop_trigger(request, project)
+        initial_trigger = initial_type is not None
 
         if follow_suggestions.is_following(request.user, project):
             return {"render": False}
@@ -37,6 +39,7 @@ def follow_suggestion(context, project):
         "guest": guest,
         "confirmation_auth": confirmation_auth,
         "initial_trigger": initial_trigger,
+        "initial_type": initial_type or "",
         "claim_url": reverse("follow_suggestion_claim", kwargs={"slug": project.slug}),
         "follow_url": reverse("follows-detail", kwargs={"project__slug": project.slug}),
         "notification_settings_url": reverse("notification_settings"),

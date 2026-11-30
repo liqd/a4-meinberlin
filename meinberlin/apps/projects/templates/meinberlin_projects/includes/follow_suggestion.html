@@ -5,6 +5,7 @@
      data-claim-url="{{ claim_url }}"
      data-follow-url="{{ follow_url }}"
      data-initial-trigger="{{ initial_trigger|yesno:'true,false' }}"
+     data-initial-type="{{ initial_type }}"
      {% if not confirmation_auth %}hidden{% endif %}>
     {# Makes sure the CSRF cookie exists before the banner talks to the API. #}
     <div hidden aria-hidden="true">{% csrf_token %}</div>
@@ -15,36 +16,35 @@
          aria-atomic="true"
          {% if confirmation_auth %}hidden{% endif %}>
         <div class="alert__content">
+            <p class="alert__headline"
+               data-follow-suggestion-headline
+               data-headline-idea="{% translate 'Idea was submitted successfully' %}"
+               data-headline-proposal="{% translate 'Proposal was submitted successfully' %}"
+               data-headline-topic="{% translate 'Topic was submitted successfully' %}"
+               data-headline-comment="{% translate 'Comment was submitted successfully' %}"
+               data-headline-rating="{% translate 'Rating was submitted successfully' %}"
+               data-headline-vote="{% translate 'Vote was submitted successfully' %}"
+               data-headline-like="{% translate 'Like was submitted successfully' %}"
+               hidden></p>
             <p class="alert__text">
                 {% if guest %}
                     {% translate "With an account, you can follow this project and hear about updates." %}
-                {% else %}
-                    {% translate "Want to hear about updates from this project?" %}
-                {% endif %}
-            </p>
-            <div class="follow-suggestion__actions">
-                {% if guest %}
                     {% if request.user.is_authenticated %}
-                        <a class="button button--fullwidth-palm" href="{{ guest_convert_url }}">
-                            {% translate "Register and follow project" %}
-                        </a>
+                        <a class="follow-suggestion__link" href="{{ guest_convert_url }}">{% translate "Register and follow project" %}</a>
                     {% else %}
-                        <a class="button button--fullwidth-palm"
+                        <a class="follow-suggestion__link"
                            href="{{ signup_url }}"
                            hx-get="{{ signup_url }}"
                            hx-target="#auth-modal-body"
-                           hx-swap="innerHTML">
-                            {% translate "Register and follow project" %}
-                        </a>
+                           hx-swap="innerHTML">{% translate "Register and follow project" %}</a>
                     {% endif %}
                 {% else %}
+                    {% translate "Want to get notified about any updates in this project? Then" %}
                     <button type="button"
-                            class="button button--fullwidth-palm"
-                            data-follow-suggestion-follow>
-                        {% translate "Follow project" %}
-                    </button>
+                            class="follow-suggestion__link"
+                            data-follow-suggestion-follow>{% translate "follow the project" %}</button>
                 {% endif %}
-            </div>
+            </p>
             <button type="button"
                     class="alert__close follow-suggestion__close"
                     data-follow-suggestion-close
@@ -62,10 +62,10 @@
          hidden>
         <div class="alert__content">
             <p class="alert__headline">
-                {% translate "You’re now following this project." %}
+                {% translate "You now are following the project" %}
             </p>
             <p class="alert__text">
-                {% blocktranslate %}We’ll let you know about updates from the project. You can change your <a href="{{ notification_settings_url }}">notification settings</a> or manage your <a href="{{ followed_projects_url }}">followed projects</a> at any time.{% endblocktranslate %}
+                {% blocktranslate %}From now on, we'll keep you informed about all changes. Please make sure that email notifications are enabled in your <a href="{{ notification_settings_url }}">notification settings</a>.{% endblocktranslate %}
             </p>
             <button type="button"
                     class="alert__close follow-suggestion__close"
@@ -84,10 +84,10 @@
          {% if not confirmation_auth %}hidden{% endif %}>
         <div class="alert__content">
             <p class="alert__headline">
-                {% translate "You’re logged in and now following this project." %}
+                {% translate "You now are following the project" %}
             </p>
             <p class="alert__text">
-                {% blocktranslate %}We’ll let you know about updates from the project. You can change your <a href="{{ notification_settings_url }}">notification settings</a> or manage your <a href="{{ followed_projects_url }}">followed projects</a> at any time.{% endblocktranslate %}
+                {% blocktranslate %}From now on, we'll keep you informed about all changes. Please make sure that email notifications are enabled in your <a href="{{ notification_settings_url }}">notification settings</a>.{% endblocktranslate %}
             </p>
             <button type="button"
                     class="alert__close follow-suggestion__close"

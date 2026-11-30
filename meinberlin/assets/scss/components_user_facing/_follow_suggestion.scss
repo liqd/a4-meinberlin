@@ -24,6 +24,17 @@
         color: $link-color;
     }
 
+    .follow-suggestion__link {
+        display: inline;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: $link-color;
+        font: inherit;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
     .follow-suggestion__actions {
         flex: 0 0 auto;
     }

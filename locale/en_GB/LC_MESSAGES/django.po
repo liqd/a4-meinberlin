@@ -6175,39 +6175,63 @@ msgid "With an account, you can follow this project and hear about updates."
 msgstr "With an account, you can follow this project and hear about updates."
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
-msgid "Want to hear about updates from this project?"
-msgstr "Want to hear about updates from this project?"
+msgid "Idea was submitted successfully"
+msgstr "Idea was submitted successfully"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Comment was submitted successfully"
+msgstr "Comment was submitted successfully"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Proposal was submitted successfully"
+msgstr "Proposal was submitted successfully"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Topic was submitted successfully"
+msgstr "Topic was submitted successfully"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Rating was submitted successfully"
+msgstr "Rating was submitted successfully"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Vote was submitted successfully"
+msgstr "Vote was submitted successfully"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Like was submitted successfully"
+msgstr "Like was submitted successfully"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Want to get notified about any updates in this project? Then"
+msgstr "Want to get notified about any updates in this project? Then"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "follow the project"
+msgstr "follow the project"
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
 msgid "Register and follow project"
 msgstr "Register and follow project"
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
-msgid "Follow project"
-msgstr "Follow project"
-
-#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
 msgid "Close notice"
 msgstr "Close notice"
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
-msgid "You’re now following this project."
-msgstr "You’re now following this project."
-
-#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
-msgid "You’re logged in and now following this project."
-msgstr "You’re logged in and now following this project."
+msgid "You now are following the project"
+msgstr "You now are following the project"
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
 #, python-format
 msgid ""
-"We’ll let you know about updates from the project. You can change your <a "
-"href=\"%(notification_settings_url)s\">notification settings</a> or manage "
-"your <a href=\"%(followed_projects_url)s\">followed projects</a> at any time."
+"From now on, we'll keep you informed about all changes. Please make sure "
+"that email notifications are enabled in your <a "
+"href=\"%(notification_settings_url)s\">notification settings</a>."
 msgstr ""
-"We’ll let you know about updates from the project. You can change your <a "
-"href=\"%(notification_settings_url)s\">notification settings</a> or manage "
-"your <a href=\"%(followed_projects_url)s\">followed projects</a> at any time."
+"From now on, we'll keep you informed about all changes. Please make sure "
+"that email notifications are enabled in your <a "
+"href=\"%(notification_settings_url)s\">notification settings</a>."
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
 msgid "Something went wrong. You are not following this project yet."

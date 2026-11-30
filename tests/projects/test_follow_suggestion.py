@@ -1,8 +1,10 @@
 from datetime import timedelta
+from types import SimpleNamespace
 
 import pytest
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext
 
 from adhocracy4.follows.models import Follow
 from adhocracy4.projects.enums import Access
@@ -15,6 +17,25 @@ from meinberlin.test.helpers import GuestUserCreator
 
 def claim_url(project):
     return reverse("follow_suggestion_claim", kwargs={"slug": project.slug})
+
+
+def test_trigger_maps_model_name_to_headline_type(rf):
+    request = rf.get("/")
+    request.session = {}
+
+    project = SimpleNamespace(pk=1)
+
+    mapidea = SimpleNamespace(_meta=SimpleNamespace(model_name="mapidea"))
+    follow_suggestions.trigger(request, project, mapidea)
+    assert follow_suggestions.pop_trigger(request, project) == "idea"
+
+    proposal = SimpleNamespace(_meta=SimpleNamespace(model_name="proposal"))
+    follow_suggestions.trigger(request, project, proposal)
+    assert follow_suggestions.pop_trigger(request, project) == "proposal"
+
+    maptopic = SimpleNamespace(_meta=SimpleNamespace(model_name="maptopic"))
+    follow_suggestions.trigger(request, project, maptopic)
+    assert follow_suggestions.pop_trigger(request, project) == "topic"
 
 
 @pytest.mark.django_db
@@ -121,8 +142,13 @@ def test_follow_marker_follows_project_and_shows_confirmation(
     assert "data-follow-suggestion" in content
     assert 'data-follow-suggestion-state="confirmation-auth"' in content
     assert 'class="alert__headline"' in content
-    assert reverse("notification_settings") in content
-    assert reverse("followed_projects") in content
+    assert gettext("You now are following the project") in content
+    body = gettext(
+        "From now on, we'll keep you informed about all changes. Please make "
+        "sure that email notifications are enabled in your <a "
+        'href="%(notification_settings_url)s">notification settings</a>.'
+    ) % {"notification_settings_url": reverse("notification_settings")}
+    assert body in content
 
 
 @pytest.mark.django_db
@@ -191,6 +217,20 @@ def test_idea_creation_triggers_banner(client, phase_factory, category_factory, 
     content = response.content.decode()
     assert "data-follow-suggestion" in content
     assert 'data-initial-trigger="true"' in content
+    assert 'class="follow-suggestion__link"' in content
+    assert 'data-initial-type="idea"' in content
+    assert "data-follow-suggestion-headline" in content
+    assert 'data-headline-comment="' in content
+    assert 'data-headline-proposal="' in content
+    assert 'data-headline-topic="' in content
+    assert gettext("Idea was submitted successfully") in content
+    assert gettext("Proposal was submitted successfully") in content
+    assert gettext("Topic was submitted successfully") in content
+    assert gettext("Comment was submitted successfully") in content
+    assert (
+        gettext("Want to get notified about any updates in this project? Then")
+        in content
+    )
 
 
 @pytest.mark.django_db

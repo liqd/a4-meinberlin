@@ -24,7 +24,7 @@ const translations = {
  * @throws {Error} - If id is not defined.
  */
 export const Map = React.forwardRef(function Map (
-  { id, title, layer, children, ...props },
+  { id, title, layer, children, onShowMyLocation, ...props },
   ref
 ) {
   if (!id) {
@@ -56,7 +56,7 @@ export const Map = React.forwardRef(function Map (
               />
             )}
             {children}
-            <ShowMyLocationControl />
+            <ShowMyLocationControl onLocate={onShowMyLocation} />
           </BaseMap>
           {hasLayer && (
             <p className="geomap__layer-note">

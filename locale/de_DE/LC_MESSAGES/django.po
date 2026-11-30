@@ -6759,3 +6759,43 @@ msgstr "Bild ändern"
 #: meinberlin/apps/mapideas/forms.py
 msgid "File upload"
 msgstr "Datei Upload"
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Show my location"
+msgstr "Meinen Standort"
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Locating..."
+msgstr "Standort wird ermittelt …"
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Location found."
+msgstr "Standort gefunden."
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Your location"
+msgstr "Ihr Standort"
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Geolocation is not supported by your browser."
+msgstr "Die Standortbestimmung wird von Ihrem Browser nicht unterstützt."
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Location is only available over a secure HTTPS connection. Please open this page via HTTPS or localhost."
+msgstr "Die Standortbestimmung ist nur über eine sichere HTTPS-Verbindung verfügbar. Bitte öffnen Sie diese Seite über HTTPS oder localhost."
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Location access was denied. Please enable location services in your browser settings and try again."
+msgstr "Der Zugriff auf den Standort wurde verweigert. Bitte aktivieren Sie die Standortdienste in Ihren Browsereinstellungen und versuchen Sie es erneut."
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Could not determine your location. Please try again."
+msgstr "Ihr Standort konnte nicht ermittelt werden. Bitte versuchen Sie es erneut."
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Locating your position took too long. Please try again."
+msgstr "Die Standortbestimmung hat zu lange gedauert. Bitte versuchen Sie es erneut."
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Your location is outside the map area. The map was not moved."
+msgstr "Ihr Standort liegt außerhalb des Kartenbereichs. Die Karte wurde nicht verschoben."

@@ -142,7 +142,7 @@ def test_moderators_can_always_update(
 
 
 @pytest.mark.django_db
-def test_update_view_is_not_a_multistep_wizard(
+def test_update_view_is_a_multistep_wizard(
     client, phase_factory, map_idea_factory, area_settings_factory
 ):
     phase, module, project, mapidea = setup_phase(
@@ -159,5 +159,6 @@ def test_update_view_is_not_a_multistep_wizard(
         response = client.get(url)
         assert response.status_code == 200
         html = response.content.decode()
-        assert "data-step-wizard" not in html
-        assert 'data-step-wizard-step="1"' not in html
+        assert "data-step-wizard" in html
+        assert 'data-step-wizard-step="1"' in html
+        assert "data-step-wizard-next" in html

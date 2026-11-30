@@ -123,7 +123,7 @@ def test_moderators_can_always_update(client, idea_factory):
 
 
 @pytest.mark.django_db
-def test_update_view_is_not_a_multistep_wizard(
+def test_update_view_is_a_multistep_wizard(
     client, phase_factory, idea_factory, category_factory
 ):
     phase, module, project, idea = setup_phase(
@@ -140,5 +140,6 @@ def test_update_view_is_not_a_multistep_wizard(
         response = client.get(url)
         assert response.status_code == 200
         html = response.content.decode()
-        assert "data-step-wizard" not in html
-        assert 'data-step-wizard-step="1"' not in html
+        assert "data-step-wizard" in html
+        assert 'data-step-wizard-step="1"' in html
+        assert "data-step-wizard-next" in html

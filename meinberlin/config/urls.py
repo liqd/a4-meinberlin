@@ -169,6 +169,13 @@ urlpatterns = [
     path("documents/", include("wagtail.documents.urls")),
     path("projekte/", include("meinberlin.apps.projects.urls")),
     path(
+        "veranstaltungen/",
+        include(
+            ("meinberlin.apps.offlineevents.urls", "meinberlin_offlineevents"),
+            "meinberlin_offlineevents",
+        ),
+    ),
+    path(
         "api/geodata/",
         include(
             ("meinberlin.apps.geodata.urls", "meinberlin_geodata"), "meinberlin_geodata"

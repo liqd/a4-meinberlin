@@ -101,6 +101,9 @@ module.exports = {
     init_project_preview_modal: {
       import: './meinberlin/apps/dashboard/assets/init_project_preview_modal.js'
     },
+    init_newsletter_preview_modal: {
+      import: './meinberlin/apps/newsletters/assets/init_newsletter_preview_modal.js'
+    },
     react_map_teaser: {
       import: './meinberlin/react/plans/react_map_teaser.jsx'
     },

@@ -460,10 +460,11 @@ BLEACH_LIST = {
 }
 
 # Email bodies (newsletters, platform emails) may additionally contain
-# headings. Derived from "image-editor" so both profiles stay in sync.
+# headings and soft line breaks. Derived from "image-editor" so both
+# profiles stay in sync.
 BLEACH_LIST["email-editor"] = {
     **BLEACH_LIST["image-editor"],
-    "tags": sorted(BLEACH_LIST["image-editor"]["tags"] + ["h2", "h3", "h4"]),
+    "tags": sorted(BLEACH_LIST["image-editor"]["tags"] + ["br", "h2", "h3", "h4"]),
 }
 
 # adhocracy4

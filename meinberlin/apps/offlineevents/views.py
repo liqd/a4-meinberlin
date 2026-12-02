@@ -87,7 +87,12 @@ class OfflineEventIcalView(rules_mixins.PermissionRequiredMixin, generic.DetailV
             return HttpResponseRedirect(event.get_absolute_url())
 
         response = HttpResponse(content, content_type="text/calendar; charset=utf-8")
-        response["Content-Disposition"] = content_disposition_header(True, filename)
+        # Apple devices open an inline calendar file directly in Calendar,
+        # while the explicit .ics download should be an attachment.
+        inline = request.GET.get("inline") in ("1", "true")
+        response["Content-Disposition"] = content_disposition_header(
+            not inline, filename
+        )
         return response
 
 

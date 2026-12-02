@@ -79,6 +79,17 @@ def test_ical_view_handles_past_events(client, event):
 
 
 @pytest.mark.django_db
+def test_ical_view_inline_disposition(client, event):
+    event.event_date = datetime(2024, 7, 1, 18, 0, tzinfo=BERLIN)
+    event.save()
+
+    response = client.get(get_event_url(event) + "?inline=1")
+
+    assert response.status_code == 200
+    assert response["Content-Disposition"].startswith("inline;")
+
+
+@pytest.mark.django_db
 def test_ical_view_without_date_redirects_with_message(client, event):
     event.event_date = None
     event.save()

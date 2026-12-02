@@ -60,7 +60,7 @@
                             <ul class="event-calendar-menu" id="event-calendar-menu" hidden>
                                 <li>
                                     <a class="event-calendar-menu__item"
-                                       href="{% url 'meinberlin_offlineevents:offlineevent-ical' offline_event_item.pk %}">
+                                       href="{% url 'meinberlin_offlineevents:offlineevent-ical' offline_event_item.pk %}?inline=1">
                                         <i class="fab fa-apple event-calendar-menu__icon" aria-hidden="true"></i>
                                         {% translate 'Apple Calendar' %}
                                     </a>

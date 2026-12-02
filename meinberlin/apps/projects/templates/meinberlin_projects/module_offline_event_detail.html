@@ -30,15 +30,71 @@
     
             <!-- Offline-Event specific information -->
             {% if offline_event_item %}
-                    <div>
-                        <strong>{% translate 'Event Type:' %}</strong> 
-                        {{ offline_event_item.event_type }}
-                    </div>
-                    <div>
-                        <strong>{% translate 'Date:' %}</strong> 
-                        {{ offline_event_item.event_date|date:"d.m.Y H:i" }}
-                    </div>
-                
+                <div class="event-details">
+                    <dl class="event-details__list">
+                        <div class="event-details__item">
+                            <dt>{% translate 'Event type' %}</dt>
+                            <dd>{{ offline_event_item.event_type }}</dd>
+                        </div>
+                        {% if offline_event_item.event_date %}
+                            <div class="event-details__item">
+                                <dt>{% translate 'Date and time' %}</dt>
+                                <dd>{{ offline_event_item.event_date|date:"j. F Y, H:i" }} Uhr</dd>
+                            </div>
+                        {% endif %}
+                    </dl>
+                    {% if offline_event_item.event_date %}
+                        {% event_calendar_urls offline_event_item as calendar_urls %}
+                        <div class="event-calendar-dropdown" data-event-calendar>
+                            <a class="event-calendar"
+                               href="{% url 'meinberlin_offlineevents:offlineevent-ical' offline_event_item.pk %}"
+                               aria-haspopup="true"
+                               aria-expanded="false"
+                               aria-controls="event-calendar-menu"
+                               aria-label="{% translate 'Add to calendar' %}: {{ offline_event_item.name|default:module.name }}">
+                                <span class="event-calendar__label">{% translate 'Add to calendar' %}</span>
+                                <span class="event-calendar__icon" aria-hidden="true">
+                                    <i class="fas fa-calendar-days"></i>
+                                </span>
+                            </a>
+                            <ul class="event-calendar-menu" id="event-calendar-menu" hidden>
+                                <li>
+                                    <a class="event-calendar-menu__item"
+                                       href="{% url 'meinberlin_offlineevents:offlineevent-ical' offline_event_item.pk %}?inline=1">
+                                        <i class="fab fa-apple event-calendar-menu__icon" aria-hidden="true"></i>
+                                        {% translate 'Apple Calendar' %}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="event-calendar-menu__item"
+                                       href="{{ calendar_urls.google }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        <i class="fab fa-google event-calendar-menu__icon" aria-hidden="true"></i>
+                                        {% translate 'Google Calendar' %}
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="event-calendar-menu__item"
+                                       href="{{ calendar_urls.outlook }}"
+                                       target="_blank"
+                                       rel="noopener noreferrer">
+                                        <i class="fab fa-windows event-calendar-menu__icon" aria-hidden="true"></i>
+                                        Outlook
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="event-calendar-menu__item"
+                                       href="{% url 'meinberlin_offlineevents:offlineevent-ical' offline_event_item.pk %}"
+                                       download>
+                                        <i class="fas fa-download event-calendar-menu__icon" aria-hidden="true"></i>
+                                        {% translate 'Calendar file (.ics)' %}
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    {% endif %}
+                </div>
             {% endif %}
         </div>
     </div>

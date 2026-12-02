@@ -27,10 +27,7 @@ class OfflineEventItem(module_models.Item):
 
     def get_absolute_url(self):
         """Return the URL for this offline event."""
-        return reverse(
-            "meinberlin_offlineevents:offlineevent-detail",
-            kwargs={"project_slug": self.module.project.slug, "pk": self.pk},
-        )
+        return reverse("module-detail", kwargs={"module_slug": self.module.slug})
 
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)

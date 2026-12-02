@@ -4951,6 +4951,30 @@ msgstr "Event Type:"
 msgid "Date:"
 msgstr "Date:"
 
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:46
+msgid "Add to calendar"
+msgstr "Add to calendar"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:65
+msgid "Apple Calendar"
+msgstr "Apple Calendar"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:74
+msgid "Google Calendar"
+msgstr "Google Calendar"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:91
+msgid "Calendar file (.ics)"
+msgstr "Calendar file (.ics)"
+
+#: meinberlin/apps/offlineevents/ical.py:180
+msgid "Event"
+msgstr "Event"
+
+#: meinberlin/apps/offlineevents/views.py:85
+msgid "The calendar file could not be created. Please try again."
+msgstr "The calendar file could not be created. Please try again."
+
 #: meinberlin/apps/projects/templates/meinberlin_projects/participantinvite_detail.html:4
 #: meinberlin/apps/projects/templates/meinberlin_projects/participantinvite_form.html:4
 #, python-format

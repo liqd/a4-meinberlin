@@ -80,8 +80,49 @@ class AddUserAdminForm(auth_forms.UserCreationForm):
         return username
 
 
+# Fields of the multi step registration form and the step they belong to.
+# Unknown fields (custom signup forms) are rendered on the last step.
+SIGNUP_STEP_FIELDS = {
+    "email": 1,
+    "username": 1,
+    "password1": 2,
+    "password2": 2,
+    "get_notifications": 3,
+    "get_newsletters": 3,
+    "terms_of_use": 3,
+    "captcha": 3,
+}
+SIGNUP_LAST_STEP = 3
+
+
+def signup_field_step(name):
+    """Return the registration step a form field belongs to."""
+    return SIGNUP_STEP_FIELDS.get(name, SIGNUP_LAST_STEP)
+
+
+def restrict_fields_to_step(form, step):
+    """Remove all fields that do not belong to ``step`` from ``form``."""
+    for name in list(form.fields):
+        if signup_field_step(name) != step:
+            del form.fields[name]
+    return form
+
+
+def signup_error_step(form):
+    """Return the earliest step that contains a validation error."""
+    steps = [signup_field_step(name) for name in form.errors]
+    return min(steps) if steps else SIGNUP_LAST_STEP
+
+
 class TermsSignupForm(allauth_forms.SignupForm):
-    terms_of_use = forms.BooleanField(label=_("Terms of use"))
+    terms_of_use = forms.BooleanField(
+        label=_("Terms of use"),
+        error_messages={
+            "required": _(
+                "Please accept the terms of use and privacy policy to continue."
+            )
+        },
+    )
     get_newsletters = forms.BooleanField(
         label=_("Newsletter"),
         help_text=_(

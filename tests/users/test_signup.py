@@ -1,4 +1,5 @@
 import pytest
+from bs4 import BeautifulSoup
 from django.conf import settings
 from django.test import override_settings
 from django.urls import reverse
@@ -7,8 +8,76 @@ from meinberlin.apps.users.models import User
 
 
 @pytest.mark.django_db
-def test_signup_renders_password_criteria(client):
+def test_signup_renders_first_step(client):
     resp = client.get(reverse("account_signup"))
+    assert resp.status_code == 200
+
+    soup = BeautifulSoup(resp.content, "html.parser")
+    block = soup.select_one("#signup-wizard")
+    assert block is not None
+    step = block.select_one("[data-step]")
+    assert step["data-step"] == "1"
+    assert step.select_one(".step-wizard__segment.is-active")
+
+    form = step.find("form")
+    assert form is not None
+    assert form["hx-post"] == reverse("account_signup")
+    assert form["hx-target"] == "#signup-wizard"
+    assert form.find(attrs={"name": "email"})
+    assert form.find(attrs={"name": "username"})
+    assert not form.find(attrs={"name": "password1"})
+    assert not form.find(attrs={"name": "terms_of_use"})
+
+
+@pytest.mark.django_db
+def test_signup_wizard_moves_to_password_step(client):
+    resp = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "mail@example.com",
+            "username": "dauser",
+        },
+    )
+    assert resp.status_code == 200
+
+    soup = BeautifulSoup(resp.content, "html.parser")
+    step = soup.select_one("#signup-wizard [data-step]")
+    assert step["data-step"] == "2"
+    assert step.find(attrs={"name": "password1"})
+    assert step.find(attrs={"name": "password2"})
+    assert step.find(attrs={"data-password-criteria": True})
+
+
+@pytest.mark.django_db
+def test_signup_renders_server_errors_inside_their_step(client):
+    resp = client.post(
+        reverse("account_signup"),
+        {
+            "username": "dauser",
+            "email": "mail@example.com",
+            "password1": "Longenough1!",
+            "password2": "Longenough1!",
+            "captcha": "testpass:0",
+        },
+    )
+
+    soup = BeautifulSoup(resp.content, "html.parser")
+    step_three = soup.select_one('[data-step="3"]')
+    assert step_three.select_one(".errorlist, .alert--danger")
+    assert step_three.find(attrs={"name": "terms_of_use"}).get("aria-invalid") == "true"
+
+
+@pytest.mark.django_db
+def test_signup_renders_password_criteria(client):
+    resp = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "mail@example.com",
+            "username": "dauser",
+        },
+    )
     assert resp.status_code == 200
     content = resp.content.decode()
     assert "data-password-criteria" in content

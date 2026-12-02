@@ -51,6 +51,7 @@ from meinberlin.apps.projects.api import PrivateProjectListViewSet
 from meinberlin.apps.projects.api import ProjectListViewSet
 from meinberlin.apps.topicprio.api import TopicViewSet
 from meinberlin.apps.users.decorators import user_is_project_admin
+from meinberlin.apps.users.views import CustomEmailVerificationSentView
 from meinberlin.apps.users.views import CustomLoginView
 from meinberlin.apps.users.views import CustomSignupView
 from meinberlin.apps.users.views import GuestCreateView
@@ -136,6 +137,11 @@ urlpatterns = [
     path("admin/", include("wagtail.admin.urls")),
     path("accounts/login/", CustomLoginView.as_view(), name="account_login"),
     path("accounts/signup/", CustomSignupView.as_view(), name="account_signup"),
+    path(
+        "accounts/confirm-email/",
+        CustomEmailVerificationSentView.as_view(),
+        name="account_email_verification_sent",
+    ),
     path(
         "accounts/guests/login/",
         GuestCreateView.as_view(),

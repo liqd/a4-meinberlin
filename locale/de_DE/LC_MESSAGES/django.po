@@ -5146,6 +5146,18 @@ msgstr "Datum:"
 msgid "Add to calendar"
 msgstr "Zum Kalender hinzufügen"
 
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:65
+msgid "Apple Calendar"
+msgstr "Apple Kalender"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:74
+msgid "Google Calendar"
+msgstr "Google Kalender"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:91
+msgid "Calendar file (.ics)"
+msgstr "Kalenderdatei (.ics)"
+
 #: meinberlin/apps/offlineevents/ical.py:180
 msgid "Event"
 msgstr "Veranstaltung"

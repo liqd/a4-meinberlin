@@ -67,3 +67,82 @@
         }
     }
 }
+
+.event-calendar-dropdown {
+    position: relative;
+
+    @media (width <= 37.5rem) {
+        width: 100%;
+    }
+}
+
+.event-calendar-menu {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: 0;
+    z-index: 10;
+    width: 196px;
+    margin: 0;
+    padding: 0;
+    background: $white;
+    list-style: none;
+
+    li {
+        display: block;
+        margin: 0;
+        padding: 0;
+    }
+
+    &__item {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 44px;
+        padding: 9px 16px;
+        border: 2px solid $black;
+        border-bottom: 0;
+        background: $white;
+        color: $black;
+        font-size: 1em;
+        line-height: 1.5;
+        text-decoration: none;
+        white-space: nowrap;
+
+        &,
+        &:link,
+        &:visited {
+            color: $black;
+            text-decoration: none;
+        }
+
+        &:hover,
+        &:focus {
+            background-color: $gray-lightest;
+        }
+
+        &:focus-visible {
+            outline: 3px solid $primary;
+            outline-offset: -3px;
+        }
+
+        li:last-child & {
+            border-bottom: 2px solid $black;
+        }
+    }
+
+    &__icon {
+        flex: none;
+        width: 16px;
+        margin: 0;
+        color: $black;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    @media (width <= 37.5rem) {
+        position: static;
+        width: 100%;
+        margin-top: 8px;
+    }
+}

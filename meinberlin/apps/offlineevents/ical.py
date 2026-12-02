@@ -3,10 +3,12 @@
 import re
 from datetime import timedelta
 from datetime import timezone as dt_timezone
+from urllib.parse import urlencode
 from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 from bs4 import NavigableString
+from django.conf import settings
 from django.utils import timezone
 from django.utils.text import slugify
 from django.utils.translation import gettext
@@ -14,6 +16,9 @@ from django.utils.translation import gettext
 PRODID = "-//meinBerlin//Veranstaltungen//DE"
 DEFAULT_DURATION = timedelta(hours=1)
 MAX_LINE_OCTETS = 75
+MAX_LINK_DESCRIPTION_LENGTH = 1000
+GOOGLE_CALENDAR_URL = "https://calendar.google.com/calendar/render"
+OUTLOOK_CALENDAR_URL = "https://outlook.live.com/calendar/0/deeplink/compose"
 BLOCK_ELEMENTS = (
     "p",
     "div",
@@ -158,15 +163,57 @@ def format_datetime(value):
     return value.astimezone(dt_timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
+def event_description(event, event_url):
+    """Return the plain text description including a link to the event."""
+    description = html_to_text(event.description)
+    if description:
+        return f"{description}\n\n{event_url}"
+    return event_url
+
+
+def link_description(event, event_url):
+    """Return a shortened description for calendar provider links."""
+    return event_description(event, event_url)[:MAX_LINK_DESCRIPTION_LENGTH]
+
+
+def google_calendar_url(event, event_url):
+    """Return a Google Calendar link that offers to add the event."""
+    start = event.event_date
+    end = start + DEFAULT_DURATION
+    params = urlencode(
+        {
+            "action": "TEMPLATE",
+            "text": display_name(event),
+            "dates": f"{format_datetime(start)}/{format_datetime(end)}",
+            "ctz": settings.TIME_ZONE,
+            "details": link_description(event, event_url),
+        }
+    )
+    return f"{GOOGLE_CALENDAR_URL}?{params}"
+
+
+def outlook_calendar_url(event, event_url):
+    """Return an Outlook link that offers to add the event."""
+    start = timezone.localtime(event.event_date)
+    end = start + DEFAULT_DURATION
+    params = urlencode(
+        {
+            "path": "/calendar/action/compose",
+            "rru": "addevent",
+            "subject": display_name(event),
+            "startdt": start.strftime("%Y-%m-%dT%H:%M:%S"),
+            "enddt": end.strftime("%Y-%m-%dT%H:%M:%S"),
+            "body": link_description(event, event_url),
+        }
+    )
+    return f"{OUTLOOK_CALENDAR_URL}?{params}"
+
+
 def build_event_ical(event, event_url):
     """Build an iCalendar file containing a single event."""
     start = event.event_date
     end = start + DEFAULT_DURATION
-    description = html_to_text(event.description)
-    if description:
-        description = f"{description}\n\n{event_url}"
-    else:
-        description = event_url
+    description = event_description(event, event_url)
     domain = urlsplit(event_url).netloc or "meinberlin"
 
     lines = [

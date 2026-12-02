@@ -1,4 +1,6 @@
 from datetime import datetime
+from urllib.parse import parse_qs
+from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
 
 import pytest
@@ -232,6 +234,39 @@ def test_ical_filename_fallback(event):
 
 
 @pytest.mark.django_db
+def test_google_calendar_url(event):
+    event.name = "Werkstatt"
+    event.event_date = datetime(2024, 7, 1, 18, 0, tzinfo=BERLIN)
+
+    url = ical.google_calendar_url(event, "http://testserver/event/")
+
+    parts = urlparse(url)
+    params = parse_qs(parts.query)
+    assert parts.netloc == "calendar.google.com"
+    assert params["text"] == ["Werkstatt"]
+    assert params["dates"] == ["20240701T160000Z/20240701T170000Z"]
+    assert params["ctz"] == ["Europe/Berlin"]
+    assert "http://testserver/event/" in params["details"][0]
+
+
+@pytest.mark.django_db
+def test_outlook_calendar_url(event):
+    event.name = "Werkstatt"
+    event.description = "<p>Beschreibung</p>"
+    event.event_date = datetime(2024, 7, 1, 18, 0, tzinfo=BERLIN)
+
+    url = ical.outlook_calendar_url(event, "http://testserver/event/")
+
+    parts = urlparse(url)
+    params = parse_qs(parts.query)
+    assert parts.netloc == "outlook.live.com"
+    assert params["subject"] == ["Werkstatt"]
+    assert params["startdt"] == ["2024-07-01T18:00:00"]
+    assert params["enddt"] == ["2024-07-01T19:00:00"]
+    assert "http://testserver/event/" in params["body"][0]
+
+
+@pytest.mark.django_db
 def test_event_page_contains_calendar_button(client, event):
     event.name = "Öffentliche Werkstatt"
     event.event_date = datetime(2024, 7, 1, 18, 0, tzinfo=BERLIN)
@@ -254,6 +289,13 @@ def test_event_page_contains_calendar_button(client, event):
     assert (
         f'aria-label="{gettext("Add to calendar")}: Öffentliche Werkstatt"' in content
     )
+    assert 'aria-expanded="false"' in content
+    assert "event-calendar-menu" in content
+    assert gettext("Apple Calendar") in content
+    assert gettext("Google Calendar") in content
+    assert gettext("Calendar file (.ics)") in content
+    assert "calendar.google.com/calendar/render" in content
+    assert "outlook.live.com/calendar/0/deeplink/compose" in content
 
 
 @pytest.mark.django_db

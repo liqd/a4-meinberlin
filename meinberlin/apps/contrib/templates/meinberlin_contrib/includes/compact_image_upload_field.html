@@ -1,0 +1,34 @@
+{% load i18n %}
+
+{% comment %}
+Compact upload row from the idea form design: a small image preview, the field
+help text and an upload icon on the right instead of the large dropzone.
+Only used by the multi step idea and map idea forms.
+{% endcomment %}
+
+<div class="uppy-image-upload-field">
+    {% if form_field_template %}
+        {% include form_field_template with field=field %}
+    {% else %}
+        {{ field }}
+    {% endif %}
+    <button
+        type="button"
+        class="{{ trigger_class|default:'btn' }} upload-wrapper__action uppy-image-upload-field__trigger"
+        data-uppy-trigger
+    >
+        <i class="fas fa-arrow-up-from-bracket" aria-hidden="true"></i>
+        <span class="visually-hidden">{% translate "Upload a picture" %}</span>
+    </button>
+    <div
+        data-uppy-image-upload
+        data-input-id="{{ field.id_for_label }}"
+        data-note="{% translate 'Images are resized and compressed automatically before you save the form.' %}"
+        {% if aspect_ratio %}data-aspect-ratio="{{ aspect_ratio }}"{% endif %}
+        {% if output_width %}data-output-width="{{ output_width }}"{% endif %}
+        {% if output_height %}data-output-height="{{ output_height }}"{% endif %}
+        {% if max_width %}data-max-width="{{ max_width }}"{% endif %}
+        {% if max_height %}data-max-height="{{ max_height }}"{% endif %}
+        hidden
+    ></div>
+</div>

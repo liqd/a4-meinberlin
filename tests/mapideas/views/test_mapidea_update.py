@@ -139,3 +139,26 @@ def test_moderators_can_always_update(
     assert response.status_code == 302
     updated_mapidea = models.MapIdea.objects.get(id=mapidea.pk)
     assert updated_mapidea.description == "changed description"
+
+
+@pytest.mark.django_db
+def test_update_view_is_a_multistep_wizard(
+    client, phase_factory, map_idea_factory, area_settings_factory
+):
+    phase, module, project, mapidea = setup_phase(
+        phase_factory, map_idea_factory, phases.IssuePhase
+    )
+    area_settings_factory(module=module)
+    user = mapidea.creator
+    url = reverse(
+        "meinberlin_mapideas:mapidea-update",
+        kwargs={"pk": mapidea.pk, "year": mapidea.created.year},
+    )
+    with freeze_phase(phase):
+        client.login(username=user.email, password="password")
+        response = client.get(url)
+        assert response.status_code == 200
+        html = response.content.decode()
+        assert "data-step-wizard" in html
+        assert 'data-step-wizard-step="1"' in html
+        assert "data-step-wizard-next" in html

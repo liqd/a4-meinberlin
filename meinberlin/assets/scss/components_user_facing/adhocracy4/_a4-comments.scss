@@ -61,6 +61,13 @@
     @extend .button--fullwidth-palm;
 }
 
+// The shared comments component now uses btn--transparent-bordered, whose
+// poll styles remove the right padding that the Berlin button needs for its
+// arrow block.
+.btn.btn--transparent-bordered.a4-comments__submit-input {
+    padding: 0 59px 0 16px;
+}
+
 .a4-comments__cancel-edit-input {
     @extend .button;
     @extend .button--light;

@@ -10,6 +10,16 @@
 @import "~bootstrap/scss/maps"; // to be deleted after menues changes
 @import "~bootstrap/scss/mixins"; // to be deleted after menues changes
 
+// The shared multi step form wizard lives in adhocracy4. Map its design tokens
+// to the meinBerlin palette before importing it.
+$brand-primary: $primary;
+$brand-danger: $text-error;
+$text-color: $text-base;
+$breakpoint: $breakpoint-palm;
+$font-family-serif: $font-family-base;
+
+@import "~adhocracy4/adhocracy4/static/step_wizard";
+
 // New styles begin
 @import "../berlin_css/berlin_marketing";
 
@@ -61,6 +71,7 @@
 @import "components_user_facing/searchform-slot";
 @import "components_user_facing/stat-items";
 @import "components_user_facing/service-panel";
+@import "components_user_facing/signup-wizard";
 @import "components_user_facing/sticky_cta";
 @import "components_user_facing/tabnavigation";
 @import "components_user_facing/teaser-block";

@@ -49,13 +49,13 @@
     {% if wizard %}
         </fieldset>
 
-        <fieldset class="step-wizard__step" data-step-wizard-step="4" aria-label="{% translate 'Contact information' %}">
-    {% endif %}
-
-    {% include 'meinberlin_contrib/includes/contact_information.html' %}
-
-    {% if wizard %}
-        </fieldset>
+        {% if form.show_contact_info %}
+            <fieldset class="step-wizard__step" data-step-wizard-step="4" aria-label="{% translate 'Contact information' %}">
+                {% include 'meinberlin_contrib/includes/contact_information.html' %}
+            </fieldset>
+        {% endif %}
+    {% else %}
+        {% include 'meinberlin_contrib/includes/contact_information.html' %}
     {% endif %}
 
     {% if wizard %}

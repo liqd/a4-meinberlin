@@ -5004,6 +5004,18 @@ msgstr "Veranstaltungsart:"
 msgid "Date:"
 msgstr "Datum:"
 
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:46
+msgid "Add to calendar"
+msgstr "Zum Kalender hinzufügen"
+
+#: meinberlin/apps/offlineevents/ical.py:180
+msgid "Event"
+msgstr "Veranstaltung"
+
+#: meinberlin/apps/offlineevents/views.py:85
+msgid "The calendar file could not be created. Please try again."
+msgstr "Die Kalenderdatei konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
+
 #: meinberlin/apps/projects/templates/meinberlin_projects/participantinvite_detail.html:4
 #: meinberlin/apps/projects/templates/meinberlin_projects/participantinvite_form.html:4
 #, python-format

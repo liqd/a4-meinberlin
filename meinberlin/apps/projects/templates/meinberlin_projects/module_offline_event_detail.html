@@ -30,15 +30,31 @@
     
             <!-- Offline-Event specific information -->
             {% if offline_event_item %}
-                    <div>
-                        <strong>{% translate 'Event Type:' %}</strong> 
-                        {{ offline_event_item.event_type }}
-                    </div>
-                    <div>
-                        <strong>{% translate 'Date:' %}</strong> 
-                        {{ offline_event_item.event_date|date:"d.m.Y H:i" }}
-                    </div>
-                
+                <div class="event-details">
+                    <dl class="event-details__list">
+                        <div class="event-details__item">
+                            <dt>{% translate 'Event type' %}</dt>
+                            <dd>{{ offline_event_item.event_type }}</dd>
+                        </div>
+                        {% if offline_event_item.event_date %}
+                            <div class="event-details__item">
+                                <dt>{% translate 'Date and time' %}</dt>
+                                <dd>{{ offline_event_item.event_date|date:"j. F Y, H:i" }} Uhr</dd>
+                            </div>
+                        {% endif %}
+                    </dl>
+                    {% if offline_event_item.event_date %}
+                        <a class="event-calendar"
+                           href="{% url 'meinberlin_offlineevents:offlineevent-ical' offline_event_item.pk %}"
+                           download
+                           aria-label="{% translate 'Add to calendar' %}: {{ offline_event_item.name|default:module.name }}">
+                            <span class="event-calendar__label">{% translate 'Add to calendar' %}</span>
+                            <span class="event-calendar__icon" aria-hidden="true">
+                                <i class="fas fa-calendar-days"></i>
+                            </span>
+                        </a>
+                    {% endif %}
+                </div>
             {% endif %}
         </div>
     </div>

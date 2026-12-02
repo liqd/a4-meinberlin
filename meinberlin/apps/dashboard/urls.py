@@ -25,6 +25,16 @@ urlpatterns = [
         name="newsletter-create",
     ),
     re_path(
+        r"^newsletters/(?P<organisation_slug>[-\w_]+)/preview/$",
+        newsletter_views.DashboardNewsletterPreviewView.as_view(),
+        name="newsletter-preview",
+    ),
+    re_path(
+        r"^newsletters/(?P<organisation_slug>[-\w_]+)/preview/send/$",
+        newsletter_views.DashboardNewsletterPreviewSendView.as_view(),
+        name="newsletter-preview-send",
+    ),
+    re_path(
         r"^organisations/(?P<organisation_slug>[-\w_]+)/bplans/$",
         bplan_views.BplanProjectListView.as_view(),
         name="bplan-list",

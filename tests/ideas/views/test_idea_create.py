@@ -185,7 +185,10 @@ def test_guest_create_view_hides_contact_info(client, phase_factory, category_fa
             "contact_storage_consent",
         ):
             assert field not in form.fields
-        assert "Contact Information" not in response.content.decode()
+        html = response.content.decode()
+        assert "Contact Information" not in html
+        assert "Contact information" not in html
+        assert html.count('data-step-wizard-step="') == 2
 
         response = client.post(
             url,

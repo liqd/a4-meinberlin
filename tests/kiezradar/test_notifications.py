@@ -1,0 +1,58 @@
+from datetime import timedelta
+
+import pytest
+from django.contrib.gis.geos import Point
+from django.core import mail
+from django.urls import reverse
+from django.utils import timezone
+
+from adhocracy4.dashboard import signals
+from adhocracy4.test.helpers import setup_phase
+from meinberlin.apps.budgeting import phases
+from meinberlin.apps.kiezradar.models import SearchProfile
+from meinberlin.apps.notifications.models import Notification
+
+
+@pytest.mark.django_db
+def test_kiez_notifications_for_published_project(
+    user, apiclient, geojson_point_str, phase_factory
+):
+    apiclient.force_authenticate(user)
+    response = apiclient.post(
+        reverse("kiezradar-list"),
+        {
+            "name": "My Kiez",
+            "point": geojson_point_str,
+            "radius": 600,
+            "notifications": True,
+        },
+        format="json",
+    )
+    assert response.status_code == 201
+    search_profile = SearchProfile.objects.get(source_kiezradar_id=response.data["id"])
+
+    phase, module, project, _ = setup_phase(
+        phase_factory,
+        None,
+        phases.CollectPhase,
+        module__project__name="Berlin",
+        module__project__description="Berlin project description only",
+        module__project__organisation__name="Berlin Org",
+    )
+    project.point = Point(13.397788148643649, 52.52958586909979, srid=4326)
+    project.save()
+    now = timezone.now()
+    phase.start_date = now - timedelta(days=1)
+    phase.end_date = now + timedelta(days=1)
+    phase.save()
+
+    signals.project_published.send(sender=None, project=project, user=user)
+
+    notification = Notification.objects.filter(
+        recipient=user, search_profile=search_profile
+    ).first()
+    assert notification is not None
+    assert notification.action.type == "project"
+    assert notification.action.verb == "publish"
+    assert len(mail.outbox) == 1
+    assert mail.outbox[0].to == [user.email]

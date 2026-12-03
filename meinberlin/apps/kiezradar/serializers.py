@@ -10,15 +10,32 @@ from meinberlin.apps.kiezradar.models import KiezradarQuery
 from meinberlin.apps.kiezradar.models import ProjectStatus
 from meinberlin.apps.kiezradar.models import ProjectType
 from meinberlin.apps.kiezradar.models import SearchProfile
+from meinberlin.apps.kiezradar.services import email_notifications_disabled
+from meinberlin.apps.kiezradar.services import has_kiez_notifications
+from meinberlin.apps.kiezradar.services import rename_linked_search_profile
+from meinberlin.apps.kiezradar.services import set_kiez_notifications
 from meinberlin.apps.organisations.models import Organisation
 
 
 class KiezRadarSerializer(PointSerializerMixin, serializers.ModelSerializer):
 
+    notifications = serializers.BooleanField(required=False, write_only=True)
+    notifications_enabled = serializers.SerializerMethodField()
+    notification_email_hint = serializers.SerializerMethodField()
+
     class Meta:
         model = KiezRadar
         geo_field = "point"
-        fields = ["id", "creator", "name", "point", "radius"]
+        fields = [
+            "id",
+            "creator",
+            "name",
+            "point",
+            "radius",
+            "notifications",
+            "notifications_enabled",
+            "notification_email_hint",
+        ]
         read_only_fields = ["id", "creator"]
 
     def validate(self, data):
@@ -31,10 +48,37 @@ class KiezRadarSerializer(PointSerializerMixin, serializers.ModelSerializer):
                 )
         return data
 
+    def create(self, validated_data):
+        notifications = validated_data.pop("notifications", None)
+        instance = super().create(validated_data)
+        if notifications:
+            set_kiez_notifications(instance, True)
+        return instance
+
+    def update(self, instance, validated_data):
+        notifications = validated_data.pop("notifications", None)
+        instance = super().update(instance, validated_data)
+
+        if notifications is not None:
+            set_kiez_notifications(instance, notifications)
+
+        rename_linked_search_profile(instance)
+        return instance
+
+    def get_notifications_enabled(self, instance):
+        return has_kiez_notifications(instance)
+
+    def get_notification_email_hint(self, instance):
+        request = self.context.get("request")
+        if request is None or not request.user.is_authenticated:
+            return False
+        return email_notifications_disabled(request.user)
+
 
 class SearchProfileSerializer(serializers.ModelSerializer):
     """Serializer for the SearchProfile model."""
 
+    source_kiezradar = serializers.SerializerMethodField()
     kiezradars = (
         serializers.PrimaryKeyRelatedField(
             queryset=KiezRadar.objects.all(), required=False
@@ -84,9 +128,16 @@ class SearchProfileSerializer(serializers.ModelSerializer):
             "project_types",
             "topics",
             "kiezradars",
+            "source_kiezradar",
         ]
 
         read_only_fields = ["id", "creator", "number"]
+
+    def get_source_kiezradar(self, instance):
+        kiezradar = instance.source_kiezradar
+        if kiezradar is None:
+            return None
+        return {"id": kiezradar.id, "name": kiezradar.name}
 
     def validate_kiezradars(self, objs):
         user = self.context["request"].user

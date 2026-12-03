@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import Loading from './Loading'
 import { alert as Alert } from 'adhocracy4'
 import { updateItem } from '../contrib/helpers'
+import { ToggleSwitch } from '../contrib/ToggleSwitch'
 import Modal from '../contrib/Modal'
 
 const noSavedKiezradarsText = django.gettext('No saved Kiezes')
@@ -16,6 +17,21 @@ const errorDeleteKiezesText = django.gettext(
 const editText = django.gettext('Edit')
 const deleteText = django.gettext('Remove')
 const viewProjectsText = django.gettext('View projects')
+const notificationsToggleLabel = (name) =>
+  django.interpolate(
+    django.gettext('Notifications for %(name)s'),
+    { name },
+    true
+  )
+const emailNotificationsHintText = django.gettext(
+  'Your notification or e-mail settings currently prevent these notifications from being sent.'
+)
+const notificationSettingsLinkText = django.gettext(
+  'Manage notification settings'
+)
+const errorUpdateKiezFallback = django.gettext(
+  'Failed to update the notifications for this Kiez'
+)
 const confirmDeletionText = (name) =>
   django.interpolate(
     django.gettext('Confirm deletion of %(name)s'),
@@ -29,13 +45,21 @@ export default function KiezradarList ({
   planListUrl,
   kiezradarFiltersUrl,
   kiezradarNewUrl,
+  notificationSettingsUrl,
   kiezradars,
   limitExceeded,
-  onKiezradarDelete
+  onKiezradarDelete,
+  onKiezradarUpdate,
+  errorUpdateKiezText
 }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
+  const [toggleError, setToggleError] = useState(null)
   const [deleteModal, setDeleteModal] = useState(null)
+
+  const showEmailHint = kiezradars.some(
+    (kiezradar) => kiezradar.notification_email_hint
+  )
 
   const handleDelete = async (kiezradar) => {
     try {
@@ -77,6 +101,22 @@ export default function KiezradarList ({
                   onClose={() => setDeleteModal(null)}
                 />
               )}
+              {toggleError && (
+                <div className="kiezradar__error">
+                  <Alert
+                    type="danger"
+                    title={errorText}
+                    message={toggleError}
+                    onClick={() => setToggleError(null)}
+                  />
+                </div>
+              )}
+              {showEmailHint && (
+                <p className="form-hint kiezradar-list__email-hint">
+                  {emailNotificationsHintText}{' '}
+                  <a href={notificationSettingsUrl}>{notificationSettingsLinkText}</a>
+                </p>
+              )}
               <h2>
                 {kiezradars.length === 0
                   ? yourKiezradarsText
@@ -112,6 +152,15 @@ export default function KiezradarList ({
                                     </div>
                                   </div>
                                 </header>
+                                <div className="kiezradar-list__notifications">
+                                  <KiezNotificationToggle
+                                    kiezradar={kiezradar}
+                                    apiUrl={apiUrl}
+                                    onUpdate={onKiezradarUpdate}
+                                    onError={setToggleError}
+                                    errorText={errorUpdateKiezText}
+                                  />
+                                </div>
                                 <footer className="kiezradar-list__footer">
                                   <a
                                     href={planListUrl + '?kiezradars=' + kiezradar.name}
@@ -173,5 +222,56 @@ function DeleteButton ({ onDelete }) {
       <i className="far fa-trash-alt mr-1" />
       {deleteText}
     </button>
+  )
+}
+
+export function KiezNotificationToggle ({
+  kiezradar,
+  apiUrl,
+  onUpdate,
+  onError,
+  errorText
+}) {
+  const [checked, setChecked] = useState(kiezradar.notifications_enabled)
+  const [saving, setSaving] = useState(false)
+  const toggleId = 'kiez-notifications-' + kiezradar.id
+
+  const handleToggle = async () => {
+    const nextChecked = !checked
+    setChecked(nextChecked)
+    setSaving(true)
+    onError(null)
+
+    try {
+      const response = await updateItem(
+        { notifications: nextChecked },
+        apiUrl + kiezradar.id + '/',
+        'PATCH'
+      )
+
+      if (!response.ok) {
+        throw new Error(errorText || errorUpdateKiezFallback)
+      }
+
+      const data = await response.json()
+      onUpdate(data)
+    } catch (err) {
+      setChecked(!nextChecked)
+      onError(err.message)
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  return (
+    <ToggleSwitch
+      uniqueId={toggleId}
+      className="kiezradar-list__notifications-toggle"
+      checked={checked}
+      toggleSwitch={handleToggle}
+      labelLeft={false}
+      switchStr={notificationsToggleLabel(kiezradar.name)}
+      disabled={saving}
+    />
   )
 }

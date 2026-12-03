@@ -52,6 +52,10 @@ class KiezRadarViewSet(viewsets.ModelViewSet):
     def get_permission_object(self):
         return None
 
+    @transaction.atomic
+    def perform_update(self, serializer):
+        serializer.save()
+
     def get_queryset(self):
         if self.request.user.is_authenticated:
             return KiezRadar.objects.filter(creator=self.request.user)

@@ -371,3 +371,28 @@ def test_user_cant_see_other_users_searchprofile(
     url = reverse("searchprofiles-detail", kwargs={"pk": search_profile.pk})
     response = apiclient.get(url, format="json")
     assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_kiez_saved_search_is_marked_in_search_profile_list(
+    user, apiclient, geojson_point_str
+):
+    apiclient.force_authenticate(user)
+    payload = {
+        "name": "My Kiez",
+        "point": geojson_point_str,
+        "radius": 600,
+        "notifications": True,
+    }
+    response = apiclient.post(reverse("kiezradar-list"), payload, format="json")
+    assert response.status_code == 201
+
+    response = apiclient.get(reverse("searchprofiles-list"), format="json")
+
+    assert response.status_code == 200
+    assert len(response.data) == 1
+    assert response.data[0]["source_kiezradar"]["name"] == "My Kiez"
+    assert (
+        response.data[0]["source_kiezradar"]["id"]
+        == response.data[0]["kiezradars"][0]["id"]
+    )

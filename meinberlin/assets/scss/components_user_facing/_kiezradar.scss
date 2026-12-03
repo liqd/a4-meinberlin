@@ -155,6 +155,23 @@
   }
 }
 
+.kiezradar__notifications {
+  margin-top: 1.5rem;
+}
+
+.kiezradar__notifications-toggle .toggle-switch__label,
+.kiezradar-list__notifications-toggle .toggle-switch__label {
+  font-weight: bold;
+}
+
+.kiezradar-list__notifications {
+  margin-bottom: 1rem;
+}
+
+.kiezradar-list__email-hint {
+  margin-bottom: 1rem;
+}
+
 .kiezradar__map {
   margin-bottom: 2.5rem;
   position: relative;

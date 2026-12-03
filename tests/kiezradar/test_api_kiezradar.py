@@ -2,6 +2,8 @@ import pytest
 from django.urls import reverse
 
 from meinberlin.apps.kiezradar.models import KiezRadar
+from meinberlin.apps.kiezradar.models import ProjectStatus
+from meinberlin.apps.kiezradar.models import SearchProfile
 
 
 @pytest.mark.django_db
@@ -135,3 +137,165 @@ def test_user_cannot_see_other_users_kiezradar(user, apiclient, kiez_radar_facto
     assert response.status_code == 200
     assert len(response.data) == 1
     assert response.data[0]["name"] == kiezradar.name
+
+
+@pytest.mark.django_db
+def test_create_kiezradar_with_notifications_creates_saved_search(
+    user, apiclient, geojson_point_str
+):
+    apiclient.force_authenticate(user)
+    payload = {
+        "name": "My Kiez",
+        "point": geojson_point_str,
+        "radius": 600,
+        "notifications": True,
+    }
+
+    response = apiclient.post(reverse("kiezradar-list"), payload, format="json")
+
+    assert response.status_code == 201
+    assert response.data["notifications_enabled"] is True
+    kiezradar = KiezRadar.objects.get()
+    search_profile = SearchProfile.objects.get()
+    assert search_profile.creator == user
+    assert search_profile.source_kiezradar == kiezradar
+    assert search_profile.notification is True
+    assert search_profile.plans_only is False
+    assert search_profile.disabled is False
+    assert search_profile.query is None
+    assert list(search_profile.kiezradars.all()) == [kiezradar]
+    assert not search_profile.topics.exists()
+    assert not search_profile.organisations.exists()
+    assert not search_profile.districts.exists()
+    assert not search_profile.project_types.exists()
+    assert set(search_profile.status.values_list("status", flat=True)) == {
+        ProjectStatus.STATUS_ONGOING,
+        ProjectStatus.STATUS_FUTURE,
+    }
+
+
+@pytest.mark.django_db
+def test_create_kiezradar_without_notifications_creates_no_saved_search(
+    user, apiclient, geojson_point_str
+):
+    apiclient.force_authenticate(user)
+    payload = {
+        "name": "My Kiez",
+        "point": geojson_point_str,
+        "radius": 600,
+        "notifications": False,
+    }
+
+    response = apiclient.post(reverse("kiezradar-list"), payload, format="json")
+
+    assert response.status_code == 201
+    assert response.data["notifications_enabled"] is False
+    assert SearchProfile.objects.count() == 0
+
+
+@pytest.mark.django_db
+def test_toggle_notifications_for_kiezradar(user, apiclient, kiez_radar_factory):
+    apiclient.force_authenticate(user)
+    kiezradar = kiez_radar_factory(creator=user)
+    url = reverse("kiezradar-detail", kwargs={"pk": kiezradar.id})
+
+    response = apiclient.patch(url, {"notifications": True}, format="json")
+
+    assert response.status_code == 200
+    assert response.data["notifications_enabled"] is True
+    assert SearchProfile.objects.count() == 1
+    search_profile = SearchProfile.objects.get()
+    assert search_profile.source_kiezradar == kiezradar
+
+    response = apiclient.patch(url, {"notifications": False}, format="json")
+
+    assert response.status_code == 200
+    assert response.data["notifications_enabled"] is False
+    assert SearchProfile.objects.count() == 0
+
+
+@pytest.mark.django_db
+def test_identical_search_profile_is_reused_and_marked_as_kiez_search(
+    user, apiclient, kiez_radar_factory, search_profile_factory
+):
+    apiclient.force_authenticate(user)
+    kiezradar = kiez_radar_factory(creator=user)
+    statuses = list(
+        ProjectStatus.objects.filter(
+            status__in=[
+                ProjectStatus.STATUS_ONGOING,
+                ProjectStatus.STATUS_FUTURE,
+            ]
+        )
+    )
+    search_profile = search_profile_factory(creator=user, notification=False)
+    search_profile.kiezradars.add(kiezradar)
+    search_profile.status.add(*statuses)
+
+    url = reverse("kiezradar-detail", kwargs={"pk": kiezradar.id})
+    response = apiclient.get(url, format="json")
+
+    assert response.data["notifications_enabled"] is True
+
+    response = apiclient.patch(url, {"notifications": True}, format="json")
+
+    assert response.status_code == 200
+    assert SearchProfile.objects.count() == 1
+    search_profile.refresh_from_db()
+    assert search_profile.source_kiezradar == kiezradar
+    assert search_profile.notification is True
+
+
+@pytest.mark.django_db
+def test_deleting_kiezradar_deletes_its_saved_search(
+    user, apiclient, geojson_point_str
+):
+    apiclient.force_authenticate(user)
+    payload = {
+        "name": "My Kiez",
+        "point": geojson_point_str,
+        "radius": 600,
+        "notifications": True,
+    }
+    response = apiclient.post(reverse("kiezradar-list"), payload, format="json")
+    kiezradar = KiezRadar.objects.get(pk=response.data["id"])
+    assert SearchProfile.objects.count() == 1
+
+    response = apiclient.delete(
+        reverse("kiezradar-detail", kwargs={"pk": kiezradar.id})
+    )
+
+    assert response.status_code == 204
+    assert SearchProfile.objects.count() == 0
+
+
+@pytest.mark.django_db
+def test_deleting_saved_search_disables_kiez_notifications(
+    user, apiclient, kiez_radar_factory
+):
+    apiclient.force_authenticate(user)
+    kiezradar = kiez_radar_factory(creator=user)
+    url = reverse("kiezradar-detail", kwargs={"pk": kiezradar.id})
+    apiclient.patch(url, {"notifications": True}, format="json")
+    SearchProfile.objects.get().delete()
+
+    response = apiclient.get(url, format="json")
+
+    assert response.status_code == 200
+    assert response.data["notifications_enabled"] is False
+
+
+@pytest.mark.django_db
+def test_kiezradar_rename_updates_linked_saved_search(
+    user, apiclient, kiez_radar_factory
+):
+    apiclient.force_authenticate(user)
+    kiezradar = kiez_radar_factory(creator=user, name="Old name")
+    url = reverse("kiezradar-detail", kwargs={"pk": kiezradar.id})
+    apiclient.patch(url, {"notifications": True}, format="json")
+
+    response = apiclient.patch(url, {"name": "New name"}, format="json")
+
+    assert response.status_code == 200
+    search_profile = SearchProfile.objects.get()
+    assert search_profile.name == "New name"

@@ -111,6 +111,16 @@ class SearchProfile(UserGeneratedContentModel):
         related_name="search_profiles",
         blank=True,
     )
+    source_kiezradar = models.OneToOneField(
+        KiezRadar,
+        on_delete=models.CASCADE,
+        related_name="notification_search_profile",
+        blank=True,
+        null=True,
+        help_text=_(
+            "The Kiez this search profile was automatically created for, " "if any."
+        ),
+    )
     status = models.ManyToManyField(
         ProjectStatus,
         related_name="search_profiles",

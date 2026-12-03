@@ -6648,3 +6648,8 @@ msgstr "Bitte überprüfen Sie die markierten Felder und versuchen Sie es erneut
 #: meinberlin/templates/account/signup.html:66
 msgid "Please accept the terms of use and privacy policy to continue."
 msgstr "Bitte akzeptieren Sie die Nutzungsbedingungen und die Datenschutzerklärung, um fortzufahren."
+
+#: meinberlin/apps/kiezradar/models.py
+msgid ""
+"The Kiez this search profile was automatically created for, if any."
+msgstr "Der Kiez, für den diese gespeicherte Suche automatisch erstellt wurde, falls zutreffend."

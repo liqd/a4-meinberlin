@@ -3113,10 +3113,6 @@ msgstr "Sie werden nicht mehr über neue Projekte in %(title)s benachrichtigt."
 msgid "Failed to update the notifications for this Kiez"
 msgstr "Die Benachrichtigungen für diesen Kiez konnten nicht aktualisiert werden."
 
-#: meinberlin/react/kiezradar/KiezradarList.jsx
-msgid "Notifications for %(name)s"
-msgstr "Benachrichtigungen für %(name)s"
-
 #: meinberlin/react/kiezradar/SearchProfile.jsx
 msgid "Saved search for the Kiez %(name)s"
 msgstr "Gespeicherte Suche für den Kiez %(name)s"

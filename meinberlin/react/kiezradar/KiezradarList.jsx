@@ -17,12 +17,7 @@ const errorDeleteKiezesText = django.gettext(
 const editText = django.gettext('Edit')
 const deleteText = django.gettext('Remove')
 const viewProjectsText = django.gettext('View projects')
-const notificationsToggleLabel = (name) =>
-  django.interpolate(
-    django.gettext('Notifications for %(name)s'),
-    { name },
-    true
-  )
+const notificationsText = django.gettext('Notifications')
 const emailNotificationsHintText = django.gettext(
   'Your notification or e-mail settings currently prevent these notifications from being sent.'
 )
@@ -141,7 +136,10 @@ export default function KiezradarList ({
                               <article>
                                 <header className="kiezradar-list__header">
                                   <div>
-                                    <h3 className="kiezradar-list__kiezradar-title">
+                                    <h3
+                                      id={'kiezradar-title-' + kiezradar.id}
+                                      className="kiezradar-list__kiezradar-title"
+                                    >
                                       {kiezradar.name}
                                     </h3>
                                   </div>
@@ -159,6 +157,7 @@ export default function KiezradarList ({
                                     onUpdate={onKiezradarUpdate}
                                     onError={setToggleError}
                                     errorText={errorUpdateKiezText}
+                                    titleId={'kiezradar-title-' + kiezradar.id}
                                   />
                                 </div>
                                 <footer className="kiezradar-list__footer">
@@ -230,7 +229,8 @@ export function KiezNotificationToggle ({
   apiUrl,
   onUpdate,
   onError,
-  errorText
+  errorText,
+  titleId
 }) {
   const [checked, setChecked] = useState(kiezradar.notifications_enabled)
   const [saving, setSaving] = useState(false)
@@ -270,7 +270,8 @@ export function KiezNotificationToggle ({
       checked={checked}
       toggleSwitch={handleToggle}
       labelLeft={false}
-      switchStr={notificationsToggleLabel(kiezradar.name)}
+      switchStr={notificationsText}
+      ariaDescribedBy={titleId}
       disabled={saving}
     />
   )

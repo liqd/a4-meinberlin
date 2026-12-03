@@ -15,9 +15,7 @@ const errorText = django.gettext('Error')
 const errorUpdateKiezText = django.gettext('Failed to update kiezradar filter')
 const isRequiredText = django.pgettext('Form validation', 'is required.')
 const requiredFieldText = `"${nameYourKiezText}" ${isRequiredText}`
-const notificationsToggleText = django.gettext(
-  'Enable notifications for this Kiez'
-)
+const notificationsToggleText = django.gettext('Enable notifications')
 const notificationsToggleHint = django.gettext(
   'You will be notified about new projects in this Kiez, just like for a saved search in the Kiezradar.'
 )

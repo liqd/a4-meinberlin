@@ -3054,8 +3054,8 @@ msgid "play video"
 msgstr "Video abspielen"
 
 #: meinberlin/react/kiezradar/Kiezradar.jsx
-msgid "Enable notifications for this Kiez"
-msgstr "Benachrichtigungen für diesen Kiez aktivieren"
+msgid "Enable notifications"
+msgstr "Benachrichtigung aktivieren"
 
 #: meinberlin/react/kiezradar/Kiezradar.jsx
 msgid ""

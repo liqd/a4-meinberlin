@@ -3058,12 +3058,10 @@ msgid "Enable notifications"
 msgstr "Benachrichtigung aktivieren"
 
 #: meinberlin/react/kiezradar/Kiezradar.jsx
-msgid ""
-"You will be notified about new projects in this Kiez, just like for a saved "
-"search in the Kiezradar."
+msgid "You will be notified when a new project is published in this Kiez."
 msgstr ""
-"Sie werden über neue Projekte in diesem Kiez informiert – genau wie bei "
-"einer gespeicherten Suche im Kiezradar."
+"Sie werden benachrichtigt, wenn in diesem Kiez ein neues Projekt "
+"veröffentlicht wird."
 
 #: meinberlin/react/kiezradar/Kiezradar.jsx
 #: meinberlin/react/kiezradar/KiezradarList.jsx

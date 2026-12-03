@@ -17,7 +17,7 @@ const isRequiredText = django.pgettext('Form validation', 'is required.')
 const requiredFieldText = `"${nameYourKiezText}" ${isRequiredText}`
 const notificationsToggleText = django.gettext('Enable notifications')
 const notificationsToggleHint = django.gettext(
-  'You will be notified about new projects in this Kiez, just like for a saved search in the Kiezradar.'
+  'You will be notified when a new project is published in this Kiez.'
 )
 const emailNotificationsHintText = django.gettext(
   'Your notification or e-mail settings currently prevent these notifications from being sent.'

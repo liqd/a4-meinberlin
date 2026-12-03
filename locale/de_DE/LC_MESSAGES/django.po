@@ -6788,3 +6788,47 @@ msgstr "Seiten-URL"
 #: adhocracy4/registrations/models.py
 msgid "Base URL of the site the registration was made on. Used for the links in the registration emails."
 msgstr "Basis-URL der Seite, auf der die Anmeldung erfolgt ist. Wird für die Links in den Anmelde-E-Mails verwendet."
+
+#: meinberlin/apps/offlineevents/forms.py
+msgid "Unlimited"
+msgstr "Unbegrenzt"
+
+#: meinberlin/apps/offlineevents/forms.py
+msgid "Limited"
+msgstr "Begrenzt"
+
+#: meinberlin/apps/offlineevents/forms.py
+msgid "Number of seats"
+msgstr "Anzahl Plätze"
+
+#: meinberlin/apps/offlineevents/forms.py
+msgid "Please enter the number of seats."
+msgstr "Bitte geben Sie die Anzahl der Plätze an."
+
+#: meinberlin/apps/offlineevents/forms.py
+msgid "Maximum number of participants. Lowering the limit below the current number of registrations does not remove anybody, but no new registrations are accepted."
+msgstr "Maximale Anzahl an Plätzen. Eine Verringerung unter die aktuelle Anzahl an Anmeldungen entfernt niemanden, es werden jedoch keine neuen Anmeldungen mehr angenommen."
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "Seats"
+msgstr "Plätze"
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "Search by name or email"
+msgstr "Name oder E-Mail suchen"
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "No registrations found."
+msgstr "Keine Anmeldungen gefunden."
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "Confirmed registrations (%(count)s)"
+msgstr "Bestätigte Anmeldungen (%(count)s)"
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "The %(count)s confirmed registrations remain and will continue to be informed by email about changes or a cancellation. New registrations are no longer possible."
+msgstr "Die %(count)s bestätigten Anmeldungen bleiben bestehen und werden bei Änderungen oder einer Absage weiterhin per E-Mail informiert. Neue Anmeldungen sind nicht mehr möglich."
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "%(left)s of %(total)s places available"
+msgstr "Noch %(left)s von %(total)s Plätzen verfügbar."

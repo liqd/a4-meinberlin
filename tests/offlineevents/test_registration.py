@@ -198,13 +198,94 @@ def test_dashboard_component_updates_settings(
 
     response = client.post(
         url,
-        {"registration_enabled": "on", "max_participants": "5"},
+        {
+            "registration_enabled": "on",
+            "limit": "limited",
+            "max_participants": "5",
+        },
     )
 
     assert response.status_code == 302
     settings = EventSettings.objects.get(module=module)
     assert settings.registration_enabled is True
     assert settings.max_participants == 5
+
+
+@pytest.mark.django_db
+def test_dashboard_component_can_set_unlimited(
+    client, phase_factory, offline_event_item_factory
+):
+    module = create_future_event(phase_factory, offline_event_item_factory)
+    project = module.project
+    initiator = project.organisation.initiators.first()
+    url = reverse(
+        "a4dashboard:offlineevent-registration",
+        kwargs={"module_slug": module.slug},
+    )
+    client.login(username=initiator.email, password="password")
+
+    response = client.post(
+        url,
+        {
+            "registration_enabled": "on",
+            "limit": "unlimited",
+            "max_participants": "5",
+        },
+    )
+
+    assert response.status_code == 302
+    settings = EventSettings.objects.get(module=module)
+    assert settings.registration_enabled is True
+    assert settings.max_participants is None
+
+
+@pytest.mark.django_db
+def test_dashboard_component_keeps_limit_when_disabling(
+    client, phase_factory, offline_event_item_factory
+):
+    module = create_future_event(phase_factory, offline_event_item_factory)
+    project = module.project
+    settings = enable_registration(module, max_participants=5)
+    registration = services.register(module, "Jane Doe", "jane@example.com")
+    services.confirm(registration.confirm_token)
+    initiator = project.organisation.initiators.first()
+    url = reverse(
+        "a4dashboard:offlineevent-registration",
+        kwargs={"module_slug": module.slug},
+    )
+    client.login(username=initiator.email, password="password")
+
+    response = client.post(url, {})
+
+    assert response.status_code == 302
+    settings.refresh_from_db()
+    assert settings.registration_enabled is False
+    assert settings.max_participants == 5
+
+
+@pytest.mark.django_db
+def test_dashboard_component_filters_registrations(
+    client, phase_factory, offline_event_item_factory
+):
+    module = create_future_event(phase_factory, offline_event_item_factory)
+    project = module.project
+    enable_registration(module)
+    anna = services.register(module, "Anna Beispiel", "anna@example.com")
+    services.confirm(anna.confirm_token)
+    bernd = services.register(module, "Bernd Beispiel", "bernd@example.com")
+    services.confirm(bernd.confirm_token)
+    initiator = project.organisation.initiators.first()
+    url = reverse(
+        "a4dashboard:offlineevent-registration",
+        kwargs={"module_slug": module.slug},
+    )
+    client.login(username=initiator.email, password="password")
+
+    response = client.get(url, {"q": "anna"})
+
+    assert response.status_code == 200
+    assert list(response.context["registrations"]) == [anna]
+    assert response.context["confirmed_count"] == 2
 
 
 @pytest.mark.django_db

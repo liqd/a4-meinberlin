@@ -147,32 +147,16 @@
   margin-top: 3rem;
 }
 
-.kiezradar__form-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-
-  @media screen and (min-width: $breakpoint-palm) {
-    align-items: flex-start;
-    flex-direction: row;
-    gap: 2rem;
-    justify-content: space-between;
-  }
-}
-
 .kiezradar__form-button {
-  flex-shrink: 0;
   text-align: right;
 
   @media screen and (min-width: $breakpoint-palm) {
-    margin-left: auto;
+    text-align: left;
   }
 }
 
 .kiezradar__notifications {
-  flex: 1 1 auto;
-  margin-top: 0;
-  min-width: 0;
+  margin-top: 1.5rem;
 }
 
 .kiezradar__notifications-toggle .toggle-switch__label,
@@ -182,6 +166,10 @@
 
 .kiezradar-list__notifications {
   margin-bottom: 1rem;
+
+  @media screen and (min-width: $breakpoint-palm) {
+    margin-bottom: 0;
+  }
 }
 
 .kiezradar-list__email-hint {

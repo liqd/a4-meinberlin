@@ -150,17 +150,17 @@ export default function KiezradarList ({
                                     </div>
                                   </div>
                                 </header>
-                                <div className="kiezradar-list__notifications">
-                                  <KiezNotificationToggle
-                                    kiezradar={kiezradar}
-                                    apiUrl={apiUrl}
-                                    onUpdate={onKiezradarUpdate}
-                                    onError={setToggleError}
-                                    errorText={errorUpdateKiezText}
-                                    titleId={'kiezradar-title-' + kiezradar.id}
-                                  />
-                                </div>
                                 <footer className="kiezradar-list__footer">
+                                  <div className="kiezradar-list__notifications">
+                                    <KiezNotificationToggle
+                                      kiezradar={kiezradar}
+                                      apiUrl={apiUrl}
+                                      onUpdate={onKiezradarUpdate}
+                                      onError={setToggleError}
+                                      errorText={errorUpdateKiezText}
+                                      titleId={'kiezradar-title-' + kiezradar.id}
+                                    />
+                                  </div>
                                   <a
                                     href={planListUrl + '?kiezradars=' + kiezradar.name}
                                     className="button button--light kiezradar-list__view-projects"

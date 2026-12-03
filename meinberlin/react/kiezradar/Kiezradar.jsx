@@ -140,38 +140,18 @@ export default function Kiezradar ({
       )}
 
       <form className="form--base" onSubmit={handleSubmit} noValidate>
-        <div className="form-group">
-          <label htmlFor="name">{nameYourKiezText}*</label>
-          <input
-            id="name"
-            name="name"
-            type="text"
-            defaultValue={kiezradar?.name}
-            required
-            autoComplete="organization"
-            onChange={handleNameChange}
-          />
-        </div>
-        <div className="kiezradar__form-row">
-          <div className="form-group kiezradar__notifications">
-            <ToggleSwitch
-              uniqueId={toggleId}
-              className="kiezradar__notifications-toggle"
-              checked={notificationsEnabled}
-              toggleSwitch={() => setNotificationsEnabled(!notificationsEnabled)}
-              labelLeft={false}
-              switchStr={notificationsToggleText}
-              ariaDescribedBy={toggleHintId}
+        <div className="form-group form-group form-group--inline fullspace align-bottom">
+          <div className="form-group">
+            <label htmlFor="name">{nameYourKiezText}*</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              defaultValue={kiezradar?.name}
+              required
+              autoComplete="organization"
+              onChange={handleNameChange}
             />
-            <p id={toggleHintId} className="form-hint">
-              {notificationsToggleHint}
-            </p>
-            {showEmailHint && (
-              <p className="form-hint">
-                {emailNotificationsHintText}{' '}
-                <a href={notificationSettingsUrl}>{notificationSettingsLinkText}</a>
-              </p>
-            )}
           </div>
           <div className="kiezradar__form-button">
             <button
@@ -182,6 +162,26 @@ export default function Kiezradar ({
               {loading ? savingText + '...' : saveText}
             </button>
           </div>
+        </div>
+        <div className="form-group kiezradar__notifications">
+          <ToggleSwitch
+            uniqueId={toggleId}
+            className="kiezradar__notifications-toggle"
+            checked={notificationsEnabled}
+            toggleSwitch={() => setNotificationsEnabled(!notificationsEnabled)}
+            labelLeft={false}
+            switchStr={notificationsToggleText}
+            ariaDescribedBy={toggleHintId}
+          />
+          <p id={toggleHintId} className="form-hint">
+            {notificationsToggleHint}
+          </p>
+          {showEmailHint && (
+            <p className="form-hint">
+              {emailNotificationsHintText}{' '}
+              <a href={notificationSettingsUrl}>{notificationSettingsLinkText}</a>
+            </p>
+          )}
         </div>
       </form>
     </>

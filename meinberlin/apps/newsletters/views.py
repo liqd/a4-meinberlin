@@ -148,7 +148,7 @@ class DashboardNewsletterCreateView(
             emails.NewsletterEmail.send(
                 instance,
                 participant_ids=list(participant_ids),
-                **self.get_email_kwargs()
+                **self.get_email_kwargs(),
             )
         messages.success(
             self.request,
@@ -168,7 +168,12 @@ class NewsletterPreviewMixin(a4dashboard_mixins.DashboardBaseMixin, generic.View
     def get_newsletter(self):
         receivers = self.request.POST.get("receivers", "")
         valid_receivers = dict(models.RECEIVER_CHOICES)
-        if not receivers.isdigit() or int(receivers) not in valid_receivers:
+        can_send_to_platform = self.request.user.is_superuser
+        if (
+            not receivers.isdigit()
+            or int(receivers) not in valid_receivers
+            or (int(receivers) == models.PLATFORM and not can_send_to_platform)
+        ):
             receivers = models.PROJECT
 
         newsletter = models.Newsletter(

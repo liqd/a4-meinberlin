@@ -9,31 +9,42 @@ const STATUS_SELECTOR = '.js-newsletter-test-status'
 const STATUS_DISMISS_MS = 8000
 const STATUS_FADE_MS = 300
 
+function clearStatusTimers (status) {
+  window.clearTimeout(status._newsletterStatusTimer)
+  window.clearTimeout(status._newsletterFadeTimer)
+  status._newsletterStatusTimer = null
+  status._newsletterFadeTimer = null
+  status.classList.remove('is-fading')
+}
+
+function fadeOutStatus (status) {
+  status.classList.add('is-fading')
+  status._newsletterFadeTimer = window.setTimeout(() => {
+    status.innerHTML = ''
+    status.classList.remove('is-fading')
+    status._newsletterFadeTimer = null
+  }, STATUS_FADE_MS)
+}
+
 function clearTestStatus () {
   document.querySelectorAll(STATUS_SELECTOR).forEach((status) => {
-    window.clearTimeout(status._newsletterStatusTimer)
+    clearStatusTimers(status)
     if (!status.innerHTML.trim()) return
 
-    status.classList.add('is-fading')
-    window.setTimeout(() => {
-      status.innerHTML = ''
-      status.classList.remove('is-fading')
-    }, STATUS_FADE_MS)
+    fadeOutStatus(status)
   })
 }
 
 function scheduleStatusDismiss (status) {
+  // Clear any pending dismiss/fade before deciding whether to schedule a new
+  // one, so a stale success timer cannot wipe a newer error message.
+  clearStatusTimers(status)
+
   const alert = status.querySelector('[data-autodismiss]')
   if (!alert) return
 
-  window.clearTimeout(status._newsletterStatusTimer)
-  status.classList.remove('is-fading')
   status._newsletterStatusTimer = window.setTimeout(() => {
-    status.classList.add('is-fading')
-    window.setTimeout(() => {
-      status.innerHTML = ''
-      status.classList.remove('is-fading')
-    }, STATUS_FADE_MS)
+    fadeOutStatus(status)
   }, STATUS_DISMISS_MS)
 }
 
@@ -138,8 +149,8 @@ function init () {
     }
   })
 
-  document.body.addEventListener('htmx:responseError', (event) => {
-    if (!modalContent || event.detail.target !== modalContent) return
+  const showPreviewError = () => {
+    if (!modalContent) return
 
     modalContent.innerHTML = (
       '<div class="modal-body">' +
@@ -148,7 +159,28 @@ function init () {
         '</div>' +
       '</div>'
     )
-  })
+  }
+
+  const showTestError = (target) => {
+    clearStatusTimers(target)
+    target.innerHTML = (
+      '<div class="alert alert--danger" role="alert">' +
+        django.gettext('The test email could not be sent. Please try again.') +
+      '</div>'
+    )
+  }
+
+  const handleError = (event) => {
+    const target = event.detail.target
+    if (target === modalContent) {
+      showPreviewError()
+    } else if (target && target.matches(STATUS_SELECTOR)) {
+      showTestError(target)
+    }
+  }
+
+  document.body.addEventListener('htmx:responseError', handleError)
+  document.body.addEventListener('htmx:sendError', handleError)
 
   modal.addEventListener('hidden.bs.modal', () => {
     if (modalContent) modalContent.innerHTML = loadingHtml

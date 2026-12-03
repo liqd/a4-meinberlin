@@ -30,7 +30,15 @@ class NewsletterEmail(ReportToAdminEmailMixin, Email):
         if not self.object.sender:
             return []
         sender_name = re.sub(r"[\r\n]+", " ", self.object.sender_name or "")
-        return [formataddr((sender_name.strip(), self.object.sender))]
+        local_part, _, domain = self.object.sender.rpartition("@")
+        if local_part and domain:
+            # `formataddr` cannot encode internationalised domains, so convert
+            # only the domain part to ASCII punycode (e.g. bücher.de).
+            domain = domain.encode("idna").decode("ascii")
+            address = f"{local_part}@{domain}"
+        else:
+            address = self.object.sender
+        return [formataddr((sender_name.strip(), address))]
 
     def render_for_receiver(self, newsletter, receiver):
         """Render the email for a single receiver without sending it."""

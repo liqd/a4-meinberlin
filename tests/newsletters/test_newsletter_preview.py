@@ -196,3 +196,36 @@ def test_preview_shows_recipient_count(
 
     content = response.content.decode()
     assert 'newsletter-preview__recipient-count">1<' in content
+
+
+@pytest.mark.django_db
+def test_preview_rejects_platform_receivers_for_non_superuser(
+    client, project, user_factory, follow_factory, email_address_factory
+):
+    organisation = project.organisation
+    initiator = organisation.initiators.first()
+
+    follower = user_factory(get_newsletters=True)
+    email_address_factory(
+        user=follower, email=follower.email, primary=True, verified=True
+    )
+    follow_models.Follow.objects.all().delete()
+    follow_factory(creator=follower, project=project)
+
+    # A platform-wide newsletter subscriber who does not follow the project.
+    non_follower = user_factory(get_newsletters=True)
+    email_address_factory(
+        user=non_follower, email=non_follower.email, primary=True, verified=True
+    )
+
+    client.login(username=initiator.email, password="password")
+    response = client.post(
+        preview_url(organisation),
+        newsletter_data(project, receivers=newsletter_models.PLATFORM),
+    )
+
+    assert response.status_code == 200
+    content = response.content.decode()
+    # PLATFORM is only allowed for superusers, so the preview falls back to
+    # PROJECT receivers and counts only the project follower.
+    assert 'newsletter-preview__recipient-count">1<' in content

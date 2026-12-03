@@ -44,3 +44,11 @@ def test_newsletter_reply_to_with_only_line_breaks_as_sender_name():
     email.object = newsletter
 
     assert email.get_reply_to() == ["jane@example.org"]
+
+
+def test_newsletter_reply_to_converts_idn_domain_to_punycode():
+    newsletter = Newsletter(sender_name="Jane Doe", sender="jane@bücher.de")
+    email = NewsletterEmail()
+    email.object = newsletter
+
+    assert email.get_reply_to() == ["Jane Doe <jane@xn--bcher-kva.de>"]

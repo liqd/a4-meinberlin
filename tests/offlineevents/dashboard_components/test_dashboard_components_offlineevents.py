@@ -89,3 +89,30 @@ def test_settings_component_base_url(module_factory):
     assert component_settings.get_base_url(module) == reverse(
         "a4dashboard:offlineevent-settings", kwargs={"module_slug": module.slug}
     )
+
+
+component_registration = components.modules.get("offlineevent_registration")
+
+
+@pytest.mark.django_db
+def test_registration_component_is_effective(module_factory):
+    module_oe = module_factory(blueprint_type="OE")
+    module_ic = module_factory(blueprint_type="IC")
+
+    assert component_registration.is_effective(module_oe) is True
+    assert component_registration.is_effective(module_ic) is False
+
+
+@pytest.mark.django_db
+def test_registration_component_progress(module_factory):
+    module = module_factory(blueprint_type="OE")
+
+    assert component_registration.get_progress(module) == (0, 0)
+
+
+@pytest.mark.django_db
+def test_registration_component_base_url(module_factory):
+    module = module_factory(blueprint_type="OE")
+    assert component_registration.get_base_url(module) == reverse(
+        "a4dashboard:offlineevent-registration", kwargs={"module_slug": module.slug}
+    )

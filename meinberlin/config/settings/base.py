@@ -100,6 +100,7 @@ INSTALLED_APPS = (
     "adhocracy4.polls",
     "adhocracy4.projects",
     "adhocracy4.ratings",
+    "adhocracy4.registrations",
     "adhocracy4.reports",
     "adhocracy4.rules",
     # General components that define models or helpers
@@ -592,6 +593,14 @@ A4_DASHBOARD = {
 }
 
 A4_ACTIONS_PHASE_ENDS_HOURS = 48
+
+A4_REGISTRATION_FORM = (
+    "meinberlin.apps.offlineevents.forms.OfflineEventRegistrationForm"
+)
+A4_EVENT_DESCRIPTION_RESOLVER = (
+    "meinberlin.apps.offlineevents.utils.get_event_description"
+)
+A4_PRIVACY_POLICY_PATH = "/datenschutz/"
 ACTIONS_OFFLINE_EVENT_STARTING_HOURS = 72
 
 # Captcha defaults live in local.py (see local.py.template) and deployment

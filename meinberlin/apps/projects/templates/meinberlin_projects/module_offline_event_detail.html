@@ -40,6 +40,29 @@
                     </div>
                 
             {% endif %}
+
+            {% if event_settings.registration_enabled %}
+                <section class="u-spacer-top" aria-labelledby="event-registration-title">
+                    <h2 id="event-registration-title">{% translate "Registration" %}</h2>
+                    {% if registration_status == "open" %}
+                        <p>{% translate "You can register for this event here. We will send you an email to confirm your registration." %}</p>
+                        {% if places_left is not None %}
+                            <p>
+                                {% blocktranslate count counter=places_left %}{{ counter }} place is still available.{% plural %}{{ counter }} places are still available.{% endblocktranslate %}
+                            </p>
+                        {% endif %}
+                        <a class="btn btn--primary button" href="{{ registration_url }}">{% translate "Register now" %}</a>
+                    {% elif registration_status == "full" %}
+                        <p class="message message--info" role="status">
+                            {% translate "The event is fully booked." %}
+                        </p>
+                    {% elif registration_status == "closed" %}
+                        <p class="message message--info" role="status">
+                            {% translate "Registration for this event has ended." %}
+                        </p>
+                    {% endif %}
+                </section>
+            {% endif %}
         </div>
     </div>
 {% endblock content %}

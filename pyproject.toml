@@ -79,7 +79,7 @@ conflicts = [[{ group = "dev" }, { extra = "prod" }]]
 
 [tool.uv.sources]
 # Track adhocracy4 main.
-adhocracy4 = { git = "https://github.com/liqd/adhocracy4.git", rev = "main" }
+adhocracy4 = { git = "https://github.com/liqd/adhocracy4.git", rev = "gg_26_11_event_registration" }
 django-cloudflare-push = { git = "https://github.com/skorokithakis/django-cloudflare-push.git", rev = "fcfcfc57826ecb87b9f138fd882cfb361047d850" }
 django-guest-user = { git = "https://github.com/liqd/django-guest-user.git", rev = "00e250018ccd4ee848e01eaa0f6b2c6882ebc22c" }
 django-ckeditor-5 = { url = "https://github.com/liqd/django-ckeditor-5/raw/refs/heads/main/dist/django_ckeditor_5-0.2.15-py3-none-any.whl" }

@@ -6831,4 +6831,4 @@ msgstr "Die %(count)s best채tigten Anmeldungen bleiben bestehen und werden bei �
 
 #: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
 msgid "%(left)s of %(total)s places available"
-msgstr "Noch %(left)s von %(total)s Pl채tzen verf체gbar."
+msgstr "Noch %(left)s von %(total)s Pl채tzen verf체gbar"

@@ -78,7 +78,7 @@
                 {% if confirmed_count %}
                     <div class="registration-list__controls">
                         <form method="get" action="{{ request.path }}" class="registration-search" role="search">
-                            <label for="registration-search">{% translate "Search by name or email" %}</label>
+                            <label class="registration-search__label" for="registration-search">{% translate "Search by name or email" %}</label>
                             <div class="registration-search__field">
                                 <input
                                   type="search"
@@ -110,7 +110,7 @@
                 {% endif %}
 
                 {% if registrations %}
-                    <table class="table registration-table" aria-label="{% translate 'List of confirmed registrations' %}">
+                    <table class="table registration-table{% if places_disabled %} registration-table--disabled{% endif %}" aria-label="{% translate 'List of confirmed registrations' %}">
                         <thead>
                             <tr>
                                 <th scope="col">{% translate "Name" %}</th>
@@ -129,9 +129,9 @@
                         </tbody>
                     </table>
                 {% elif confirmed_count %}
-                    <p>{% translate "No registrations found." %}</p>
+                    <p class="form-hint">{% translate "No registrations found." %}</p>
                 {% else %}
-                    <p>{% translate "There are no confirmed registrations yet." %}</p>
+                    <p class="form-hint">{% translate "There are no confirmed registrations yet." %}</p>
                 {% endif %}
             </section>
         {% endif %}

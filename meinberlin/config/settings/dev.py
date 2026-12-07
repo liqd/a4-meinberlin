@@ -1,3 +1,6 @@
+import os
+import sys
+
 from .base import *
 
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -8,6 +11,37 @@ for template_engine in TEMPLATES:
 
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = "qid$h1o8&wh#p(j)lifis*5-rf@lbiy8%^3l4x%@b$z(tli@ab"
+
+
+# Cookies are not scoped by port, so parallel dev servers on the same host
+# would overwrite each other's "sessionid" cookie. Include the port in the name.
+# CSRF_COOKIE_NAME is left untouched: its name is hardcoded in static JS assets.
+def _dev_server_port():
+    argv = sys.argv
+    executable = os.path.basename(argv[0])
+    if executable.endswith("manage.py") and "runserver" in argv:
+        for arg in argv[argv.index("runserver") + 1 :]:
+            if arg.startswith("-"):
+                continue
+            return arg.rsplit(":", 1)[-1]
+        # Django's default address:port when none is given.
+        return "8000"
+    if executable.startswith("granian"):
+        for index, arg in enumerate(argv):
+            if arg == "--port" and index + 1 < len(argv):
+                return argv[index + 1]
+            if arg.startswith("--port="):
+                return arg.split("=", 1)[1]
+    return None
+
+
+_dev_port = _dev_server_port()
+if _dev_port and not _dev_port.isdigit():
+    _dev_port = None
+if _dev_port:
+    SESSION_COOKIE_NAME = f"sessionid_{_dev_port}"
+
+WAGTAILADMIN_BASE_URL = f"http://localhost:{_dev_port or 8003}"
 
 CACHES = {
     "default": {

@@ -43,10 +43,14 @@
         line-height: 1.625rem;
     }
 
+    &__heading--settings {
+        margin-top: 1em;
+    }
+
     &__places {
         padding: 0;
         border: 0;
-        margin: 2em 0 0;
+        margin: 1em 0 0;
 
         legend {
             width: auto;

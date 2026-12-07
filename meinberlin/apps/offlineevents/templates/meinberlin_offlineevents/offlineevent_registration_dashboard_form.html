@@ -17,7 +17,7 @@
               id="registration-settings-form">
             {% csrf_token %}
 
-            <h2 class="registration-settings__heading">{% translate "Settings" %}</h2>
+            <h2 class="registration-settings__heading registration-settings__heading--settings">{% translate "Settings" %}</h2>
             {% include 'a4dashboard/includes/form_checkbox_field.html' with field=form.registration_enabled %}
 
             {% if show_places %}

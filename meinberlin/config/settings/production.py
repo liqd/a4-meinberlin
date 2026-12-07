@@ -70,4 +70,19 @@ CELERY_BEAT_SCHEDULE = {
         "schedule": crontab(minute=0, hour="3"),
         "args": (),
     },
+    "cleanup-event-registrations-every-day-at-4am": {
+        "task": "cleanup_event_registrations",
+        "schedule": crontab(minute=0, hour="4"),
+        "args": (),
+    },
+    "send-registration-reminders-hourly": {
+        "task": "send_registration_reminders",
+        "schedule": crontab(minute=0),
+        "args": (),
+    },
+    "send-event-change-notifications-every-5-min": {
+        "task": "send_event_change_notifications",
+        "schedule": crontab(minute="*/5"),
+        "args": (),
+    },
 }

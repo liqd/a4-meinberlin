@@ -162,6 +162,7 @@ urlpatterns = [
     path("accounts/", include("allauth.urls")),
     path("documents/", include("wagtail.documents.urls")),
     path("projekte/", include("meinberlin.apps.projects.urls")),
+    path("registration/", include("adhocracy4.registrations.urls")),
     path(
         "api/geodata/",
         include(

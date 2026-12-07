@@ -31,7 +31,7 @@
     {% endblock field %}
 
     {% if field.errors %}
-        <ul class="errorlist" aria-live="assertive" aria-atomic="true">
+        <ul class="errorlist" id="{{ field.id_for_label }}-errors" aria-live="assertive" aria-atomic="true">
             {% for error in field.errors %}
                 <li class="message message--error">{{ error|escape }}</li>
             {% endfor %}

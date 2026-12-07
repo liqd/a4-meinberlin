@@ -6585,3 +6585,250 @@ msgstr ""
 "href=\"%(terms_of_use_url)s\" target=\"_blank\">Nutzungsbedingungen</a> und "
 "die <a href=\"%(privacy_policy)s\" target=\"_blank\"> Datenschutzerklärung</"
 "a> gelesen habe und akzeptiere."
+
+#: adhocracy4/registrations/models.py
+msgid "Registration for the event"
+msgstr "Anmeldung zur Veranstaltung"
+
+#: adhocracy4/registrations/models.py
+msgid "If enabled, participants can register for the event. Existing registrations are kept if the registration is disabled."
+msgstr "Wenn aktiviert, können sich Teilnehmende für die Veranstaltung anmelden. Bereits vorhandene Anmeldungen bleiben erhalten, wenn die Anmeldung deaktiviert wird."
+
+#: adhocracy4/registrations/models.py
+msgid "Maximum number of participants"
+msgstr "Maximale Anzahl an Plätzen"
+
+#: adhocracy4/registrations/models.py
+msgid "Leave empty for an unlimited number of participants. Lowering the limit below the current number of registrations does not remove anybody, but no new registrations are accepted."
+msgstr "Leer lassen für eine unbegrenzte Anzahl an Plätzen. Eine Verringerung unter die aktuelle Anzahl an Anmeldungen entfernt niemanden, es werden jedoch keine neuen Anmeldungen mehr angenommen."
+
+#: adhocracy4/registrations/models.py
+msgid "Confirmed"
+msgstr "Bestätigt"
+
+#: adhocracy4/registrations/models.py
+msgid "Cancelled"
+msgstr "Storniert"
+
+#: adhocracy4/registrations/models.py
+msgid "Confirmation link expires at"
+msgstr "Bestätigungslink läuft ab am"
+
+#: adhocracy4/registrations/models.py
+msgid "Confirmed at"
+msgstr "Bestätigt am"
+
+#: adhocracy4/registrations/models.py
+msgid "Cancelled at"
+msgstr "Storniert am"
+
+#: adhocracy4/registrations/models.py
+msgid "Reminder sent at"
+msgstr "Erinnerung gesendet am"
+
+#: adhocracy4/registrations/forms.py
+msgid "I agree that my name and email address will be stored and used for the registration and the related emails."
+msgstr "Ich stimme zu, dass mein Name und meine E-Mail-Adresse für die Anmeldung und die damit verbundenen E-Mails gespeichert und verwendet werden."
+
+#: adhocracy4/registrations/views.py
+msgid "Registration for this event is currently not possible."
+msgstr "Eine Anmeldung für diese Veranstaltung ist derzeit nicht möglich."
+
+#: adhocracy4/registrations/views.py
+msgid "This email address is already registered for this event."
+msgstr "Diese E-Mail-Adresse ist bereits für diese Veranstaltung angemeldet."
+
+#: adhocracy4/registrations/views.py
+msgid "The event is fully booked."
+msgstr "Die Veranstaltung ist ausgebucht."
+
+#: adhocracy4/registrations/views.py
+msgid "Thank you for your registration. We have sent you an email. Please confirm your registration by clicking the link in that email."
+msgstr "Vielen Dank für Ihre Anmeldung. Wir haben Ihnen eine E-Mail geschickt. Bitte bestätigen Sie Ihre Anmeldung über den Link in dieser E-Mail."
+
+#: adhocracy4/registrations/views.py
+msgid "The confirmation link has expired. You can register for the event again."
+msgstr "Der Bestätigungslink ist abgelaufen. Sie können sich erneut für die Veranstaltung anmelden."
+
+#: adhocracy4/registrations/views.py
+msgid "The event is fully booked. Your registration could not be confirmed."
+msgstr "Die Veranstaltung ist ausgebucht. Ihre Anmeldung konnte nicht bestätigt werden."
+
+#: adhocracy4/registrations/views.py
+msgid "Registration for this event has already ended."
+msgstr "Die Anmeldung für diese Veranstaltung ist bereits beendet."
+
+#: adhocracy4/registrations/views.py
+msgid "This confirmation link is invalid or has already been used."
+msgstr "Dieser Bestätigungslink ist ungültig oder wurde bereits verwendet."
+
+#: adhocracy4/registrations/views.py
+msgid "This cancellation link is invalid."
+msgstr "Dieser Stornierungslink ist ungültig."
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_form.html
+msgid "Register for the event"
+msgstr "Für die Veranstaltung anmelden"
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_form.html
+msgid "Your data will only be used for this event's registration and the related emails. See the"
+msgstr "Ihre Daten werden ausschließlich für die Anmeldung zu dieser Veranstaltung und die damit verbundenen E-Mails verwendet. Siehe"
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_form.html
+msgid "privacy policy"
+msgstr "Datenschutzerklärung"
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_form.html
+msgid "Register now"
+msgstr "Jetzt anmelden"
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_confirm.html
+msgid "Registration not confirmed"
+msgstr "Anmeldung nicht bestätigt"
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_confirm.html
+msgid "Registration confirmed"
+msgstr "Anmeldung bestätigt"
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_confirm.html
+msgid "Your registration for %(title)s is confirmed. We have sent you a confirmation email."
+msgstr "Ihre Anmeldung für %(title)s ist bestätigt. Wir haben Ihnen eine Bestätigungs-E-Mail geschickt."
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_confirm.html
+#: adhocracy4/registrations/templates/a4registrations/event_registration_cancel.html
+msgid "To the event"
+msgstr "Zur Veranstaltung"
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_cancel.html
+msgid "Registration could not be cancelled"
+msgstr "Anmeldung konnte nicht storniert werden"
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_cancel.html
+msgid "Registration cancelled"
+msgstr "Anmeldung storniert"
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_cancel.html
+msgid "Your registration has been cancelled. Your place has been freed."
+msgstr "Ihre Anmeldung wurde storniert. Ihr Platz wurde freigegeben."
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_cancel.html
+msgid "Do you really want to cancel your registration for %(title)s?"
+msgstr "Möchten Sie Ihre Anmeldung für %(title)s wirklich stornieren?"
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_cancel.html
+msgid "Yes, cancel my registration"
+msgstr "Ja, Anmeldung stornieren"
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_cancel.html
+msgid "Keep my registration"
+msgstr "Anmeldung beibehalten"
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "Registration"
+msgstr "Anmeldung"
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "Confirmed registrations"
+msgstr "Bestätigte Anmeldungen"
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "Places left"
+msgstr "Freie Plätze"
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "List of confirmed registrations"
+msgstr "Liste der bestätigten Anmeldungen"
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "Download as CSV"
+msgstr "Als CSV herunterladen"
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "There are no confirmed registrations yet."
+msgstr "Es gibt noch keine bestätigten Anmeldungen."
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html
+msgid "You can register for this event here. We will send you an email to confirm your registration."
+msgstr "Hier können Sie sich für diese Veranstaltung anmelden. Wir senden Ihnen eine E-Mail zur Bestätigung Ihrer Anmeldung."
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html
+msgid "%(counter)s place is still available."
+msgid_plural "%(counter)s places are still available."
+msgstr[0] "Noch %(counter)s Platz ist frei."
+msgstr[1] "Noch %(counter)s Plätze sind frei."
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html
+msgid "Registration for this event has ended."
+msgstr "Die Anmeldung für diese Veranstaltung ist beendet."
+
+#: adhocracy4/registrations/models.py
+msgid "Send at"
+msgstr "Senden am"
+
+#: adhocracy4/registrations/emails.py
+msgid "Place"
+msgstr "Ort"
+
+#: meinberlin/apps/offlineevents/views.py
+msgid "The registration settings have been updated."
+msgstr "Die Anmeldeeinstellungen wurden aktualisiert."
+
+#: adhocracy4/registrations/templates/a4registrations/event_registration_cancel.html
+msgid "Cancel registration"
+msgstr "Anmeldung stornieren"
+
+#: adhocracy4/registrations/models.py
+msgid "Consent given at"
+msgstr "Einwilligung erteilt am"
+
+#: adhocracy4/registrations/models.py
+msgid "Site URL"
+msgstr "Seiten-URL"
+
+#: adhocracy4/registrations/models.py
+msgid "Base URL of the site the registration was made on. Used for the links in the registration emails."
+msgstr "Basis-URL der Seite, auf der die Anmeldung erfolgt ist. Wird für die Links in den Anmelde-E-Mails verwendet."
+
+#: meinberlin/apps/offlineevents/forms.py
+msgid "Unlimited"
+msgstr "Unbegrenzt"
+
+#: meinberlin/apps/offlineevents/forms.py
+msgid "Limited"
+msgstr "Begrenzt"
+
+#: meinberlin/apps/offlineevents/forms.py
+msgid "Number of seats"
+msgstr "Anzahl Plätze"
+
+#: meinberlin/apps/offlineevents/forms.py
+msgid "Please enter the number of seats."
+msgstr "Bitte geben Sie die Anzahl der Plätze an."
+
+#: meinberlin/apps/offlineevents/forms.py
+msgid "Maximum number of participants. Lowering the limit below the current number of registrations does not remove anybody, but no new registrations are accepted."
+msgstr "Maximale Anzahl an Plätzen. Eine Verringerung unter die aktuelle Anzahl an Anmeldungen entfernt niemanden, es werden jedoch keine neuen Anmeldungen mehr angenommen."
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "Seats"
+msgstr "Plätze"
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "Search by name or email"
+msgstr "Name oder E-Mail suchen"
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "No registrations found."
+msgstr "Keine Anmeldungen gefunden."
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "Confirmed registrations (%(count)s)"
+msgstr "Bestätigte Anmeldungen (%(count)s)"
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "The %(count)s confirmed registrations remain and will continue to be informed by email about changes or a cancellation. New registrations are no longer possible."
+msgstr "Die %(count)s bestätigten Anmeldungen bleiben bestehen und werden bei Änderungen oder einer Absage weiterhin per E-Mail informiert. Neue Anmeldungen sind nicht mehr möglich."
+
+#: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_registration_dashboard_form.html
+msgid "%(left)s of %(total)s places available"
+msgstr "Noch %(left)s von %(total)s Plätzen verfügbar"

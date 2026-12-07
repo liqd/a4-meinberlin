@@ -1,0 +1,180 @@
+{% extends "a4dashboard/base_dashboard_project.html" %}
+{% load i18n %}
+
+{% block dashboard_project_content %}
+    <div class="registration-settings">
+        <h1 class="u-first-heading">{% translate "Registration for the event" %}</h1>
+
+        {% if form.non_field_errors %}
+            <ul class="errorlist" aria-live="assertive" aria-atomic="true">
+                {% for error in form.non_field_errors %}<li>{{ error|escape }}</li>{% endfor %}
+            </ul>
+        {% endif %}
+
+        <form novalidate
+              action="{{ request.path }}"
+              method="post"
+              id="registration-settings-form">
+            {% csrf_token %}
+
+            <h2 class="registration-settings__heading registration-settings__heading--settings">{% translate "Settings" %}</h2>
+            {% include 'a4dashboard/includes/form_checkbox_field.html' with field=form.registration_enabled %}
+
+            {% if show_places %}
+                <fieldset
+                  class="registration-settings__places{% if places_disabled %} is-disabled{% endif %}"
+                  id="registration-places"
+                >
+                    <legend class="registration-settings__heading">{% translate "Seats" %}</legend>
+                    <p class="form-hint" id="registration-seats-help">
+                        {% translate "Maximum number of participants. Lowering the limit below the current number of registrations does not remove anybody, but no new registrations are accepted." %}
+                    </p>
+
+                    <div class="registration-settings__limit">
+                        {% for radio in form.limit %}
+                            <div class="form-check">
+                                {{ radio.tag }}
+                                <label class="form-check__label-text" for="{{ radio.id_for_label }}">
+                                    {{ radio.choice_label }}
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {% if form.limit.errors %}
+                        <ul class="errorlist" aria-live="assertive" aria-atomic="true">
+                            {% for error in form.limit.errors %}<li>{{ error|escape }}</li>{% endfor %}
+                        </ul>
+                    {% endif %}
+
+                    <div
+                      class="registration-settings__max"
+                      id="registration-max-participants"
+                      {% if form.limit.value != "limited" %}hidden{% endif %}
+                    >
+                        {% include 'meinberlin_contrib/includes/form_field.html' with field=form.max_participants %}
+                    </div>
+                </fieldset>
+            {% endif %}
+
+            <div class="registration-settings__actions">
+                <button type="submit" class="btn btn--light registration-settings__save">
+                    {% translate "Save" %}
+                </button>
+            </div>
+        </form>
+
+        {% if show_places %}
+            <section class="registration-list" aria-labelledby="registrations-title">
+                <h2 id="registrations-title" class="registration-settings__heading registration-settings__heading--large">
+                    {% blocktranslate with count=confirmed_count %}Confirmed registrations ({{ count }}){% endblocktranslate %}
+                </h2>
+
+                {% if places_disabled %}
+                    <p class="form-hint">
+                        {% blocktranslate with count=confirmed_count %}The {{ count }} confirmed registrations remain and will continue to be informed by email about changes or a cancellation. New registrations are no longer possible.{% endblocktranslate %}
+                    </p>
+                {% endif %}
+
+                {% if confirmed_count %}
+                    <div class="registration-list__controls">
+                        <form method="get" action="{{ request.path }}" class="registration-search" role="search">
+                            <label class="registration-search__label" for="registration-search">{% translate "Search by name or email" %}</label>
+                            <div class="registration-search__field">
+                                <input
+                                  type="search"
+                                  id="registration-search"
+                                  name="q"
+                                  value="{{ search_query }}"
+                                  class="form-control"
+                                >
+                                <button type="submit" class="registration-search__button" aria-label="{% translate 'Search' %}">
+                                    <i class="fas fa-search" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </form>
+                        <a class="btn btn--light registration-list__csv" href="{{ export_url }}">
+                            <i class="fas fa-download" aria-hidden="true"></i>
+                            {% translate "Download as CSV" %}
+                        </a>
+                    </div>
+                {% endif %}
+
+                {% if show_progress %}
+                    <div class="registration-progress" role="presentation">
+                        <div class="registration-progress__bar" style="width: {{ progress_percent }}%"></div>
+                    </div>
+                    <p class="registration-progress__text">
+                        <i class="fas fa-user" aria-hidden="true"></i>
+                        {% blocktranslate with left=places_left total=max_participants %}{{ left }} of {{ total }} places available{% endblocktranslate %}
+                    </p>
+                {% endif %}
+
+                {% if registrations %}
+                    <table class="table registration-table{% if places_disabled %} registration-table--disabled{% endif %}" aria-label="{% translate 'List of confirmed registrations' %}">
+                        <thead>
+                            <tr>
+                                <th scope="col">{% translate "Name" %}</th>
+                                <th scope="col">{% translate "Email address" %}</th>
+                                <th scope="col">{% translate "Confirmed at" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for registration in registrations %}
+                                <tr>
+                                    <td>{{ registration.name }}</td>
+                                    <td>{{ registration.email }}</td>
+                                    <td>{{ registration.confirmed_at|date:"d.m.Y H:i" }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% elif confirmed_count %}
+                    <p class="form-hint">{% translate "No registrations found." %}</p>
+                {% else %}
+                    <p class="form-hint">{% translate "There are no confirmed registrations yet." %}</p>
+                {% endif %}
+            </section>
+        {% endif %}
+    </div>
+
+    {% if show_places %}
+        <script>
+            (function () {
+                var enabled = document.getElementById("id_registration_enabled");
+                var places = document.getElementById("registration-places");
+                var maxWrap = document.getElementById("registration-max-participants");
+                if (!enabled || !places) {
+                    return;
+                }
+
+                var placeInputs = places.querySelectorAll(
+                    'input[type="radio"], input[type="number"]'
+                );
+
+                function updateLimit() {
+                    var limited = document.querySelector(
+                        'input[name="limit"]:checked'
+                    );
+                    if (maxWrap) {
+                        maxWrap.hidden = !limited || limited.value !== "limited";
+                    }
+                }
+
+                function updateEnabledState() {
+                    var disabled = !enabled.checked;
+                    placeInputs.forEach(function (input) {
+                        input.disabled = disabled;
+                    });
+                    places.classList.toggle("is-disabled", disabled);
+                }
+
+                places.querySelectorAll('input[name="limit"]').forEach(function (radio) {
+                    radio.addEventListener("change", updateLimit);
+                });
+                enabled.addEventListener("change", updateEnabledState);
+                updateLimit();
+                updateEnabledState();
+            })();
+        </script>
+    {% endif %}
+{% endblock dashboard_project_content %}

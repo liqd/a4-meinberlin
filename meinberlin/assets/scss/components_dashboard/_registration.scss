@@ -1,6 +1,10 @@
 .registration-settings {
     max-width: 480px;
 
+    .form-check {
+        padding-left: 0;
+    }
+
     > h1 {
         font-size: 1.375rem;
         line-height: 1.625rem;

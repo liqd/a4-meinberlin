@@ -1,0 +1,62 @@
+.save-search-banner__content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    padding-right: 3.75rem;
+}
+
+.save-search-banner__icon {
+    flex: 0 0 auto;
+    font-size: 1.25rem;
+}
+
+.save-search-banner__body {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+
+.save-search-banner__text {
+    margin: 0;
+}
+
+.save-search-banner__hint {
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+}
+
+.save-search-banner__actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    margin-left: auto;
+}
+
+.save-search-banner__button {
+    flex: 0 0 auto;
+    min-height: 44px;
+    white-space: nowrap;
+}
+
+.save-search-banner__close {
+    top: 0.5rem;
+    right: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+}
+
+@media screen and (width <= $breakpoint-palm) {
+    .save-search-banner__actions {
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .save-search-banner__button {
+        width: 100%;
+    }
+}

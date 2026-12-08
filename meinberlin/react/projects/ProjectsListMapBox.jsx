@@ -8,6 +8,7 @@ import sortProjects from './sort-projects'
 import ProjectsMap from './ProjectsMap'
 import Spinner from '../contrib/Spinner'
 import { ProjectsControlBar } from './ProjectsControlBar'
+import SaveSearchBanner from './SaveSearchBanner'
 import { filterProjects } from './filter-projects'
 import { getDefaultProjectState, getDefaultState } from './getDefaultState'
 import { useSearchParams } from 'react-router-dom'
@@ -33,6 +34,18 @@ const getResultCountText = (count) => {
   return django.interpolate(foundProposalsText, [count])
 }
 
+const SAVE_SEARCH_BANNER_RUN_KEY = 'saveSearchBannerRunId'
+
+const getInitialSearchRunId = () => {
+  const stored = window.sessionStorage.getItem(SAVE_SEARCH_BANNER_RUN_KEY)
+  if (stored) {
+    return stored
+  }
+  const newRunId = String(Date.now()) + '-' + Math.random().toString(36).slice(2)
+  window.sessionStorage.setItem(SAVE_SEARCH_BANNER_RUN_KEY, newRunId)
+  return newRunId
+}
+
 const ProjectsListMapBox = ({
   topicChoices,
   projectApiUrl,
@@ -55,12 +68,19 @@ const ProjectsListMapBox = ({
   projectStatus,
   organisations,
   kiezradars,
-  searchProfile,
-  searchProfilesCount,
+  searchProfile: initialSearchProfile,
+  searchProfilesCount: initialSearchProfilesCount,
+  showSaveSearchBanner,
+  saveSearchBannerMarkUrl,
+  notificationSettingsUrl,
   isAuthenticated,
   isGuestUser
 }) => {
   const [searchParams, setSearchParams] = useSearchParams()
+  const [searchProfile, setSearchProfile] = useState(initialSearchProfile)
+  const [searchProfilesCount, setSearchProfilesCount] = useState(initialSearchProfilesCount)
+  const [bannerVisible, setBannerVisible] = useState(false)
+  const [searchRunId, setSearchRunId] = useState(getInitialSearchRunId)
   const [showMap, setShowMap] = useState(true)
   const [loading, setLoading] = useState(true)
   const [projectState, setProjectState] = useState(getDefaultProjectState(searchParams))
@@ -76,6 +96,20 @@ const ProjectsListMapBox = ({
   const setParams = (params) => {
     const searchParams = toSearchParams(params)
     setSearchParams(searchParams, { replace: true })
+  }
+
+  const onSearch = () => {
+    const newRunId = String(Date.now()) + '-' + Math.random().toString(36).slice(2)
+    window.sessionStorage.setItem(SAVE_SEARCH_BANNER_RUN_KEY, newRunId)
+    setSearchRunId(newRunId)
+  }
+
+  const handleSearchProfileCreate = (searchProfile, limitExceeded) => {
+    if (limitExceeded) {
+      return
+    }
+    setSearchProfile(searchProfile)
+    setSearchProfilesCount(count => count + 1)
   }
 
   const [syncTrigger, setSyncTrigger] = useState(0)
@@ -193,6 +227,27 @@ const ProjectsListMapBox = ({
           )}
         </div>
       )}
+      <SaveSearchBanner
+        isAuthenticated={isAuthenticated}
+        isGuestUser={isGuestUser}
+        showSaveSearchBanner={showSaveSearchBanner}
+        searchProfile={searchProfile}
+        searchProfilesCount={searchProfilesCount}
+        appliedFilters={{ ...appliedFilters, projectState }}
+        districts={districts}
+        organisations={organisations}
+        topicChoices={topicChoices}
+        participationChoices={participationChoices}
+        projectStatus={projectStatus}
+        kiezradars={kiezradars}
+        searchProfilesApiUrl={searchProfilesApiUrl}
+        searchProfilesUrl={searchProfilesUrl}
+        notificationSettingsUrl={notificationSettingsUrl}
+        saveSearchBannerMarkUrl={saveSearchBannerMarkUrl}
+        searchRunId={searchRunId}
+        onSearchProfileCreate={handleSearchProfileCreate}
+        onVisibilityChange={setBannerVisible}
+      />
       <ProjectsControlBar
         participationChoices={participationChoices}
         organisations={organisations}
@@ -210,12 +265,16 @@ const ProjectsListMapBox = ({
           setAppliedFilters(getDefaultState(null, { districts, organisations, participationChoices, topicChoices, kiezradars }))
           setProjectState(['active', 'future'])
         }}
+        onSearch={onSearch}
         onAlert={setAlert}
         onError={setError}
         searchProfile={searchProfile}
         searchProfilesApiUrl={searchProfilesApiUrl}
         searchProfilesUrl={searchProfilesUrl}
         searchProfilesCount={searchProfilesCount}
+        onSearchProfileCreate={handleSearchProfileCreate}
+        onSearchProfileReset={() => setSearchProfile(null)}
+        hideSaveSearchProfile={bannerVisible}
         setParams={setParams}
         syncTrigger={syncTrigger}
         isAuthenticated={isAuthenticated}

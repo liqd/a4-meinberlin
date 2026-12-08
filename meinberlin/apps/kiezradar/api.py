@@ -1,15 +1,25 @@
+from datetime import timedelta
+
+from django.contrib.auth import get_user_model
 from django.db import transaction
+from django.db.models import Q
+from django.utils import timezone
 from rest_framework import status
 from rest_framework import viewsets
 from rest_framework.exceptions import ValidationError
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from adhocracy4.api.permissions import ViewSetRulesPermission
+from adhocracy4.projects.guest_users import is_guest_user
 
 from .models import KiezRadar
 from .models import SearchProfile
 from .serializers import KiezRadarSerializer
 from .serializers import SearchProfileSerializer
+
+SAVE_SEARCH_BANNER_INTERVAL = timedelta(days=30)
 
 
 class KiezRadarViewSet(viewsets.ModelViewSet):
@@ -25,8 +35,6 @@ class KiezRadarViewSet(viewsets.ModelViewSet):
         user = request.user
 
         with transaction.atomic():
-            from django.contrib.auth import get_user_model
-
             User = get_user_model()
 
             locked_user = User.objects.select_for_update().get(id=user.id)
@@ -80,3 +88,32 @@ class SearchProfileViewSet(viewsets.ModelViewSet):
         if self.request.user.is_authenticated:
             return SearchProfile.objects.filter(creator=self.request.user)
         return SearchProfile.objects.none()
+
+
+class SaveSearchBannerMarkView(APIView):
+    """Record that the save-search banner was shown to the current user.
+
+    The timestamp is only set if the banner is due (never shown or shown
+    more than 30 days ago) and the user has no saved search profiles.
+    Repeated calls within the 30-day window do not extend it.
+    """
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, *args, **kwargs):
+        user = request.user
+
+        if is_guest_user(user):
+            return Response(status=status.HTTP_204_NO_CONTENT)
+
+        if SearchProfile.objects.filter(creator=user).exists():
+            return Response(status=status.HTTP_204_NO_CONTENT)
+
+        threshold = timezone.now() - SAVE_SEARCH_BANNER_INTERVAL
+        User = get_user_model()
+        User.objects.filter(id=user.id).filter(
+            Q(last_save_search_banner_shown_at__isnull=True)
+            | Q(last_save_search_banner_shown_at__lt=threshold)
+        ).update(last_save_search_banner_shown_at=timezone.now())
+
+        return Response(status=status.HTTP_204_NO_CONTENT)

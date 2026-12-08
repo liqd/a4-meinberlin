@@ -1,4 +1,5 @@
 import json
+from datetime import timedelta
 
 from django.conf import settings
 from django.contrib import messages
@@ -189,6 +190,20 @@ class PlanListView(rules_mixins.PermissionRequiredMixin, generic.ListView):
         else:
             return 0
 
+    def show_save_search_banner(self):
+        user = self.request.user
+        if not user.is_authenticated or is_guest_user(user):
+            return False
+
+        if SearchProfile.objects.filter(creator=user).exists():
+            return False
+
+        last_shown = user.last_save_search_banner_shown_at
+        if last_shown is None:
+            return True
+
+        return last_shown <= timezone.now() - timedelta(days=30)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
@@ -229,6 +244,11 @@ class PlanListView(rules_mixins.PermissionRequiredMixin, generic.ListView):
         context["search_profiles_api_url"] = reverse("searchprofiles-list")
         context["search_profiles_url"] = reverse("search_profiles")
         context["search_profiles_count"] = self.get_search_profiles_count()
+        context["show_save_search_banner"] = json.dumps(self.show_save_search_banner())
+        context["save_search_banner_mark_url"] = reverse(
+            "save-search-banner-mark-shown"
+        )
+        context["notification_settings_url"] = reverse("notification_settings")
         context["is_authenticated"] = json.dumps(self.request.user.is_authenticated)
         context["is_guest_user"] = json.dumps(is_guest_user(self.request.user))
         context["project_status"] = self.get_project_status()

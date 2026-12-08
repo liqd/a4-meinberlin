@@ -1,7 +1,7 @@
 import React from 'react'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
-import SaveSearchBanner from './SaveSearchBanner'
+import SaveSearchBanner, { PENDING_SAVE_KEY } from './SaveSearchBanner'
 import { updateItem } from '../contrib/helpers'
 
 jest.mock('../contrib/helpers', () => ({
@@ -151,6 +151,7 @@ describe('SaveSearchBanner', () => {
   it('automatically saves a pending search after login', async () => {
     const profile = mockSuccessfulSave()
     const onSearchProfileCreate = jest.fn()
+    window.sessionStorage.setItem(PENDING_SAVE_KEY, String(Date.now()))
 
     renderBanner(
       {
@@ -158,13 +159,63 @@ describe('SaveSearchBanner', () => {
         showSaveSearchBanner: false,
         onSearchProfileCreate
       },
-      { initialEntries: ['/?save-search=1&search=abc'] }
+      { initialEntries: ['/?search=abc'] }
     )
 
     await waitFor(() => {
       expect(onSearchProfileCreate).toHaveBeenCalledWith(profile)
     })
     expect(screen.getByText(/You’re logged in and your search has been saved/)).toBeInTheDocument()
+    expect(window.sessionStorage.getItem(PENDING_SAVE_KEY)).toBeNull()
+  })
+
+  it('does not auto-save from a save-search url without an intent', async () => {
+    mockSuccessfulSave()
+    const onSearchProfileCreate = jest.fn()
+
+    renderBanner(
+      {
+        isAuthenticated: true,
+        showSaveSearchBanner: true,
+        onSearchProfileCreate
+      },
+      { initialEntries: ['/?save-search=1&search=abc'] }
+    )
+
+    await waitFor(() => {
+      expect(screen.queryByText(/You’re logged in and your search has been saved/)).not.toBeInTheDocument()
+    })
+    expect(onSearchProfileCreate).not.toHaveBeenCalled()
+  })
+
+  it('does not auto-save when the pending intent has expired', async () => {
+    mockSuccessfulSave()
+    const onSearchProfileCreate = jest.fn()
+    window.sessionStorage.setItem(PENDING_SAVE_KEY, String(Date.now() - 31 * 60 * 1000))
+
+    renderBanner(
+      {
+        isAuthenticated: true,
+        showSaveSearchBanner: false,
+        onSearchProfileCreate
+      },
+      { initialEntries: ['/?search=abc'] }
+    )
+
+    await waitFor(() => {
+      expect(screen.queryByText(/You’re logged in and your search has been saved/)).not.toBeInTheDocument()
+    })
+    expect(onSearchProfileCreate).not.toHaveBeenCalled()
+  })
+
+  it('does not show for guest users', () => {
+    renderBanner({
+      isAuthenticated: true,
+      isGuestUser: true,
+      showSaveSearchBanner: true
+    })
+
+    expect(screen.queryByRole('status')).not.toBeInTheDocument()
   })
 
   it('shows the banner when a topic is selected', () => {

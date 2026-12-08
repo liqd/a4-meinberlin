@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import django from 'django'
-import { useSearchParams } from 'react-router-dom'
 import { useCreateSearchProfile } from '../kiezradar/use-create-search-profile'
 import { updateItem } from '../contrib/helpers'
 import Modal from '../contrib/Modal'
@@ -23,6 +22,24 @@ const translated = {
 }
 
 const SESSION_SHOWN_KEY = 'saveSearchBannerShownRunId'
+export const PENDING_SAVE_KEY = 'saveSearchPendingIntent'
+const PENDING_SAVE_TTL_MS = 30 * 60 * 1000
+
+const readPendingSaveIntent = () => {
+  try {
+    const stored = window.sessionStorage.getItem(PENDING_SAVE_KEY)
+    if (!stored) return false
+    return Date.now() - Number(stored) < PENDING_SAVE_TTL_MS
+  } catch (e) {
+    return false
+  }
+}
+
+const clearPendingSaveIntent = () => {
+  try {
+    window.sessionStorage.removeItem(PENDING_SAVE_KEY)
+  } catch (e) {}
+}
 
 const hasSearchCriterion = (appliedFilters) => {
   if (!appliedFilters) return false
@@ -66,12 +83,10 @@ export default function SaveSearchBanner ({
   onSearchProfileCreate,
   onVisibilityChange
 }) {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const pendingSave = searchParams.get('save-search') === '1'
-  const pendingSaveRef = useRef(pendingSave)
-  pendingSaveRef.current = pendingSave
+  const [pendingSave] = useState(readPendingSaveIntent)
 
   const isRegularUser = isAuthenticated && !isGuestUser
+  const isGuest = Boolean(isGuestUser)
   const isEligible = isRegularUser &&
     Boolean(showSaveSearchBanner) &&
     !searchProfile &&
@@ -90,19 +105,15 @@ export default function SaveSearchBanner ({
   const hasCriterion = hasSearchCriterion(appliedFilters)
 
   const handleSearchProfileCreate = useCallback((profile, limitExceeded) => {
+    clearPendingSaveIntent()
     if (limitExceeded) {
       return
     }
-    setConfirmationVariant(pendingSaveRef.current ? 'afterLogin' : 'saved')
+    setConfirmationVariant(pendingSave ? 'afterLogin' : 'saved')
     if (onSearchProfileCreate) {
       onSearchProfileCreate(profile)
     }
-    if (pendingSaveRef.current) {
-      const nextParams = new URLSearchParams(searchParams)
-      nextParams.delete('save-search')
-      setSearchParams(nextParams, { replace: true })
-    }
-  }, [onSearchProfileCreate, searchParams, setSearchParams])
+  }, [pendingSave, onSearchProfileCreate])
 
   const {
     loading,
@@ -155,6 +166,11 @@ export default function SaveSearchBanner ({
   }, [isRegularUser, authPromptShown, hasCriterion])
 
   useEffect(() => {
+    if (isGuest) {
+      sessionEvaluatedRef.current = null
+      setSessionVisible(false)
+      return
+    }
     if (isRegularUser) return
     if (!hasCriterion) {
       sessionEvaluatedRef.current = null
@@ -172,7 +188,7 @@ export default function SaveSearchBanner ({
     } else {
       setSessionVisible(false)
     }
-  }, [isRegularUser, hasCriterion, searchRunId])
+  }, [isGuest, isRegularUser, hasCriterion, searchRunId])
 
   useEffect(() => {
     if (!pendingSave) return
@@ -193,7 +209,7 @@ export default function SaveSearchBanner ({
 
   const confirmationVisible = Boolean(confirmationVariant) && !dismissed
   const errorVisible = Boolean(error) && !confirmationVariant && !dismissed
-  const isVisible = promptVisible || confirmationVisible || errorVisible
+  const isVisible = !isGuest && (promptVisible || confirmationVisible || errorVisible)
 
   useEffect(() => {
     if (onVisibilityChange) {
@@ -212,9 +228,10 @@ export default function SaveSearchBanner ({
   }
 
   const continueToLogin = () => {
-    const params = new URLSearchParams(window.location.search)
-    params.set('save-search', '1')
-    const nextUrl = window.location.pathname + '?' + params.toString()
+    try {
+      window.sessionStorage.setItem(PENDING_SAVE_KEY, String(Date.now()))
+    } catch (e) {}
+    const nextUrl = window.location.pathname + window.location.search
     window.location = '/accounts/login/?next=' + encodeURIComponent(nextUrl)
   }
 

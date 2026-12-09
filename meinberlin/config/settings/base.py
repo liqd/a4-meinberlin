@@ -565,6 +565,7 @@ A4_MAPBOX_TOKEN = ""
 A4_MAP_ATTRIBUTION = "&copy; 2024 basemap.de / BKG | Datenquellen: &copy; GeoBasis-DE"
 A4_PROJECT_TOPICS = "meinberlin.apps.contrib.enums.TopicEnum"
 A4_POLL_QUESTION_IMAGES = True
+A4_POLL_ENABLE_LIKERT = True
 
 A4_BLUEPRINT_TYPES = [
     ("BS", "brainstorming"),

@@ -6585,3 +6585,60 @@ msgstr ""
 "href=\"%(terms_of_use_url)s\" target=\"_blank\">Nutzungsbedingungen</a> und "
 "die <a href=\"%(privacy_policy)s\" target=\"_blank\"> Datenschutzerklärung</"
 "a> gelesen habe und akzeptiere."
+
+msgid "Likert scale"
+msgstr "Likert-Skala"
+
+msgid "Participants rate a statement on a fixed five point agreement scale."
+msgstr "Teilnehmende bewerten eine Aussage auf einer festen fünfstufigen Zustimmungsskala."
+
+msgid "No answer option"
+msgstr "Option „Keine Angabe“"
+
+msgid "Only for Likert scales: shown separately from the scale and excluded from the scale results."
+msgstr "Nur für Likert-Skalen: wird getrennt von der Skala angezeigt und von den Skalenergebnissen ausgeschlossen."
+
+msgid "Likert questions cannot have open answers."
+msgstr "Likert-Fragen können keine offenen Antworten haben."
+
+msgid "Likert questions cannot have multiple choices."
+msgstr "Likert-Fragen können keine Mehrfachauswahl haben."
+
+msgid "Likert questions cannot have other choices."
+msgstr "Likert-Fragen können keine Sonstige-Auswahl haben."
+
+msgid "Likert questions cannot be open or multiple choice questions."
+msgstr "Likert-Fragen können keine offenen Fragen oder Mehrfachauswahlfragen sein."
+
+msgid "Only Likert questions can have a no answer option."
+msgstr "Nur Likert-Fragen können eine Option „Keine Angabe“ haben."
+
+msgid "A Likert scale needs exactly five scale points."
+msgstr "Eine Likert-Skala benötigt genau fünf Skalenpunkte."
+
+msgid "A Likert scale can only have one no answer option."
+msgstr "Eine Likert-Skala kann nur eine Option „Keine Angabe“ haben."
+
+msgid "Scale point"
+msgstr "Skalenpunkt"
+
+msgid "Share"
+msgstr "Anteil"
+
+msgid "Answered"
+msgstr "Beantwortet"
+
+msgid "Likert summary"
+msgstr "Likert-Zusammenfassung"
+
+msgid "No answer"
+msgstr "Keine Angabe"
+
+msgid "Open text"
+msgstr "Offener Text"
+
+msgid "Single choice"
+msgstr "Einfachauswahl"
+
+msgid "Multiple choice"
+msgstr "Mehrfachauswahl"

@@ -296,6 +296,32 @@ def test_feedback_for_comment_is_stored_as_child_comment(
 
 
 @pytest.mark.django_db
+def test_reply_is_listed_as_own_item(
+    client, user, moderated_project, module_factory, comment_factory
+):
+    module = module_factory(project=moderated_project)
+    idea = IdeaFactory(module=module)
+    comment = comment_factory(content_object=idea, comment="Kommentar")
+    child = comment.child_comments.create(
+        creator=user,
+        comment="Antwort auf den Kommentar",
+    )
+    client.login(username=user.email, password="password")
+
+    response = client.get(
+        reverse("a4moderation:project", kwargs={"project_pk": moderated_project.pk}),
+        {"state": "all"},
+    )
+
+    items = {item["pk"]: item for item in response.context["items"]}
+    assert child.pk in items
+    assert items[child.pk]["is_reply"] is True
+    assert items[child.pk]["can_delete"] is True
+    assert items[child.pk]["can_edit_feedback"] is False
+    assert items[child.pk]["parent"]["author"] == comment.creator.get_short_name()
+
+
+@pytest.mark.django_db
 def test_edit_comment(client, user, moderated_project, module_factory, comment_factory):
     module = module_factory(project=moderated_project)
     idea = IdeaFactory(module=module)

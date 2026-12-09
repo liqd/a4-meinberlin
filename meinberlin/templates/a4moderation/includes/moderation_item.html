@@ -131,6 +131,13 @@
         </form>
     {% else %}
         <div class="moderation-card__content">
+            {% if item.parent %}
+                <p class="moderation-card__parent">
+                    {% translate "Reply to" %}
+                    <a href="{{ item.parent.detail_url }}">{{ item.parent.author }}</a>
+                    <span>· {{ item.parent.short_text }}</span>
+                </p>
+            {% endif %}
             {% if item.title %}
                 <h2 class="moderation-card__title">{{ item.title }}</h2>
             {% endif %}
@@ -209,15 +216,15 @@
         {% else %}
             <div class="moderation-card__actions">
                 <div class="moderation-card__actions-left">
-                    {% if item.is_comment %}
-                        <a class="moderation-card__action"
-                           href="{% url 'a4moderation:item-edit' project.pk item.type item.pk %}"
-                           hx-get="{% url 'a4moderation:item-edit' project.pk item.type item.pk %}?state={{ state }}&content_type={{ content_type }}&ordering={{ ordering }}"
-                           hx-target="closest .moderation-item"
-                           hx-swap="outerHTML">
-                            <i class="fa fa-pen" aria-hidden="true"></i>
-                            <span>{% translate "Edit" %}</span>
-                        </a>
+                    <a class="moderation-card__action"
+                       href="{% url 'a4moderation:item-edit' project.pk item.type item.pk %}"
+                       hx-get="{% url 'a4moderation:item-edit' project.pk item.type item.pk %}?state={{ state }}&content_type={{ content_type }}&ordering={{ ordering }}"
+                       hx-target="closest .moderation-item"
+                       hx-swap="outerHTML">
+                        <i class="fa fa-pen" aria-hidden="true"></i>
+                        <span>{% if item.is_comment %}{% translate "Edit" %}{% else %}{{ edit_action_label }}{% endif %}</span>
+                    </a>
+                    {% if item.is_comment and not item.is_reply %}
                         <a class="moderation-card__action"
                            href="{% url 'a4moderation:item-edit' project.pk item.type item.pk %}?feedback=1&state={{ state }}&content_type={{ content_type }}&ordering={{ ordering }}"
                            hx-get="{% url 'a4moderation:item-edit' project.pk item.type item.pk %}?feedback=1&state={{ state }}&content_type={{ content_type }}&ordering={{ ordering }}"
@@ -225,15 +232,6 @@
                            hx-swap="outerHTML">
                             <i class="fa fa-reply" aria-hidden="true"></i>
                             <span>{% translate "Add feedback" %}</span>
-                        </a>
-                    {% else %}
-                        <a class="moderation-card__action"
-                           href="{% url 'a4moderation:item-edit' project.pk item.type item.pk %}"
-                           hx-get="{% url 'a4moderation:item-edit' project.pk item.type item.pk %}?state={{ state }}&content_type={{ content_type }}&ordering={{ ordering }}"
-                           hx-target="closest .moderation-item"
-                           hx-swap="outerHTML">
-                            <i class="fa fa-pen" aria-hidden="true"></i>
-                            <span>{{ edit_action_label }}</span>
                         </a>
                     {% endif %}
                 </div>

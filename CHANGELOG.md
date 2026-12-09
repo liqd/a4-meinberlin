@@ -31,6 +31,8 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 - Project create: remove the non-functional image upload field
 - Image upload: restore the platform upload row while keeping the a4 Uppy behaviour
+- Moderation: list comment replies as own items, keep moderator feedback in the
+  parent card, and show the Moderation entry only in the burger menu.
 - Moderation: show header images with placeholder fallback, add breadcrumbs and
   navigation entry, hide deleted comments, only show moderator feedback for
   comments and close the feedback dialog after saving.

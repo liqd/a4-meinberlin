@@ -215,6 +215,12 @@ a.moderation-tab--active:visited {
     color: $primary-600;
 }
 
+.moderation-card__parent {
+    margin: 0 0 0.75rem;
+    color: $gray;
+    font-size: 0.875rem;
+}
+
 .moderation-card__content {
     margin-top: 0.75rem;
     padding: 1rem;

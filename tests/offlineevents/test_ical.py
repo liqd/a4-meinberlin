@@ -165,26 +165,6 @@ def test_ical_description_contains_only_event_link(event):
     assert "Erster Schritt" not in unfolded
 
 
-def test_html_to_text_converts_nested_lists_and_tables():
-    html = (
-        "<ul><li>Punkt A<ul><li>Unterpunkt</li></ul></li><li>Punkt B</li></ul>"
-        "<table><tr><td>Zelle 1</td><td>Zelle 2</td></tr></table>"
-    )
-
-    text = ical.html_to_text(html)
-
-    assert "- Punkt A\n  - Unterpunkt\n- Punkt B" in text
-    assert "Zelle 1 | Zelle 2 |" in text
-
-
-def test_html_to_text_keeps_soft_line_breaks_inline():
-    html = "<p>Das ist\n ein Absatz mit<br>einem Zeilenumbruch</p><p>Neuer Absatz</p>"
-
-    text = ical.html_to_text(html)
-
-    assert text == "Das ist ein Absatz mit\neinem Zeilenumbruch\nNeuer Absatz"
-
-
 @pytest.mark.django_db
 def test_ical_folds_long_lines(event):
     event.name = ("Ümlaute und Sonderzeichen " * 4).strip()
@@ -222,6 +202,7 @@ def test_ical_filename_fallback(event):
 @pytest.mark.django_db
 def test_google_calendar_url(event):
     event.name = "Werkstatt"
+    event.description = "<p>Beschreibung</p>"
     event.event_date = datetime(2024, 7, 1, 18, 0, tzinfo=BERLIN)
 
     url = ical.google_calendar_url(event, "http://testserver/event/")
@@ -232,7 +213,7 @@ def test_google_calendar_url(event):
     assert params["text"] == ["Werkstatt"]
     assert params["dates"] == ["20240701T160000Z/20240701T170000Z"]
     assert params["ctz"] == ["Europe/Berlin"]
-    assert "http://testserver/event/" in params["details"][0]
+    assert params["details"] == ["http://testserver/event/"]
 
 
 @pytest.mark.django_db
@@ -249,7 +230,7 @@ def test_outlook_calendar_url(event):
     assert params["subject"] == ["Werkstatt"]
     assert params["startdt"] == ["2024-07-01T18:00:00"]
     assert params["enddt"] == ["2024-07-01T19:00:00"]
-    assert "http://testserver/event/" in params["body"][0]
+    assert params["body"] == ["http://testserver/event/"]
 
 
 @pytest.mark.django_db

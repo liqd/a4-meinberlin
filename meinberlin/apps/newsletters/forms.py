@@ -38,7 +38,10 @@ class NewsletterForm(forms.ModelForm):
         }
 
     class Media:
-        js = ("ckeditor_heading_shortcuts.js",)
+        js = (
+            "ckeditor_heading_shortcuts.js",
+            "newsletter_recipient_count.js",
+        )
 
     def __init__(self, user=None, organisation=None, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -60,6 +63,8 @@ class NewsletterForm(forms.ModelForm):
         self.fields["project"] = forms.ModelChoiceField(
             label=_("Project"), queryset=project_qs, required=False, empty_label=None
         )
+        project_field = self.fields["project"]
+        project_field.widget.attrs["aria-describedby"] = "newsletter-recipient-count"
 
         self.fields["organisation"] = forms.ModelChoiceField(
             label=_("Organisation"),
@@ -93,7 +98,10 @@ class RestrictedNewsletterForm(forms.ModelForm):
         }
 
     class Media:
-        js = ("ckeditor_heading_shortcuts.js",)
+        js = (
+            "ckeditor_heading_shortcuts.js",
+            "newsletter_recipient_count.js",
+        )
 
     def __init__(self, user=None, organisation=None, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -113,7 +121,9 @@ class RestrictedNewsletterForm(forms.ModelForm):
         self.fields["project"] = forms.ModelChoiceField(
             label=_("Project"), queryset=project_qs, required=False, empty_label=None
         )
-        self.fields["project"].label = _(
+        project_field = self.fields["project"]
+        project_field.widget.attrs["aria-describedby"] = "newsletter-recipient-count"
+        project_field.label = _(
             "Receivers are all users " "which follow the following project:"
         )
 

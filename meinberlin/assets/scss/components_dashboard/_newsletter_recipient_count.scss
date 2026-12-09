@@ -1,0 +1,8 @@
+.newsletter-recipient-count {
+    margin-top: -0.5 * $spacer;
+    margin-bottom: $spacer;
+
+    &:empty {
+        margin: 0;
+    }
+}

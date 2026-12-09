@@ -1,3 +1,4 @@
+import os
 from datetime import datetime
 from datetime import timedelta
 from datetime import timezone as datetime_timezone
@@ -13,10 +14,14 @@ from adhocracy4.projects.guest_users import is_guest_user
 FOLLOW_SUGGESTION_INTERVAL = timedelta(days=30)
 
 # TEMPORARY DEV/TESTING OVERRIDE — remove before merging.
-# With DEBUG enabled (dev server) the follow suggestion is always rendered and
-# shown, ignoring the 30-day interval and the "already following" check.
-# The automated tests set settings.TEST, so they keep exercising the real rules.
-ALWAYS_SHOW_FOR_DEV = settings.DEBUG and not getattr(settings, "TEST", False)
+# The follow suggestion is always rendered and shown (ignoring the 30-day
+# interval and the "already following" check) when either
+# FOLLOW_SUGGESTION_ALWAYS_SHOW=1 is set (e.g. on a preview server) or DEBUG
+# is enabled (local dev server). Automated tests set settings.TEST, so they
+# keep exercising the real rules.
+ALWAYS_SHOW_FOR_DEV = os.getenv("FOLLOW_SUGGESTION_ALWAYS_SHOW") == "1" or (
+    settings.DEBUG and not getattr(settings, "TEST", False)
+)
 
 FOLLOW_SUGGESTION_TRIGGER_SESSION_KEY = "follow_suggestion_project"
 FOLLOW_SUGGESTION_TRIGGER_TYPE_SESSION_KEY = "follow_suggestion_project_type"

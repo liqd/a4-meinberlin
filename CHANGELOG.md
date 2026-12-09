@@ -25,12 +25,18 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 - Migrate Python dependency management from pip/requirements to uv
 - Kiezradar Bezirk filters now has Gesamtstädtisch at the top of the list
+<<<<<<< HEAD
 - Newsletter: when sending to followers of a specific project, info text displays how many followers
 - Comments: adapt the compact comment layout and hide the textarea placeholders
+=======
+- Dashboard project duplication is restricted to projects the user may moderate
+- Moderation notifications for group projects now only go to project moderators who are also members of the project's group
+>>>>>>> 976b80c35 (apps/dashboard: change access and notifications for group moderation)
 
 ### Fixed
 
 - Project create: remove the non-functional image upload field
+<<<<<<< HEAD
 - Image upload: restore the platform upload row while keeping the a4 Uppy behaviour
 - Moderation: list comment replies as own items, keep moderator feedback in the
   parent card, and show the Moderation entry only in the burger menu.
@@ -41,6 +47,9 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
   keep the selected content type when switching tabs, submit the project
   overview sorting on change, and fix the expand/collapse behaviour of long
   texts.
+=======
+- Direct access to a project dashboard outside the user's group now returns an access-denied page instead of redirecting into the project
+>>>>>>> 976b80c35 (apps/dashboard: change access and notifications for group moderation)
 
 ## v2611.2
 

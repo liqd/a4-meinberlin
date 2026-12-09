@@ -2791,6 +2791,46 @@ msgstr "Sie können nur 10 Suchen speichern."
 msgid "Save search profile"
 msgstr "Suche Speichern"
 
+#: meinberlin/react/projects/SaveSearchBanner.jsx:8
+msgid "Want to hear about new projects and plans for this search?"
+msgstr "Möchten Sie über neue Projekte und Vorhaben zu dieser Suche informiert werden?"
+
+#: meinberlin/react/projects/SaveSearchBanner.jsx:9
+msgid "Save search"
+msgstr "Suche speichern"
+
+#: meinberlin/react/projects/SaveSearchBanner.jsx:10
+msgid "With an account, you can save this search and hear about new projects and plans that match it."
+msgstr "Mit einem Konto können Sie diese Suche speichern und über neue Projekte und Vorhaben dazu informiert werden."
+
+#: meinberlin/react/projects/SaveSearchBanner.jsx:11
+msgid "Log in and save search"
+msgstr "Anmelden und Suche speichern"
+
+#: meinberlin/react/projects/SaveSearchBanner.jsx:12
+msgid "Your search has been saved. We’ll let you know about new projects and plans that match your search. You can change your <a href=\"%(notificationSettings)s\">notification settings</a> or edit your <a href=\"%(savedSearches)s\">saved searches</a> at any time."
+msgstr "Ihre Suche ist gespeichert. Wir informieren Sie über neue Projekte und Vorhaben, die zu Ihrer Suche passen. Sie können jederzeit Ihre <a href=\"%(notificationSettings)s\">Benachrichtigungsoptionen</a> anpassen oder Ihre <a href=\"%(savedSearches)s\">gespeicherten Suchen</a> bearbeiten."
+
+#: meinberlin/react/projects/SaveSearchBanner.jsx:13
+msgid "You’re logged in and your search has been saved. We’ll let you know about new projects and plans that match your search. You can change your <a href=\"%(notificationSettings)s\">notification settings</a> or edit your <a href=\"%(savedSearches)s\">saved searches</a> at any time."
+msgstr "Sie sind angemeldet und Ihre Suche ist gespeichert. Wir informieren Sie über neue Projekte und Vorhaben, die zu Ihrer Suche passen. Sie können jederzeit Ihre <a href=\"%(notificationSettings)s\">Benachrichtigungseinstellungen</a> anpassen oder Ihre <a href=\"%(savedSearches)s\">gespeicherten Suchen</a> bearbeiten."
+
+#: meinberlin/react/projects/SaveSearchBanner.jsx:14
+msgid "Make sure email notifications are enabled."
+msgstr "Bitte stellen Sie sicher, dass E-Mail-Benachrichtigungen aktiviert sind."
+
+#: meinberlin/react/projects/SaveSearchBanner.jsx:15
+msgid "Something went wrong. The search could not be saved."
+msgstr "Etwas ist schiefgelaufen. Die Suche konnte nicht gespeichert werden."
+
+#: meinberlin/react/projects/SaveSearchBanner.jsx:16
+msgid "Try again"
+msgstr "Erneut versuchen"
+
+#: meinberlin/react/projects/SaveSearchBanner.jsx:17
+msgid "Close notice"
+msgstr "Hinweis schließen"
+
 #: meinberlin/react/projects/ProjectTile.jsx:9
 msgid "copyright missing"
 msgstr "Urheber*in fehlt"

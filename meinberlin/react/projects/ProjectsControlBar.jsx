@@ -112,14 +112,18 @@ export const ProjectsControlBar = ({
   appliedFilters,
   onFiltered,
   onResetClick,
+  onSearch,
   onAlert,
   onError,
   hasContainer,
   kiezradars,
-  searchProfile: initialSearchProfile,
+  searchProfile,
+  onSearchProfileCreate,
+  onSearchProfileReset,
+  hideSaveSearchProfile,
   searchProfilesApiUrl,
   searchProfilesUrl,
-  searchProfilesCount: initialSearchProfilesCount,
+  searchProfilesCount,
   setParams,
   syncTrigger,
   isAuthenticated,
@@ -132,8 +136,6 @@ export const ProjectsControlBar = ({
     setFilters({ ...filters, [type]: choice })
   }
   const alteredFilters = getAlteredFilters(appliedFilters, topicChoices, participationChoices)
-  const [searchProfile, setSearchProfile] = useState(initialSearchProfile)
-  const [searchProfilesCount, setSearchProfilesCount] = useState(initialSearchProfilesCount)
   const filtersContainerRef = useRef(null)
 
   const isFiltersInitialState = JSON.stringify(appliedFilters) === JSON.stringify(initialState)
@@ -165,8 +167,9 @@ export const ProjectsControlBar = ({
       return
     }
 
-    setSearchProfile(searchProfile)
-    setSearchProfilesCount(searchProfilesCount + 1)
+    if (onSearchProfileCreate) {
+      onSearchProfileCreate(searchProfile)
+    }
     setParams({ 'search-profile': searchProfile.id, ...filters })
 
     onAlert({
@@ -190,14 +193,21 @@ export const ProjectsControlBar = ({
     }
 
     onFiltered(newFilters)
-    setSearchProfile(null)
+    if (onSearch) {
+      onSearch()
+    }
+    if (onSearchProfileReset) {
+      onSearchProfileReset()
+    }
     setParams(newFilters)
   }
 
   const handleReset = () => {
     setFilters(initialState)
     onResetClick()
-    setSearchProfile(null)
+    if (onSearchProfileReset) {
+      onSearchProfileReset()
+    }
     setParams({})
   }
 
@@ -401,7 +411,7 @@ export const ProjectsControlBar = ({
                   setParams(newFilters)
                 }}
               />
-              {!isFiltersInitialState && (
+              {!isFiltersInitialState && !hideSaveSearchProfile && (
                 <SaveSearchProfile
                   districts={districts}
                   organisations={organisations}

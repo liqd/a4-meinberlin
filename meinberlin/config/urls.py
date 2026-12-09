@@ -35,6 +35,7 @@ from meinberlin.apps.extprojects.api import ExternalProjectListViewSet
 from meinberlin.apps.ideas.api import IdeaViewSet
 from meinberlin.apps.kiezkasse.api import KiezkasseViewSet
 from meinberlin.apps.kiezradar.api import KiezRadarViewSet
+from meinberlin.apps.kiezradar.api import SaveSearchBannerMarkView
 from meinberlin.apps.kiezradar.api import SearchProfileViewSet
 from meinberlin.apps.likes.api import LikesViewSet
 from meinberlin.apps.likes.routers import LikesDefaultRouter
@@ -231,6 +232,11 @@ urlpatterns = [
     path(
         "",
         include(("meinberlin.apps.plans.urls", "meinberlin_plans"), "meinberlin_plans"),
+    ),
+    path(
+        "api/save-search-banner/mark-shown/",
+        SaveSearchBannerMarkView.as_view(),
+        name="save-search-banner-mark-shown",
     ),
     path("api/", include(ct_router.urls)),
     path("api/", include(likes_router.urls)),

@@ -12,6 +12,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Initiators can add additional map layers from Berlin GDI
 - Captcha: self-hosted Cap captcha for registration, guest registration, contact forms and polls
 - Maps: "Show my location" button with a location marker on the project, map idea and Kiezradar maps
+- Kiezradar: offer a save-search banner after a search. Logged-in users see it at most once every 30 days; logged-out users see it once per search run and can save the search automatically after logging in
 
 ### Changed
 

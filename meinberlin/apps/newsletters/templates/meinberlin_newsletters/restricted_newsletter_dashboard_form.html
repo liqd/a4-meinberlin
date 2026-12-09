@@ -19,6 +19,12 @@
             {{ form.receivers }}
             {% include 'a4forms/includes/form_field.html' with field=form.body %}
             {% include 'a4forms/includes/form_field.html' with field=form.project %}
+            <p id="newsletter-recipient-count"
+               class="form-hint newsletter-recipient-count"
+               role="status"
+               aria-live="polite"
+               aria-atomic="true"
+               data-recipient-count-url="{% url 'a4dashboard:newsletter-recipient-count' organisation_slug=view.organisation.slug %}"></p>
             <input type="hidden"
                    id="{{ form.organisation.id_for_label }}"
                    name="{{ form.organisation.html_name }}"

@@ -2,22 +2,69 @@ from django.apps import apps
 from django.conf import settings
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
+from django.http import JsonResponse
 from django.http.response import HttpResponseRedirect
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 from django.views import generic
 
 from adhocracy4.dashboard import mixins as a4dashboard_mixins
 from adhocracy4.follows.models import Follow
+from adhocracy4.projects.models import Project
 from adhocracy4.rules import mixins as rules_mixins
 
 from . import emails
 from . import models
+from . import recipients
 from .forms import NewsletterForm
 from .forms import RestrictedNewsletterForm
 
 Organisation = apps.get_model(settings.A4_ORGANISATIONS_MODEL)
+
+
+class DashboardNewsletterRecipientCountView(
+    a4dashboard_mixins.DashboardBaseMixin,
+    generic.View,
+):
+    """Return the live number of followers of a selected project."""
+
+    http_method_names = ["post"]
+    permission_required = "a4projects.add_project"
+
+    def get_permission_object(self):
+        return self.organisation
+
+    def post(self, request, *args, **kwargs):
+        receivers = request.POST.get("receivers", "")
+        project_id = request.POST.get("project", "")
+
+        project = None
+        if (
+            receivers.isdigit()
+            and int(receivers) == models.PROJECT
+            and project_id.isdigit()
+        ):
+            project = Project.objects.filter(
+                pk=project_id, organisation=self.organisation
+            ).first()
+
+        if project is None:
+            return JsonResponse({"visible": False})
+
+        count = recipients.get_newsletter_receivers(
+            models.PROJECT, self.organisation, project
+        ).count()
+        text = ngettext(
+            "This project has %(count)s follower. "
+            "Your newsletter will be sent to this person.",
+            "This project has %(count)s followers. "
+            "Your newsletter will be sent to these people.",
+            count,
+        ) % {"count": count}
+
+        return JsonResponse({"visible": True, "count": count, "text": text})
 
 
 class DashboardNewsletterCreateView(
@@ -130,7 +177,7 @@ class DashboardNewsletterCreateView(
             emails.NewsletterEmail.send(
                 instance,
                 participant_ids=list(participant_ids),
-                **self.get_email_kwargs()
+                **self.get_email_kwargs(),
             )
         messages.success(
             self.request,

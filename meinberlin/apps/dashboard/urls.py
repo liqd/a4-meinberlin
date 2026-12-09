@@ -20,6 +20,11 @@ urlpatterns = [
         name="organisation-edit",
     ),
     re_path(
+        r"^newsletters/(?P<organisation_slug>[-\w_]+)/recipients/count/$",
+        newsletter_views.DashboardNewsletterRecipientCountView.as_view(),
+        name="newsletter-recipient-count",
+    ),
+    re_path(
         r"^newsletters/(?P<organisation_slug>[-\w_]+)/create/$",
         newsletter_views.DashboardNewsletterCreateView.as_view(),
         name="newsletter-create",

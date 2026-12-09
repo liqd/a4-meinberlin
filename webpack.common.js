@@ -275,6 +275,9 @@ module.exports = {
         'adhocracy4/adhocracy4/categories/assets/select_dropdown_init.js'
       ],
       dependOn: 'adhocracy4'
+    },
+    newsletter_recipient_count: {
+      import: './meinberlin/apps/newsletters/assets/newsletter_recipient_count.js'
     }
   },
   output: {

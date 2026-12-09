@@ -210,10 +210,14 @@ def outlook_calendar_url(event, event_url):
 
 
 def build_event_ical(event, event_url):
-    """Build an iCalendar file containing a single event."""
+    """Build an iCalendar file containing a single event.
+
+    The entry only contains title, start time and the link back to the event
+    page, as required by the acceptance criteria.
+    """
     start = event.event_date
     end = start + DEFAULT_DURATION
-    description = event_description(event, event_url)
+    description = event_url
     domain = urlsplit(event_url).netloc or "meinberlin"
 
     lines = [

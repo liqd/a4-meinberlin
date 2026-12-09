@@ -137,20 +137,17 @@ def test_ical_view_requires_permission(client, event):
 @pytest.mark.django_db
 def test_ical_escapes_special_characters(event):
     event.name = "Werkstatt, Ideen; Café"
-    event.description = (
-        "<p>Pfad C:\\Users\\Test</p><p>Erste Zeile</p><p>Zweite Zeile</p>"
-    )
+    event.description = "<p>Geheime Beschreibung</p>"
     event.event_date = datetime(2024, 7, 1, 18, 0, tzinfo=BERLIN)
 
     content = ical.build_event_ical(event, "http://testserver/event/")
 
     assert "SUMMARY:Werkstatt\\, Ideen\\; Café" in content
-    assert "Pfad C:\\\\Users\\\\Test\\nErste Zeile\\nZweite Zeile" in content
     assert "\n" not in content.replace("\r\n", "")
 
 
 @pytest.mark.django_db
-def test_ical_converts_html_description_to_text(event):
+def test_ical_description_contains_only_event_link(event):
     event.name = "Werkstatt"
     event.description = (
         "<p>Einleitung</p>"
@@ -162,57 +159,35 @@ def test_ical_converts_html_description_to_text(event):
     content = ical.build_event_ical(event, "http://testserver/event/")
     unfolded = content.replace("\r\n ", "")
 
-    assert "DESCRIPTION:Einleitung\\n- Punkt eins\\n- Punkt zwei" in unfolded
-    assert "1. Erster Schritt\\n2. Zweiter Schritt" in unfolded
-    assert "http://testserver/event/" in content
+    assert "DESCRIPTION:http://testserver/event/" in unfolded
+    assert "Einleitung" not in unfolded
+    assert "Punkt eins" not in unfolded
+    assert "Erster Schritt" not in unfolded
 
 
-@pytest.mark.django_db
-def test_ical_converts_nested_lists_and_tables(event):
-    event.name = "Werkstatt"
-    event.description = (
+def test_html_to_text_converts_nested_lists_and_tables():
+    html = (
         "<ul><li>Punkt A<ul><li>Unterpunkt</li></ul></li><li>Punkt B</li></ul>"
         "<table><tr><td>Zelle 1</td><td>Zelle 2</td></tr></table>"
     )
-    event.event_date = datetime(2024, 7, 1, 18, 0, tzinfo=BERLIN)
 
-    content = ical.build_event_ical(event, "http://testserver/event/")
+    text = ical.html_to_text(html)
 
-    assert "- Punkt A\\n  - Unterpunkt\\n- Punkt B" in content
-    assert "Zelle 1 | Zelle 2 |" in content
-
-
-@pytest.mark.django_db
-def test_ical_keeps_nested_list_after_inline_element_separate(event):
-    event.name = "Werkstatt"
-    event.description = (
-        "<ul><li><strong>Punkt A</strong><ul><li>Unterpunkt</li></ul></li>"
-        "<li><a href='#'>Punkt B</a></li></ul>"
-    )
-    event.event_date = datetime(2024, 7, 1, 18, 0, tzinfo=BERLIN)
-
-    content = ical.build_event_ical(event, "http://testserver/event/")
-
-    assert "- Punkt A\\n  - Unterpunkt\\n- Punkt B" in content
+    assert "- Punkt A\n  - Unterpunkt\n- Punkt B" in text
+    assert "Zelle 1 | Zelle 2 |" in text
 
 
-@pytest.mark.django_db
-def test_ical_keeps_soft_line_breaks_inline(event):
-    event.name = "Werkstatt"
-    event.description = (
-        "<p>Das ist\n ein Absatz mit<br>einem Zeilenumbruch</p><p>Neuer Absatz</p>"
-    )
-    event.event_date = datetime(2024, 7, 1, 18, 0, tzinfo=BERLIN)
+def test_html_to_text_keeps_soft_line_breaks_inline():
+    html = "<p>Das ist\n ein Absatz mit<br>einem Zeilenumbruch</p><p>Neuer Absatz</p>"
 
-    content = ical.build_event_ical(event, "http://testserver/event/")
+    text = ical.html_to_text(html)
 
-    assert "Das ist ein Absatz mit\\neinem Zeilenumbruch\\nNeuer Absatz" in content
+    assert text == "Das ist ein Absatz mit\neinem Zeilenumbruch\nNeuer Absatz"
 
 
 @pytest.mark.django_db
 def test_ical_folds_long_lines(event):
-    event.name = "Werkstatt"
-    event.description = "<p>" + ("Ümlaute und Sonderzeichen " * 20) + "</p>"
+    event.name = ("Ümlaute und Sonderzeichen " * 4).strip()
     event.event_date = datetime(2024, 7, 1, 18, 0, tzinfo=BERLIN)
 
     content = ical.build_event_ical(event, "http://testserver/event/")
@@ -224,7 +199,7 @@ def test_ical_folds_long_lines(event):
     assert "\r\n " in content
     # Unfolding restores the original text without breaking umlauts.
     unfolded = content.replace("\r\n ", "")
-    assert "Ümlaute und Sonderzeichen Ümlaute" in unfolded
+    assert event.name.strip() in unfolded
 
 
 @pytest.mark.django_db

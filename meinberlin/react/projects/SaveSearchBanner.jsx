@@ -145,6 +145,7 @@ export default function SaveSearchBanner ({
   const hasCriterion = hasSearchCriterion(appliedFilters)
   const pendingSave = Boolean(
     pendingSaveIntent &&
+    Date.now() - Number(pendingSaveIntent.timestamp) < PENDING_SAVE_TTL_MS &&
     pendingSaveIntent.search === getSearchIdentity(appliedFilters)
   )
 

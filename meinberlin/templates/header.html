@@ -43,13 +43,6 @@
                     <a href="{{ item.url }}">{{ item.title }}</a>
                 </li>
                 {% endfor %}
-                {% user_moderates_any_project request.user as has_moderation %}
-                {% if has_moderation %}
-                    {% url 'a4moderation:dashboard' as moderation_url %}
-                    <li class="{% if request.path == moderation_url %}active{% endif %}">
-                        <a href="{{ moderation_url }}">{% translate 'Moderation' %}</a>
-                    </li>
-                {% endif %}
                 {% if settings.meinberlin_cms.HeaderPages.help_page %}
                 <li class="{% if request.path == settings.meinberlin_cms.HeaderPages.help_page.get_url %}active{% endif %}">
                     <a href="{{ settings.meinberlin_cms.HeaderPages.help_page.get_url }}">{% translate 'Help' %}</a>

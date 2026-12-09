@@ -1,6 +1,7 @@
 import time
 from datetime import date
 from datetime import datetime
+from urllib.parse import urlencode
 from urllib.parse import urlparse
 
 from allauth.account.views import EmailVerificationSentView
@@ -14,6 +15,7 @@ from django.core.validators import validate_email
 from django.http import HttpResponse
 from django.shortcuts import redirect
 from django.shortcuts import render
+from django.urls import reverse
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.generic import FormView
 from guest_user.functions import is_guest_user
@@ -178,24 +180,6 @@ class CustomSignupView(HtmxAuthMixin, SignupView):
         )
         return context
 
-    def get_form_kwargs(self):
-        kwargs = super().get_form_kwargs()
-        if self.request.method == "POST" and self.request.POST.get(
-            "signup_step"
-        ) not in ("1", "2"):
-            session_data = self._session_data(self.request)
-            if session_data:
-                data = self.request.POST.copy()
-                for name in SIGNUP_WIZARD_DATA_FIELDS:
-                    if name in session_data and not data.get(name):
-                        data[name] = session_data[name]
-                if not data.get(SIGNUP_WIZARD_NEXT_KEY) and session_data.get(
-                    SIGNUP_WIZARD_NEXT_KEY
-                ):
-                    data[SIGNUP_WIZARD_NEXT_KEY] = session_data[SIGNUP_WIZARD_NEXT_KEY]
-                kwargs["data"] = data
-        return kwargs
-
     def form_valid(self, form):
         email = form.cleaned_data.get("email", "")
         response = super().form_valid(form)
@@ -287,7 +271,12 @@ class CustomSignupView(HtmxAuthMixin, SignupView):
         context["signup_step"] = step
         context["signup_media"] = self.get_form_class()().media
         context["redirect_field_name"] = SIGNUP_WIZARD_NEXT_KEY
-        context["redirect_field_value"] = self._next_url(request)
+        next_url = self._next_url(request)
+        context["redirect_field_value"] = next_url
+        if next_url:
+            context["login_url"] = "{}?{}".format(
+                reverse("account_login"), urlencode({"next": next_url})
+            )
         if initial:
             template = self.template_name
         else:

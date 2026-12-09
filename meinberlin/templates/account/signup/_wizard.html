@@ -41,6 +41,8 @@
         {% csrf_token %}
         <input type="hidden" name="signup_step" value="{{ signup_step }}">
         {% if signup_step == 3 %}
+            {{ step_form.email.as_hidden }}
+            {{ step_form.username.as_hidden }}
             {{ step_form.password1.as_hidden }}
             {{ step_form.password2.as_hidden }}
         {% endif %}

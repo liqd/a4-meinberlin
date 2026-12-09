@@ -159,6 +159,10 @@ def test_signup_final_step_carries_staged_credentials(client):
 
     soup = BeautifulSoup(resp.content, "html.parser")
     step_three = soup.select_one('[data-step="3"]')
+    hidden_email = step_three.find("input", {"name": "email", "type": "hidden"})
+    hidden_username = step_three.find("input", {"name": "username", "type": "hidden"})
+    assert hidden_email["value"] == "staged@example.com"
+    assert hidden_username["value"] == "stageduser"
     assert step_three.find("input", {"name": "password1", "type": "hidden"})
     assert step_three.find("input", {"name": "password2", "type": "hidden"})
 
@@ -166,6 +170,8 @@ def test_signup_final_step_carries_staged_credentials(client):
         reverse("account_signup"),
         {
             "signup_step": "3",
+            "email": hidden_email["value"],
+            "username": hidden_username["value"],
             "password1": "Longenough1!",
             "password2": "Longenough1!",
             "terms_of_use": "on",
@@ -178,6 +184,77 @@ def test_signup_final_step_carries_staged_credentials(client):
     assert user.email == "staged@example.com"
     assert user.username == "stageduser"
     assert user.check_password("Longenough1!")
+
+
+@pytest.mark.django_db
+def test_signup_final_step_keeps_its_own_identity(client):
+    client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "first@example.com",
+            "username": "firstuser",
+        },
+    )
+    resp = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "2",
+            "password1": "Longenough1!",
+            "password2": "Longenough1!",
+        },
+    )
+    soup = BeautifulSoup(resp.content, "html.parser")
+    step_three = soup.select_one('[data-step="3"]')
+    hidden_email = step_three.find("input", {"name": "email", "type": "hidden"})
+    hidden_username = step_three.find("input", {"name": "username", "type": "hidden"})
+
+    # Another tab overwrites the identity staged in the shared session.
+    client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "second@example.com",
+            "username": "seconduser",
+        },
+    )
+
+    response = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "3",
+            "email": hidden_email["value"],
+            "username": hidden_username["value"],
+            "password1": "Longenough1!",
+            "password2": "Longenough1!",
+            "terms_of_use": "on",
+            "captcha": "testpass:0",
+        },
+    )
+
+    assert response.status_code == 302
+    user = User.objects.get()
+    assert user.email == "first@example.com"
+    assert user.username == "firstuser"
+
+
+@pytest.mark.django_db
+def test_signup_footer_keeps_next_after_back(client):
+    client.get(reverse("account_signup") + "?next=/projects/")
+    client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "mail@example.com",
+            "username": "dauser",
+        },
+    )
+
+    resp = client.get(reverse("account_signup") + "?step=2")
+    assert resp.status_code == 200
+    soup = BeautifulSoup(resp.content, "html.parser")
+    footer_links = soup.select(".narrow-wrapper__footer a")
+    assert any("next=%2Fprojects%2F" in a["href"] for a in footer_links)
 
 
 @pytest.mark.django_db

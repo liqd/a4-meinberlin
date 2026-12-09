@@ -36,13 +36,29 @@ const getResultCountText = (count) => {
 
 const SAVE_SEARCH_BANNER_RUN_KEY = 'saveSearchBannerRunId'
 
+let inMemorySearchRunId = null
+
+const createSearchRunId = () =>
+  String(Date.now()) + '-' + Math.random().toString(36).slice(2)
+
 const getInitialSearchRunId = () => {
-  const stored = window.sessionStorage.getItem(SAVE_SEARCH_BANNER_RUN_KEY)
-  if (stored) {
-    return stored
+  try {
+    const stored = window.sessionStorage.getItem(SAVE_SEARCH_BANNER_RUN_KEY)
+    if (stored) {
+      inMemorySearchRunId = stored
+      return stored
+    }
+  } catch (e) {}
+
+  if (inMemorySearchRunId) {
+    return inMemorySearchRunId
   }
-  const newRunId = String(Date.now()) + '-' + Math.random().toString(36).slice(2)
-  window.sessionStorage.setItem(SAVE_SEARCH_BANNER_RUN_KEY, newRunId)
+
+  const newRunId = createSearchRunId()
+  inMemorySearchRunId = newRunId
+  try {
+    window.sessionStorage.setItem(SAVE_SEARCH_BANNER_RUN_KEY, newRunId)
+  } catch (e) {}
   return newRunId
 }
 
@@ -99,8 +115,11 @@ const ProjectsListMapBox = ({
   }
 
   const onSearch = () => {
-    const newRunId = String(Date.now()) + '-' + Math.random().toString(36).slice(2)
-    window.sessionStorage.setItem(SAVE_SEARCH_BANNER_RUN_KEY, newRunId)
+    const newRunId = createSearchRunId()
+    inMemorySearchRunId = newRunId
+    try {
+      window.sessionStorage.setItem(SAVE_SEARCH_BANNER_RUN_KEY, newRunId)
+    } catch (e) {}
     setSearchRunId(newRunId)
   }
 

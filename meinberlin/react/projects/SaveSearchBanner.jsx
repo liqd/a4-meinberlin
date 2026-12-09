@@ -25,13 +25,53 @@ const SESSION_SHOWN_KEY = 'saveSearchBannerShownRunId'
 export const PENDING_SAVE_KEY = 'saveSearchPendingIntent'
 const PENDING_SAVE_TTL_MS = 30 * 60 * 1000
 
+let inMemoryShownRunId = null
+
+const readShownRunId = () => {
+  try {
+    const stored = window.sessionStorage.getItem(SESSION_SHOWN_KEY)
+    if (stored !== null) {
+      inMemoryShownRunId = stored
+      return stored
+    }
+  } catch (e) {
+    return inMemoryShownRunId
+  }
+  return null
+}
+
+const writeShownRunId = (runId) => {
+  inMemoryShownRunId = runId
+  try {
+    window.sessionStorage.setItem(SESSION_SHOWN_KEY, runId)
+  } catch (e) {}
+}
+
+export const getSearchIdentity = (appliedFilters) => {
+  const sorted = (values) => [...(values || [])].sort()
+  return JSON.stringify({
+    search: appliedFilters?.search || '',
+    districts: sorted(appliedFilters?.districts),
+    organisation: sorted(appliedFilters?.organisation),
+    participations: sorted(appliedFilters?.participations),
+    topics: sorted(appliedFilters?.topics),
+    projectState: sorted(appliedFilters?.projectState),
+    plansOnly: Boolean(appliedFilters?.plansOnly),
+    kiezradars: sorted(appliedFilters?.kiezradars)
+  })
+}
+
 const readPendingSaveIntent = () => {
   try {
     const stored = window.sessionStorage.getItem(PENDING_SAVE_KEY)
-    if (!stored) return false
-    return Date.now() - Number(stored) < PENDING_SAVE_TTL_MS
+    if (!stored) return null
+    const intent = JSON.parse(stored)
+    if (!intent || typeof intent.search !== 'string') return null
+    return Date.now() - Number(intent.timestamp) < PENDING_SAVE_TTL_MS
+      ? intent
+      : null
   } catch (e) {
-    return false
+    return null
   }
 }
 
@@ -83,7 +123,7 @@ export default function SaveSearchBanner ({
   onSearchProfileCreate,
   onVisibilityChange
 }) {
-  const [pendingSave] = useState(readPendingSaveIntent)
+  const [pendingSaveIntent] = useState(readPendingSaveIntent)
 
   const isRegularUser = isAuthenticated && !isGuestUser
   const isGuest = Boolean(isGuestUser)
@@ -103,6 +143,10 @@ export default function SaveSearchBanner ({
   const autoSaveAttemptedRef = useRef(false)
 
   const hasCriterion = hasSearchCriterion(appliedFilters)
+  const pendingSave = Boolean(
+    pendingSaveIntent &&
+    pendingSaveIntent.search === getSearchIdentity(appliedFilters)
+  )
 
   const handleSearchProfileCreate = useCallback((profile, limitExceeded) => {
     clearPendingSaveIntent()
@@ -132,21 +176,30 @@ export default function SaveSearchBanner ({
     onSearchProfileCreate: handleSearchProfileCreate
   })
 
-  const markShown = useCallback(() => {
-    if (!saveSearchBannerMarkUrl) return
-    updateItem({}, saveSearchBannerMarkUrl, 'POST').catch(() => {})
+  const markShown = useCallback(async () => {
+    if (!saveSearchBannerMarkUrl) return false
+    try {
+      const response = await updateItem({}, saveSearchBannerMarkUrl, 'POST')
+      if (!response.ok) return false
+      const data = await response.json()
+      return Boolean(data.claimed)
+    } catch (e) {
+      return false
+    }
   }, [saveSearchBannerMarkUrl])
 
   useEffect(() => {
     if (!isRegularUser) return
     if (authPromptShown || authConsumed || dismissed) return
     if (!isEligible || !hasCriterion) return
+    if (markAttempted) return
 
-    setAuthPromptShown(true)
-    if (!markAttempted) {
-      setMarkAttempted(true)
-      markShown()
-    }
+    setMarkAttempted(true)
+    markShown().then((claimed) => {
+      if (claimed) {
+        setAuthPromptShown(true)
+      }
+    })
   }, [
     isRegularUser,
     authPromptShown,
@@ -180,9 +233,9 @@ export default function SaveSearchBanner ({
     if (sessionEvaluatedRef.current === searchRunId) return
 
     sessionEvaluatedRef.current = searchRunId
-    const storedRunId = window.sessionStorage.getItem(SESSION_SHOWN_KEY)
+    const storedRunId = readShownRunId()
     if (storedRunId !== String(searchRunId)) {
-      window.sessionStorage.setItem(SESSION_SHOWN_KEY, String(searchRunId))
+      writeShownRunId(String(searchRunId))
       setDismissed(false)
       setSessionVisible(true)
     } else {
@@ -229,7 +282,13 @@ export default function SaveSearchBanner ({
 
   const continueToLogin = () => {
     try {
-      window.sessionStorage.setItem(PENDING_SAVE_KEY, String(Date.now()))
+      window.sessionStorage.setItem(
+        PENDING_SAVE_KEY,
+        JSON.stringify({
+          timestamp: Date.now(),
+          search: getSearchIdentity(appliedFilters)
+        })
+      )
     } catch (e) {}
     const nextUrl = window.location.pathname + window.location.search
     window.location = '/accounts/login/?next=' + encodeURIComponent(nextUrl)

@@ -96,6 +96,9 @@ class SaveSearchBannerMarkView(APIView):
     The timestamp is only set if the banner is due (never shown or shown
     more than 30 days ago) and the user has no saved search profiles.
     Repeated calls within the 30-day window do not extend it.
+
+    Returns whether this request claimed the display window, so that only
+    the caller that set the timestamp shows the banner.
     """
 
     permission_classes = [IsAuthenticated]
@@ -104,16 +107,21 @@ class SaveSearchBannerMarkView(APIView):
         user = request.user
 
         if is_guest_user(user):
-            return Response(status=status.HTTP_204_NO_CONTENT)
+            return Response({"claimed": False}, status=status.HTTP_200_OK)
 
         if SearchProfile.objects.filter(creator=user).exists():
-            return Response(status=status.HTTP_204_NO_CONTENT)
+            return Response({"claimed": False}, status=status.HTTP_200_OK)
 
-        threshold = timezone.now() - SAVE_SEARCH_BANNER_INTERVAL
+        now = timezone.now()
+        threshold = now - SAVE_SEARCH_BANNER_INTERVAL
         User = get_user_model()
-        User.objects.filter(id=user.id).filter(
-            Q(last_save_search_banner_shown_at__isnull=True)
-            | Q(last_save_search_banner_shown_at__lt=threshold)
-        ).update(last_save_search_banner_shown_at=timezone.now())
+        updated = (
+            User.objects.filter(id=user.id)
+            .filter(
+                Q(last_save_search_banner_shown_at__isnull=True)
+                | Q(last_save_search_banner_shown_at__lt=threshold)
+            )
+            .update(last_save_search_banner_shown_at=now)
+        )
 
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        return Response({"claimed": bool(updated)}, status=status.HTTP_200_OK)

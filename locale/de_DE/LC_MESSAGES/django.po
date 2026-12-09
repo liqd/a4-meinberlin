@@ -5181,7 +5181,7 @@ msgstr ""
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_actions.html:6
 msgid "Back"
-msgstr "zurück"
+msgstr "Zurück"
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_confirm_delete.html:4
 msgid "Confirm Project Deletion"

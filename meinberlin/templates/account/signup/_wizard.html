@@ -1,9 +1,22 @@
 {% load i18n widget_tweaks %}
 <div class="signup-step" data-step="{{ signup_step }}">
-    <div class="step-wizard__progress" aria-hidden="true">
-        <span class="step-wizard__segment{% if signup_step == 1 %} is-active{% endif %}"></span>
-        <span class="step-wizard__segment{% if signup_step == 2 %} is-active{% endif %}"></span>
-        <span class="step-wizard__segment{% if signup_step == 3 %} is-active{% endif %}"></span>
+    <div class="signup-step__top{% if signup_step == 1 %} signup-step__top--centered{% endif %}">
+        {% if signup_step > 1 %}
+            <a class="signup-wizard__back"
+               href="{% url 'account_signup' %}?step={{ signup_step|add:'-1' }}"
+               hx-get="{% url 'account_signup' %}?step={{ signup_step|add:'-1' }}"
+               hx-target="#signup-wizard"
+               hx-swap="innerHTML">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                <span>{% translate "Back" %}</span>
+            </a>
+        {% endif %}
+
+        <div class="step-wizard__progress" aria-hidden="true">
+            <span class="step-wizard__segment{% if signup_step == 1 %} is-active{% endif %}"></span>
+            <span class="step-wizard__segment{% if signup_step == 2 %} is-active{% endif %}"></span>
+            <span class="step-wizard__segment{% if signup_step == 3 %} is-active{% endif %}"></span>
+        </div>
     </div>
 
     <h1>{% translate "Register" %}</h1>
@@ -87,13 +100,6 @@
                     {% translate "Next" %}
                 {% endif %}
             </button>
-            {% if signup_step > 1 %}
-                <a class="signup-wizard__back"
-                   href="{% url 'account_signup' %}?step={{ signup_step|add:'-1' }}"
-                   hx-get="{% url 'account_signup' %}?step={{ signup_step|add:'-1' }}"
-                   hx-target="#signup-wizard"
-                   hx-swap="innerHTML">{% translate "Back" %}</a>
-            {% endif %}
         </div>
     </form>
 

@@ -7,6 +7,26 @@
         margin-bottom: 1.4375rem;
     }
 
+    .signup-step__top {
+        display: flex;
+        align-items: center;
+        gap: 1.4375rem; // 23px
+        margin-bottom: 1.4375rem;
+    }
+
+    .signup-step__top--centered {
+        justify-content: center;
+    }
+
+    .signup-step__top .step-wizard__progress {
+        margin-bottom: 0;
+    }
+
+    .signup-step__top--centered .step-wizard__progress {
+        flex: 1;
+        justify-content: center;
+    }
+
     .step-wizard__segment {
         flex: 0 0 auto;
         width: 0.5rem;
@@ -85,15 +105,19 @@
     }
 
     .signup-wizard__back {
-        display: block;
-        margin-top: 0.5rem;
-        padding: 0;
-        border: 0;
-        background: none;
-        color: $text-base;
-        font-size: 0.875rem;
-        line-height: 1.375rem;
-        text-align: left;
+        display: inline-flex;
+        flex: 0 0 12.3125rem; // 197px
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.25rem 0;
+        color: $link-color;
+        font-size: 1rem;
+        line-height: 1.5;
+        text-decoration: none;
+    }
+
+    .signup-wizard__back:hover,
+    .signup-wizard__back:focus {
         text-decoration: underline;
     }
 }

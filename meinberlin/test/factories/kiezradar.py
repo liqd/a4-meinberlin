@@ -16,6 +16,7 @@ class SearchProfileFactory(factory.django.DjangoModelFactory):
     creator = factory.SubFactory(a4_factories.USER_FACTORY)
     name = factory.Faker("sentence", nb_words=4)
     description = factory.Faker("sentence", nb_words=16)
+    notification = True
 
     @factory.post_generation
     def project_types(self, create, extracted, **kwargs):

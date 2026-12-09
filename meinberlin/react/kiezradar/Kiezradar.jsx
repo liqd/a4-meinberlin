@@ -58,6 +58,7 @@ export default function Kiezradar ({
   )
   const showEmailHint = kiezradar?.notification_email_hint ?? notificationEmailHint
   const toggleId = 'kiez-notifications-' + (kiezradar?.id ?? 'new')
+  const emailHintId = toggleId + '-email-hint'
 
   const handleLocationChange = ({ point, radius }) => {
     setPoint(point)
@@ -145,9 +146,10 @@ export default function Kiezradar ({
             toggleSwitch={() => setNotificationsEnabled(!notificationsEnabled)}
             labelLeft={false}
             switchStr={notificationsToggleText}
+            ariaDescribedBy={showEmailHint ? emailHintId : undefined}
           />
           {showEmailHint && (
-            <p className="form-hint">
+            <p id={emailHintId} className="form-hint">
               {emailNotificationsHintText}{' '}
               <a href={notificationSettingsUrl}>{notificationSettingsLinkText}</a>
             </p>
@@ -163,7 +165,7 @@ export default function Kiezradar ({
               defaultValue={kiezradar?.name}
               placeholder={namePlaceholderText}
               required
-              autoComplete="organization"
+              autoComplete="off"
               onChange={handleNameChange}
             />
           </div>

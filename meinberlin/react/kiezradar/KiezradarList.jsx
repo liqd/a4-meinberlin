@@ -53,7 +53,8 @@ export default function KiezradarList ({
   const [deleteModal, setDeleteModal] = useState(null)
 
   const showEmailHint = kiezradars.some(
-    (kiezradar) => kiezradar.notification_email_hint
+    (kiezradar) =>
+      kiezradar.notifications_enabled && kiezradar.notification_email_hint
   )
 
   const handleDelete = async (kiezradar) => {
@@ -237,6 +238,7 @@ export function KiezNotificationToggle ({
   const toggleId = 'kiez-notifications-' + kiezradar.id
 
   const handleToggle = async () => {
+    if (saving) return
     const nextChecked = !checked
     setChecked(nextChecked)
     setSaving(true)
@@ -272,7 +274,6 @@ export function KiezNotificationToggle ({
       labelLeft={false}
       switchStr={notificationsText}
       ariaDescribedBy={titleId}
-      disabled={saving}
     />
   )
 }

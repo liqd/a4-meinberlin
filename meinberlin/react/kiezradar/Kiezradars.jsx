@@ -7,6 +7,15 @@ import EditKiezradar from './EditKiezradar'
 import { alert as Alert, classNames } from 'adhocracy4'
 import Loading from './Loading'
 
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char])
+
 const translations = {
   titleText: django.gettext('Kiez selection'),
   descriptionText: django.gettext(
@@ -34,7 +43,7 @@ const translations = {
         'Your Kiez %(title)s and a matching saved search have been created. You will be notified about new projects in this Kiez. Manage your Kieze under <a href="%(kiezradar_url)s">“Manage Kiezes”</a> and your notifications under <a href="%(search_profiles_url)s">“Saved Searches”</a>.'
       ),
       {
-        title,
+        title: escapeHtml(title),
         kiezradar_url: kiezradarUrl,
         search_profiles_url: searchProfilesUrl
       },
@@ -117,9 +126,11 @@ export default function Kiezradars (props) {
     fetchKiezradars()
   }, [])
 
-  const handleAlert = ({ title, message, htmlMessage }) => {
+  const handleAlert = ({ title, message, htmlMessage, scroll = true }) => {
     setAlert({ title, message, htmlMessage })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (scroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
   }
 
   const limitExceeded = kiezradars.length === 5
@@ -213,11 +224,13 @@ export default function Kiezradars (props) {
                           kiezradar.notifications_enabled
                             ? {
                                 title: translations.notificationsEnabledTitle,
-                                message: translations.notificationsEnabledText(kiezradar.name)
+                                message: translations.notificationsEnabledText(kiezradar.name),
+                                scroll: false
                               }
                             : {
                                 title: translations.notificationsDisabledTitle,
-                                message: translations.notificationsDisabledText(kiezradar.name)
+                                message: translations.notificationsDisabledText(kiezradar.name),
+                                scroll: false
                               }
                         )
                       }}

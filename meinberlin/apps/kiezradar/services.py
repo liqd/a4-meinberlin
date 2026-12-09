@@ -70,7 +70,8 @@ def get_kiez_notification_search_profile(kiezradar):
 
 
 def has_kiez_notifications(kiezradar):
-    return get_kiez_notification_search_profile(kiezradar) is not None
+    search_profile = get_kiez_notification_search_profile(kiezradar)
+    return search_profile is not None and search_profile.notification
 
 
 def _apply_kiez_notification_params(search_profile, kiezradar):
@@ -98,6 +99,7 @@ def enable_kiez_notifications(kiezradar):
             notification=True,
             plans_only=False,
             disabled=False,
+            kiez_notification_created=True,
         )
     _apply_kiez_notification_params(search_profile, kiezradar)
     return search_profile
@@ -106,8 +108,22 @@ def enable_kiez_notifications(kiezradar):
 @transaction.atomic
 def disable_kiez_notifications(kiezradar):
     search_profile = get_kiez_notification_search_profile(kiezradar)
-    if search_profile is not None:
+    if search_profile is None:
+        return
+
+    if search_profile.kiez_notification_created:
         search_profile.delete()
+    else:
+        search_profile.notification = False
+        search_profile.save(update_fields=["notification"])
+
+
+def delete_kiez_notifications(kiezradar):
+    """Delete automatically created search profiles for a Kiez."""
+    SearchProfile.objects.filter(
+        source_kiezradar=kiezradar,
+        kiez_notification_created=True,
+    ).delete()
 
 
 def set_kiez_notifications(kiezradar, enabled):
@@ -119,7 +135,10 @@ def set_kiez_notifications(kiezradar, enabled):
 
 def rename_linked_search_profile(kiezradar):
     """Keep the name of an automatically created saved search in sync."""
-    search_profile = SearchProfile.objects.filter(source_kiezradar=kiezradar).first()
+    search_profile = SearchProfile.objects.filter(
+        source_kiezradar=kiezradar,
+        kiez_notification_created=True,
+    ).first()
     if search_profile is not None and search_profile.name != kiezradar.name:
         search_profile.name = kiezradar.name
         search_profile.save(update_fields=["name"])

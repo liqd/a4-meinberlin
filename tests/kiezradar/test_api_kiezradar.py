@@ -6,6 +6,21 @@ from meinberlin.apps.kiezradar.models import ProjectStatus
 from meinberlin.apps.kiezradar.models import SearchProfile
 
 
+def _matching_search_profile(
+    user, kiezradar, search_profile_factory, notification=True
+):
+    statuses = ProjectStatus.objects.filter(
+        status__in=[
+            ProjectStatus.STATUS_ONGOING,
+            ProjectStatus.STATUS_FUTURE,
+        ]
+    )
+    search_profile = search_profile_factory(creator=user, notification=notification)
+    search_profile.kiezradars.add(kiezradar)
+    search_profile.status.add(*statuses)
+    return search_profile
+
+
 @pytest.mark.django_db
 def test_anonymous_user_cannot_create_kiezradar(apiclient, geojson_point_str):
     payload = {"name": "Test Search Profile", "point": geojson_point_str, "radius": 500}
@@ -220,17 +235,7 @@ def test_identical_search_profile_is_reused_and_marked_as_kiez_search(
 ):
     apiclient.force_authenticate(user)
     kiezradar = kiez_radar_factory(creator=user)
-    statuses = list(
-        ProjectStatus.objects.filter(
-            status__in=[
-                ProjectStatus.STATUS_ONGOING,
-                ProjectStatus.STATUS_FUTURE,
-            ]
-        )
-    )
-    search_profile = search_profile_factory(creator=user, notification=False)
-    search_profile.kiezradars.add(kiezradar)
-    search_profile.status.add(*statuses)
+    search_profile = _matching_search_profile(user, kiezradar, search_profile_factory)
 
     url = reverse("kiezradar-detail", kwargs={"pk": kiezradar.id})
     response = apiclient.get(url, format="json")
@@ -243,7 +248,57 @@ def test_identical_search_profile_is_reused_and_marked_as_kiez_search(
     assert SearchProfile.objects.count() == 1
     search_profile.refresh_from_db()
     assert search_profile.source_kiezradar == kiezradar
+    assert search_profile.kiez_notification_created is False
     assert search_profile.notification is True
+
+
+@pytest.mark.django_db
+def test_toggling_off_preserves_adopted_search_profile(
+    user, apiclient, kiez_radar_factory, search_profile_factory
+):
+    apiclient.force_authenticate(user)
+    kiezradar = kiez_radar_factory(creator=user)
+    search_profile = _matching_search_profile(user, kiezradar, search_profile_factory)
+    url = reverse("kiezradar-detail", kwargs={"pk": kiezradar.id})
+
+    apiclient.patch(url, {"notifications": True}, format="json")
+    response = apiclient.patch(url, {"notifications": False}, format="json")
+
+    assert response.status_code == 200
+    assert response.data["notifications_enabled"] is False
+    assert SearchProfile.objects.count() == 1
+    search_profile.refresh_from_db()
+    assert search_profile.source_kiezradar == kiezradar
+    assert search_profile.notification is False
+
+    response = apiclient.patch(url, {"notifications": True}, format="json")
+
+    assert response.status_code == 200
+    assert SearchProfile.objects.count() == 1
+    search_profile.refresh_from_db()
+    assert search_profile.notification is True
+
+
+@pytest.mark.django_db
+def test_deleting_kiezradar_keeps_adopted_search_profile(
+    user, apiclient, kiez_radar_factory, search_profile_factory
+):
+    apiclient.force_authenticate(user)
+    kiezradar = kiez_radar_factory(creator=user)
+    search_profile = _matching_search_profile(user, kiezradar, search_profile_factory)
+    apiclient.patch(
+        reverse("kiezradar-detail", kwargs={"pk": kiezradar.id}),
+        {"notifications": True},
+        format="json",
+    )
+
+    response = apiclient.delete(
+        reverse("kiezradar-detail", kwargs={"pk": kiezradar.id})
+    )
+
+    assert response.status_code == 204
+    search_profile.refresh_from_db()
+    assert search_profile.source_kiezradar is None
 
 
 @pytest.mark.django_db

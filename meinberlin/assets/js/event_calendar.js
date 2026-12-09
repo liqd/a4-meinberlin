@@ -7,13 +7,11 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function close () {
-      root.classList.remove('is-open')
       toggle.setAttribute('aria-expanded', 'false')
       menu.hidden = true
     }
 
     function open () {
-      root.classList.add('is-open')
       toggle.setAttribute('aria-expanded', 'true')
       menu.hidden = false
     }
@@ -23,6 +21,18 @@ document.addEventListener('DOMContentLoaded', function () {
       if (menu.hidden) {
         open()
       } else {
+        close()
+      }
+    })
+
+    menu.addEventListener('click', function (event) {
+      if (event.target.closest('.event-calendar-menu__item')) {
+        close()
+      }
+    })
+
+    root.addEventListener('focusout', function (event) {
+      if (!root.contains(event.relatedTarget)) {
         close()
       }
     })

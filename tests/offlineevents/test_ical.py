@@ -183,6 +183,18 @@ def test_ical_folds_long_lines(event):
 
 
 @pytest.mark.django_db
+def test_ical_summary_falls_back_to_module_name(event):
+    event.name = ""
+    event.module.name = "Werkstatt Gemeinschaftsgarten"
+    event.module.save()
+    event.event_date = datetime(2024, 7, 1, 18, 0, tzinfo=BERLIN)
+
+    content = ical.build_event_ical(event, "http://testserver/event/")
+
+    assert "SUMMARY:Werkstatt Gemeinschaftsgarten" in content
+
+
+@pytest.mark.django_db
 def test_ical_filename_falls_back_to_module_name(event):
     event.name = ""
     event.module.name = "Werkstatt Gemeinschaftsgarten"
@@ -263,6 +275,21 @@ def test_event_page_contains_calendar_button(client, event):
     assert gettext("Calendar file (.ics)") in content
     assert "calendar.google.com/calendar/render" in content
     assert "outlook.live.com/calendar/0/deeplink/compose" in content
+    assert 'target="_blank"' in content
+    assert 'rel="noopener noreferrer"' in content
+
+
+@pytest.mark.django_db
+def test_event_page_shows_calendar_button_for_past_events(client, event):
+    event.event_date = datetime(2013, 1, 2, 12, 0, tzinfo=BERLIN)
+    event.save()
+
+    response = client.get(
+        reverse("module-detail", kwargs={"module_slug": event.module.slug})
+    )
+
+    assert response.status_code == 200
+    assert get_event_url(event) in response.content.decode("utf-8")
 
 
 @pytest.mark.django_db

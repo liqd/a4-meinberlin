@@ -4,10 +4,12 @@ from django.contrib import messages
 from django.contrib.messages.views import SuccessMessageMixin
 from django.http import HttpResponse
 from django.http import HttpResponseRedirect
+from django.utils.decorators import method_decorator
 from django.utils.functional import cached_property
 from django.utils.http import content_disposition_header
 from django.utils.translation import gettext_lazy as _
 from django.views import generic
+from django.views.decorators.cache import never_cache
 
 from adhocracy4.dashboard import mixins
 from adhocracy4.projects.mixins import ProjectMixin
@@ -52,6 +54,7 @@ class OfflineEventModuleDetailView(
 # Offline Events Modul Area
 
 
+@method_decorator(never_cache, name="dispatch")
 class OfflineEventIcalView(rules_mixins.PermissionRequiredMixin, generic.DetailView):
     """Download an offline event as an iCalendar (.ics) file."""
 

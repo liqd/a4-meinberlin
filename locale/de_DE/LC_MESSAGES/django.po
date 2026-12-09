@@ -5134,31 +5134,28 @@ msgstr "Ablehnen"
 msgid "This project has not yet been published."
 msgstr "Dieses Projekt wurde noch nicht veröffentlicht."
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:34
-msgid "Event Type:"
-msgstr "Veranstaltungsart:"
-
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:38
-msgid "Date:"
-msgstr "Datum:"
-
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:46
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:55
 msgid "Add to calendar"
 msgstr "Zum Kalender hinzufügen"
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:65
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:66
 msgid "Apple Calendar"
 msgstr "Apple Kalender"
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:74
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:75
 msgid "Google Calendar"
 msgstr "Google Kalender"
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:91
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:92
 msgid "Calendar file (.ics)"
 msgstr "Kalenderdatei (.ics)"
 
-#: meinberlin/apps/offlineevents/ical.py:180
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:43
+#, python-format
+msgid "%(date)s Uhr"
+msgstr "%(date)s Uhr"
+
+#: meinberlin/apps/offlineevents/ical.py:139
 msgid "Event"
 msgstr "Veranstaltung"
 
@@ -5223,6 +5220,7 @@ msgstr "Sind Sie sicher, dass Sie das Projekt löschen wollen?"
 msgid "Event Description"
 msgstr "Beschreibung der Veranstaltung"
 
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:42
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_event.html:35
 msgid "Date and time"
 msgstr "Datum und Uhrzeit"

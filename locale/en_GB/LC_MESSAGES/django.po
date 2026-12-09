@@ -4943,31 +4943,28 @@ msgstr "Decline"
 msgid "This project has not yet been published."
 msgstr "This project has not yet been published."
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:34
-msgid "Event Type:"
-msgstr "Event Type:"
-
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:38
-msgid "Date:"
-msgstr "Date:"
-
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:46
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:55
 msgid "Add to calendar"
 msgstr "Add to calendar"
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:65
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:66
 msgid "Apple Calendar"
 msgstr "Apple Calendar"
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:74
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:75
 msgid "Google Calendar"
 msgstr "Google Calendar"
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:91
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:92
 msgid "Calendar file (.ics)"
 msgstr "Calendar file (.ics)"
 
-#: meinberlin/apps/offlineevents/ical.py:180
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:43
+#, python-format
+msgid "%(date)s Uhr"
+msgstr "%(date)s"
+
+#: meinberlin/apps/offlineevents/ical.py:139
 msgid "Event"
 msgstr "Event"
 
@@ -5032,6 +5029,7 @@ msgstr "Are you sure you want to delete the project?"
 msgid "Event Description"
 msgstr "Event Description"
 
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:42
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_event.html:35
 msgid "Date and time"
 msgstr "Date and time"

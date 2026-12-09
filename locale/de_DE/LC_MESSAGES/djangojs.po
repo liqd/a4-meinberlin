@@ -3063,12 +3063,9 @@ msgstr "z. B. „Mein Kiez“"
 
 #: meinberlin/react/kiezradar/Kiezradar.jsx
 #: meinberlin/react/kiezradar/KiezradarList.jsx
-msgid ""
-"Your notification or e-mail settings currently prevent these notifications "
-"from being sent."
+msgid "E-mail notifications for saved searches are currently disabled."
 msgstr ""
-"Ihre Benachrichtigungs- oder E-Mail-Einstellungen verhindern derzeit den "
-"Versand dieser Benachrichtigungen."
+"E-Mail-Benachrichtigungen für gespeicherte Suchen sind derzeit deaktiviert."
 
 #: meinberlin/react/kiezradar/Kiezradar.jsx
 #: meinberlin/react/kiezradar/KiezradarList.jsx

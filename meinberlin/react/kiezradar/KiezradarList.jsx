@@ -19,7 +19,7 @@ const deleteText = django.gettext('Remove')
 const viewProjectsText = django.gettext('View projects')
 const notificationsText = django.gettext('Notifications')
 const emailNotificationsHintText = django.gettext(
-  'Your notification or e-mail settings currently prevent these notifications from being sent.'
+  'E-mail notifications for saved searches are currently disabled.'
 )
 const notificationSettingsLinkText = django.gettext(
   'Manage notification settings'
@@ -256,6 +256,7 @@ export function KiezNotificationToggle ({
       }
 
       const data = await response.json()
+      setChecked(data.notifications_enabled)
       onUpdate(data)
     } catch (err) {
       setChecked(!nextChecked)

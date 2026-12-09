@@ -20,7 +20,7 @@ const notificationsToggleText = django.gettext(
   'Get notified about new projects in the Kiez'
 )
 const emailNotificationsHintText = django.gettext(
-  'Your notification or e-mail settings currently prevent these notifications from being sent.'
+  'E-mail notifications for saved searches are currently disabled.'
 )
 const notificationSettingsLinkText = django.gettext(
   'Manage notification settings'

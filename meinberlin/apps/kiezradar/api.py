@@ -55,6 +55,10 @@ class KiezRadarViewSet(viewsets.ModelViewSet):
 
     @transaction.atomic
     def perform_update(self, serializer):
+        from django.contrib.auth import get_user_model
+
+        User = get_user_model()
+        User.objects.select_for_update().get(id=self.request.user.id)
         serializer.save()
 
     @transaction.atomic

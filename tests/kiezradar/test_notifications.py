@@ -81,3 +81,19 @@ def test_kiez_notifications_respect_disabled_search_profile(
         recipient=user, search_profile=search_profile
     ).exists()
     assert len(mail.outbox) == 0
+
+
+@pytest.mark.django_db
+def test_kiez_email_respects_disabled_notification_settings(
+    user, apiclient, geojson_point_str, phase_factory
+):
+    search_profile = _create_kiez_search_profile(user, apiclient, geojson_point_str)
+    user.notification_settings.update_email_settings(False)
+    project = _publish_project_in_kiez(phase_factory)
+
+    signals.project_published.send(sender=None, project=project, user=user)
+
+    assert Notification.objects.filter(
+        recipient=user, search_profile=search_profile
+    ).exists()
+    assert len(mail.outbox) == 0

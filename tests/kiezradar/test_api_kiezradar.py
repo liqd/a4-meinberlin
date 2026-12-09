@@ -354,3 +354,38 @@ def test_kiezradar_rename_updates_linked_saved_search(
     assert response.status_code == 200
     search_profile = SearchProfile.objects.get()
     assert search_profile.name == "New name"
+
+
+@pytest.mark.django_db
+def test_toggling_off_disables_identical_user_search(
+    user, apiclient, geojson_point_str, search_profile_factory
+):
+    apiclient.force_authenticate(user)
+    response = apiclient.post(
+        reverse("kiezradar-list"),
+        {
+            "name": "My Kiez",
+            "point": geojson_point_str,
+            "radius": 600,
+            "notifications": True,
+        },
+        format="json",
+    )
+    assert response.status_code == 201
+    kiezradar = KiezRadar.objects.get(pk=response.data["id"])
+    automatic_profile = SearchProfile.objects.get(source_kiezradar=kiezradar)
+    identical_profile = _matching_search_profile(
+        user, kiezradar, search_profile_factory
+    )
+
+    response = apiclient.patch(
+        reverse("kiezradar-detail", kwargs={"pk": kiezradar.id}),
+        {"notifications": False},
+        format="json",
+    )
+
+    assert response.status_code == 200
+    assert response.data["notifications_enabled"] is False
+    assert not SearchProfile.objects.filter(pk=automatic_profile.pk).exists()
+    identical_profile.refresh_from_db()
+    assert identical_profile.notification is False

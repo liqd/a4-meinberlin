@@ -16,6 +16,19 @@ from meinberlin.apps.kiezradar.services import rename_linked_search_profile
 from meinberlin.apps.kiezradar.services import set_kiez_notifications
 from meinberlin.apps.organisations.models import Organisation
 
+KIEZ_FILTER_FIELDS = {
+    "query",
+    "query_text",
+    "kiezradars",
+    "status",
+    "organisations",
+    "districts",
+    "project_types",
+    "topics",
+    "plans_only",
+    "disabled",
+}
+
 
 class KiezRadarSerializer(PointSerializerMixin, serializers.ModelSerializer):
 
@@ -161,6 +174,10 @@ class SearchProfileSerializer(serializers.ModelSerializer):
         """
         Custom update to handle query fetching relationships.
         """
+        if instance.source_kiezradar_id and KIEZ_FILTER_FIELDS & set(validated_data):
+            instance.source_kiezradar = None
+            instance.kiez_notification_created = False
+
         # Pop many-to-many fields from validated_data
         query_text = validated_data.pop("query_text", None)
 

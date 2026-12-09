@@ -43,8 +43,8 @@ def _matches_kiez_notification_params(search_profile, kiezradar):
     return statuses == set(KIEZ_NOTIFICATION_STATUSES)
 
 
-def find_identical_search_profile(kiezradar):
-    """Return a user-created search profile that matches the Kiez parameters."""
+def find_identical_search_profiles(kiezradar):
+    """Return user-created search profiles matching the Kiez parameters."""
     search_profiles = SearchProfile.objects.filter(
         creator_id=kiezradar.creator_id,
         source_kiezradar__isnull=True,
@@ -55,10 +55,16 @@ def find_identical_search_profile(kiezradar):
         "districts",
         "project_types",
     )
-    for search_profile in search_profiles:
-        if _matches_kiez_notification_params(search_profile, kiezradar):
-            return search_profile
-    return None
+    return [
+        search_profile
+        for search_profile in search_profiles
+        if _matches_kiez_notification_params(search_profile, kiezradar)
+    ]
+
+
+def find_identical_search_profile(kiezradar):
+    search_profiles = find_identical_search_profiles(kiezradar)
+    return search_profiles[0] if search_profiles else None
 
 
 def get_kiez_notification_search_profile(kiezradar):
@@ -107,15 +113,18 @@ def enable_kiez_notifications(kiezradar):
 
 @transaction.atomic
 def disable_kiez_notifications(kiezradar):
-    search_profile = get_kiez_notification_search_profile(kiezradar)
-    if search_profile is None:
-        return
+    linked_profile = SearchProfile.objects.filter(source_kiezradar=kiezradar).first()
+    if linked_profile is not None:
+        if linked_profile.kiez_notification_created:
+            linked_profile.delete()
+        else:
+            linked_profile.notification = False
+            linked_profile.save(update_fields=["notification"])
 
-    if search_profile.kiez_notification_created:
-        search_profile.delete()
-    else:
-        search_profile.notification = False
-        search_profile.save(update_fields=["notification"])
+    for identical_profile in find_identical_search_profiles(kiezradar):
+        if identical_profile.notification:
+            identical_profile.notification = False
+            identical_profile.save(update_fields=["notification"])
 
 
 def delete_kiez_notifications(kiezradar):

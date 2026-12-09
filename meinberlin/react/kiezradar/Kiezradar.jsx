@@ -54,7 +54,7 @@ export default function Kiezradar ({
   const [point, setPoint] = useState(kiezradar?.point ?? defaultPoint)
   const [radius, setRadius] = useState(kiezradar?.radius ?? MIN_RADIUS)
   const [notificationsEnabled, setNotificationsEnabled] = useState(
-    kiezradar?.notifications_enabled ?? false
+    kiezradar?.notifications_enabled ?? true
   )
   const showEmailHint = kiezradar?.notification_email_hint ?? notificationEmailHint
   const toggleId = 'kiez-notifications-' + (kiezradar?.id ?? 'new')

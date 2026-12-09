@@ -1,4 +1,5 @@
 import pytest
+from django.contrib.contenttypes.models import ContentType
 from django.urls import reverse
 
 from adhocracy4.reports.models import Report
@@ -28,6 +29,55 @@ def test_dashboard_is_empty_for_non_moderator(client, user2):
 
     assert response.status_code == 200
     assert list(response.context["moderated_projects"]) == []
+
+
+@pytest.mark.django_db
+def test_dashboard_uses_batched_stats(
+    client, user, moderated_project, module_factory, comment_factory
+):
+    module = module_factory(project=moderated_project)
+    idea = IdeaFactory(module=module)
+    comment_factory(content_object=idea)
+    Report.objects.create(
+        creator=user,
+        content_type=ContentType.objects.get_for_model(idea),
+        object_pk=idea.pk,
+        description="report",
+    )
+    client.login(username=user.email, password="password")
+
+    response = client.get(reverse("a4moderation:dashboard"))
+
+    assert response.status_code == 200
+    project = list(response.context["moderated_projects"])[0]
+    assert project.total_count == 2
+    assert project.open_count == 2
+    assert project.resolved_count == 0
+    assert project.report_count == 1
+    assert project.last_report_at is not None
+
+
+@pytest.mark.django_db
+def test_dashboard_query_count_does_not_scale_with_projects(
+    client,
+    user,
+    project_factory,
+    module_factory,
+    comment_factory,
+    django_assert_max_num_queries,
+):
+    for _ in range(20):
+        project = project_factory(moderators=[user])
+        module = module_factory(project=project)
+        idea = IdeaFactory(module=module)
+        comment_factory(content_object=idea)
+    client.login(username=user.email, password="password")
+
+    with django_assert_max_num_queries(50):
+        response = client.get(reverse("a4moderation:dashboard"))
+
+    assert response.status_code == 200
+    assert len(response.context["moderated_projects"]) == 20
 
 
 @pytest.mark.django_db

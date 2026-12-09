@@ -81,7 +81,8 @@ class AddUserAdminForm(auth_forms.UserCreationForm):
 
 
 # Fields of the multi step registration form and the step they belong to.
-# Unknown fields (custom signup forms) are rendered on the last step.
+# Unknown fields are assigned to the last step so custom signup forms do not
+# leak fields into the earlier steps.
 SIGNUP_STEP_FIELDS = {
     "email": 1,
     "username": 1,

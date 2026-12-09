@@ -12,6 +12,8 @@
             </a>
         {% endif %}
 
+        <span class="a4-sr-only">{% blocktranslate with current=signup_step total=3 %}Step {{ current }} of {{ total }}{% endblocktranslate %}</span>
+
         <div class="step-wizard__progress" aria-hidden="true">
             <span class="step-wizard__segment{% if signup_step == 1 %} is-active{% endif %}"></span>
             <span class="step-wizard__segment{% if signup_step == 2 %} is-active{% endif %}"></span>
@@ -50,6 +52,7 @@
             {% include 'meinberlin_contrib/includes/form_field.html' with field=step_form.email %}
             {% include 'meinberlin_contrib/includes/form_field.html' with field=step_form.username %}
         {% elif signup_step == 2 %}
+            <input type="hidden" id="id_username" name="username" value="{{ step_form.initial.username }}">
             {% include "meinberlin_contrib/includes/form_password_field.html" with field=step_form.password1 %}
             {% include "meinberlin_contrib/includes/form_password_criteria.html" with field=step_form.password1 always_visible=True %}
             {% include "meinberlin_contrib/includes/form_password_field.html" with field=step_form.password2 %}

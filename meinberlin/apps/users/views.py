@@ -216,11 +216,14 @@ class CustomSignupView(HtmxAuthMixin, SignupView):
         return self._render_wizard(self.request, step, form)
 
     def _process_step(self, request, step):
-        form = self._step_form(step, data=request.POST)
+        form = self._step_form(
+            step, data=request.POST, initial=self._session_data(request)
+        )
         if form.is_valid():
             self._store_step_data(request, form.cleaned_data)
             if step == 1:
-                return self._render_wizard(request, 2, self._step_form(2))
+                step_form = self._step_form(2, initial=self._session_data(request))
+                return self._render_wizard(request, 2, step_form)
             complete_form = self._complete_form()
             # Keep the passwords in the final form only, never in the session.
             complete_form.initial["password1"] = form.cleaned_data["password1"]

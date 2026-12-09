@@ -19,6 +19,9 @@ def test_signup_renders_first_step(client):
     assert step["data-step"] == "1"
     assert step.select_one(".step-wizard__segment.is-active")
     assert not step.select_one(".signup-wizard__back")
+    step_label = step.select_one(".signup-step__top .a4-sr-only").get_text()
+    assert "1" in step_label
+    assert "3" in step_label
 
     form = step.find("form")
     assert form is not None
@@ -48,9 +51,47 @@ def test_signup_wizard_moves_to_password_step(client):
     assert step.find(attrs={"name": "password1"})
     assert step.find(attrs={"name": "password2"})
     assert step.find(attrs={"data-password-criteria": True})
+    username = step.find("input", {"name": "username", "type": "hidden"})
+    assert username is not None
+    assert username["value"] == "dauser"
+    step_label = step.select_one(".signup-step__top .a4-sr-only").get_text()
+    assert "2" in step_label
+    assert "3" in step_label
     back = step.find("a", class_="signup-wizard__back")
     assert back is not None
     assert back["href"].endswith("?step=1")
+
+
+@pytest.mark.django_db
+def test_signup_password_error_keeps_username_for_criteria(client):
+    client.post(
+        reverse("account_signup"),
+        {"signup_step": "1", "email": "mail@example.com", "username": "dauser"},
+    )
+    resp = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "2",
+            "password1": "Longenough1!",
+            "password2": "Different1!",
+        },
+    )
+    assert resp.status_code == 200
+
+    soup = BeautifulSoup(resp.content, "html.parser")
+    step = soup.select_one('#signup-wizard [data-step="2"]')
+    username = step.find("input", {"name": "username", "type": "hidden"})
+    assert username["value"] == "dauser"
+
+
+@pytest.mark.django_db
+def test_signup_footer_keeps_next_parameter(client):
+    resp = client.get(reverse("account_signup") + "?next=/projects/")
+    assert resp.status_code == 200
+
+    soup = BeautifulSoup(resp.content, "html.parser")
+    footer_links = soup.select(".narrow-wrapper__footer a")
+    assert any("next=%2Fprojects%2F" in a["href"] for a in footer_links)
 
 
 @pytest.mark.django_db

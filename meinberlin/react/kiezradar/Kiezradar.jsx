@@ -9,15 +9,15 @@ const KiezradarMap = React.lazy(() => import('./KiezradarMap'))
 
 const loadingMapText = django.gettext('Loading map...')
 const nameYourKiezText = django.gettext('Name your Kiez selection')
+const namePlaceholderText = django.gettext('e.g. “My Kiez”')
 const saveText = django.gettext('Save Kiez selection')
 const savingText = django.gettext('Saving')
 const errorText = django.gettext('Error')
 const errorUpdateKiezText = django.gettext('Failed to update kiezradar filter')
 const isRequiredText = django.pgettext('Form validation', 'is required.')
 const requiredFieldText = `"${nameYourKiezText}" ${isRequiredText}`
-const notificationsToggleText = django.gettext('Enable notifications')
-const notificationsToggleHint = django.gettext(
-  'You will be notified when a new project is published in this Kiez.'
+const notificationsToggleText = django.gettext(
+  'Get notified about new projects in the Kiez'
 )
 const emailNotificationsHintText = django.gettext(
   'Your notification or e-mail settings currently prevent these notifications from being sent.'
@@ -58,7 +58,6 @@ export default function Kiezradar ({
   )
   const showEmailHint = kiezradar?.notification_email_hint ?? notificationEmailHint
   const toggleId = 'kiez-notifications-' + (kiezradar?.id ?? 'new')
-  const toggleHintId = toggleId + '-hint'
 
   const handleLocationChange = ({ point, radius }) => {
     setPoint(point)
@@ -138,6 +137,22 @@ export default function Kiezradar ({
       )}
 
       <form className="form--base" onSubmit={handleSubmit} noValidate>
+        <div className="form-group kiezradar__notifications">
+          <ToggleSwitch
+            uniqueId={toggleId}
+            className="kiezradar__notifications-toggle"
+            checked={notificationsEnabled}
+            toggleSwitch={() => setNotificationsEnabled(!notificationsEnabled)}
+            labelLeft={false}
+            switchStr={notificationsToggleText}
+          />
+          {showEmailHint && (
+            <p className="form-hint">
+              {emailNotificationsHintText}{' '}
+              <a href={notificationSettingsUrl}>{notificationSettingsLinkText}</a>
+            </p>
+          )}
+        </div>
         <div className="form-group form-group form-group--inline fullspace align-bottom">
           <div className="form-group">
             <label htmlFor="name">{nameYourKiezText}*</label>
@@ -146,6 +161,7 @@ export default function Kiezradar ({
               name="name"
               type="text"
               defaultValue={kiezradar?.name}
+              placeholder={namePlaceholderText}
               required
               autoComplete="organization"
               onChange={handleNameChange}
@@ -160,26 +176,6 @@ export default function Kiezradar ({
               {loading ? savingText + '...' : saveText}
             </button>
           </div>
-        </div>
-        <div className="form-group kiezradar__notifications">
-          <ToggleSwitch
-            uniqueId={toggleId}
-            className="kiezradar__notifications-toggle"
-            checked={notificationsEnabled}
-            toggleSwitch={() => setNotificationsEnabled(!notificationsEnabled)}
-            labelLeft={false}
-            switchStr={notificationsToggleText}
-            ariaDescribedBy={toggleHintId}
-          />
-          <p id={toggleHintId} className="form-hint">
-            {notificationsToggleHint}
-          </p>
-          {showEmailHint && (
-            <p className="form-hint">
-              {emailNotificationsHintText}{' '}
-              <a href={notificationSettingsUrl}>{notificationSettingsLinkText}</a>
-            </p>
-          )}
         </div>
       </form>
     </>

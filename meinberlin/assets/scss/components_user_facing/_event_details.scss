@@ -49,6 +49,7 @@
         &__list {
             gap: 10px;
             width: 100%;
+            min-width: 0;
         }
 
         &__item {

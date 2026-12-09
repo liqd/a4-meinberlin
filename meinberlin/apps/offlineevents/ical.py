@@ -69,6 +69,13 @@ def format_datetime(value):
     return value.astimezone(dt_timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
+def format_iso_datetime(value):
+    """Format a datetime as ISO 8601 UTC value, as expected by Outlook."""
+    if timezone.is_naive(value):
+        value = timezone.make_aware(value, timezone.get_default_timezone())
+    return value.astimezone(dt_timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 def google_calendar_url(event, event_url):
     """Return a Google Calendar link that offers to add the event."""
     start = event.event_date
@@ -86,16 +93,20 @@ def google_calendar_url(event, event_url):
 
 
 def outlook_calendar_url(event, event_url):
-    """Return an Outlook link that offers to add the event."""
-    start = timezone.localtime(event.event_date)
+    """Return an Outlook link that offers to add the event.
+
+    Times are sent as UTC so Outlook shows them correctly for accounts in
+    other time zones.
+    """
+    start = event.event_date
     end = start + DEFAULT_DURATION
     params = urlencode(
         {
             "path": "/calendar/action/compose",
             "rru": "addevent",
             "subject": display_name(event),
-            "startdt": start.strftime("%Y-%m-%dT%H:%M:%S"),
-            "enddt": end.strftime("%Y-%m-%dT%H:%M:%S"),
+            "startdt": format_iso_datetime(start),
+            "enddt": format_iso_datetime(end),
             "body": event_url,
         }
     )

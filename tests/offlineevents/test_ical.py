@@ -240,8 +240,8 @@ def test_outlook_calendar_url(event):
     params = parse_qs(parts.query)
     assert parts.netloc == "outlook.live.com"
     assert params["subject"] == ["Werkstatt"]
-    assert params["startdt"] == ["2024-07-01T18:00:00"]
-    assert params["enddt"] == ["2024-07-01T19:00:00"]
+    assert params["startdt"] == ["2024-07-01T16:00:00Z"]
+    assert params["enddt"] == ["2024-07-01T17:00:00Z"]
     assert params["body"] == ["http://testserver/event/"]
 
 

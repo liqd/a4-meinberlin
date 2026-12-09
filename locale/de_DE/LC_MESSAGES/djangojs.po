@@ -3052,3 +3052,65 @@ msgstr ""
 #: dsgvo-video-embed/js/dsgvo-video-embed.js:20
 msgid "play video"
 msgstr "Video abspielen"
+
+msgid "Strongly disagree"
+msgstr "Stimme überhaupt nicht zu"
+
+msgid "Disagree"
+msgstr "Stimme eher nicht zu"
+
+msgid "Neither agree nor disagree"
+msgstr "Weder noch"
+
+msgid "Agree"
+msgstr "Stimme eher zu"
+
+msgid "Strongly agree"
+msgstr "Stimme voll und ganz zu"
+
+msgid "Likert scale"
+msgstr "Likert-Skala"
+
+msgid "This option is separate from the scale."
+msgstr "Diese Option steht getrennt von der Skala."
+
+msgid "Please select one answer."
+msgstr "Bitte wählen Sie eine Antwort aus."
+
+#, javascript-format
+msgid "Scale point %(number)s"
+msgstr "Skalenpunkt %(number)s"
+
+msgid "Add \"No answer\" option"
+msgstr "Antwort „Keine Angabe“ anbieten"
+
+msgid "No answer"
+msgstr "Keine Angabe"
+
+msgid "Changing the answer type may delete existing answers to this question."
+msgstr "Das Ändern des Antworttyps kann bestehende Antworten zu dieser Frage löschen."
+
+msgid "Change answer type"
+msgstr "Antworttyp ändern"
+
+msgid "Agreement"
+msgstr "Zustimmung"
+
+msgid "Disagreement"
+msgstr "Ablehnung"
+
+msgid "Show details"
+msgstr "Details anzeigen"
+
+msgid "Scale point"
+msgstr "Skalenpunkt"
+
+msgid "Count"
+msgstr "Anzahl"
+
+msgid "Distribution of answers on the Likert scale"
+msgstr "Verteilung der Antworten auf der Likert-Skala"
+
+#, javascript-format
+msgid "%s people have answered."
+msgstr "%s Personen haben geantwortet."

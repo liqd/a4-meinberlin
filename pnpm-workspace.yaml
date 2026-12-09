@@ -1,12 +1,12 @@
 onlyBuiltDependencies:
-  - "adhocracy4@https://codeload.github.com/liqd/adhocracy4/tar.gz/9de42f9c392f9159ca739b34b74ae31b572fa07d"
+  - "adhocracy4@https://codeload.github.com/liqd/adhocracy4/tar.gz/4ffc777b3e0cd8dbca3c5ce129c7651c0ceaeea3"
   - dsgvo-video-embed
   - leaflet.markercluster
   - datepicker
   - "@parcel/watcher"
   - maplibre-gl
 overrides:
-  adhocracy4: 'https://codeload.github.com/liqd/adhocracy4/tar.gz/9de42f9c392f9159ca739b34b74ae31b572fa07d'
+  adhocracy4: 'https://codeload.github.com/liqd/adhocracy4/tar.gz/4ffc777b3e0cd8dbca3c5ce129c7651c0ceaeea3'
   brace-expansion@<2.0.0: '>=1.1.21 <2.0.0'
   colord: '>=2.9.4 <3.0.0'
   cross-spawn: '>=7.1.1 <8.0.0'

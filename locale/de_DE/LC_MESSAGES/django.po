@@ -6585,3 +6585,77 @@ msgstr ""
 "href=\"%(terms_of_use_url)s\" target=\"_blank\">Nutzungsbedingungen</a> und "
 "die <a href=\"%(privacy_policy)s\" target=\"_blank\"> Datenschutzerklärung</"
 "a> gelesen habe und akzeptiere."
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "With an account, you can follow this project and hear about updates."
+msgstr ""
+"Mit einem Konto können Sie diesem Projekt folgen und über Neuigkeiten "
+"informiert werden."
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Idea was submitted successfully"
+msgstr "Idee wurde erfolgreich eingereicht"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Comment was submitted successfully"
+msgstr "Kommentar wurde erfolgreich eingereicht"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Proposal was submitted successfully"
+msgstr "Vorschlag wurde erfolgreich eingereicht"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Topic was submitted successfully"
+msgstr "Thema wurde erfolgreich eingereicht"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Rating was submitted successfully"
+msgstr "Bewertung wurde erfolgreich eingereicht"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Vote was submitted successfully"
+msgstr "Stimme wurde erfolgreich eingereicht"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Like was submitted successfully"
+msgstr "Like wurde erfolgreich eingereicht"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Want to get notified about any updates in this project? Then"
+msgstr "Möchten Sie über Neuigkeiten aus diesem Projekt informiert werden?"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "follow the project"
+msgstr "Projekt folgen"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Register and follow project"
+msgstr "Registrieren und Projekt folgen"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Close notice"
+msgstr "Hinweis schließen"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "You now are following the project"
+msgstr "Sie folgen jetzt diesem Projekt."
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+#, python-format
+msgid ""
+"From now on, we'll keep you informed about all changes. Please make sure "
+"that email notifications are enabled in your <a "
+"href=\"%(notification_settings_url)s\">notification settings</a>."
+msgstr ""
+"Wir informieren Sie über Neuigkeiten aus dem Projekt. Sie können jederzeit "
+"Ihre <a "
+"href=\"%(notification_settings_url)s\">Benachrichtigungseinstellungen</a> "
+"anpassen oder Ihre gefolgten Projekte verwalten."
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Something went wrong. You are not following this project yet."
+msgstr "Etwas ist schiefgelaufen. Sie folgen dem Projekt noch nicht."
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/follow_suggestion.html
+msgid "Try again"
+msgstr "Erneut versuchen"

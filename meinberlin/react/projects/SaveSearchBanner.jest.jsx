@@ -278,6 +278,47 @@ describe('SaveSearchBanner', () => {
     expect(window.sessionStorage.getItem(PENDING_SAVE_KEY)).toBeNull()
   })
 
+  it('does not auto-save when the pending intent expires after mount', async () => {
+    mockSuccessfulSave()
+    const onSearchProfileCreate = jest.fn()
+    const now = Date.now()
+    const dateSpy = jest.spyOn(Date, 'now').mockReturnValue(now)
+    const searchA = { ...defaultProps.appliedFilters, search: 'abc' }
+    const searchB = { ...defaultProps.appliedFilters, search: 'def' }
+    setPendingSaveIntent(searchA, now)
+
+    const { rerender } = renderBanner({
+      isAuthenticated: true,
+      showSaveSearchBanner: false,
+      appliedFilters: searchB,
+      onSearchProfileCreate
+    })
+
+    await waitFor(() => {
+      expect(updateItem).not.toHaveBeenCalled()
+    })
+
+    dateSpy.mockReturnValue(now + 31 * 60 * 1000)
+
+    rerender(
+      <MemoryRouter initialEntries={['/']}>
+        <SaveSearchBanner
+          {...defaultProps}
+          isAuthenticated
+          showSaveSearchBanner={false}
+          appliedFilters={searchA}
+          onSearchProfileCreate={onSearchProfileCreate}
+        />
+      </MemoryRouter>
+    )
+
+    await waitFor(() => {
+      expect(updateItem).not.toHaveBeenCalled()
+    })
+    expect(onSearchProfileCreate).not.toHaveBeenCalled()
+    expect(window.sessionStorage.getItem(PENDING_SAVE_KEY)).not.toBeNull()
+  })
+
   it('does not auto-save from a save-search url without an intent', async () => {
     mockSuccessfulSave()
     const onSearchProfileCreate = jest.fn()

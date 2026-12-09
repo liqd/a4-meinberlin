@@ -382,3 +382,111 @@
 .image-upload-hidden-input {
     display: none;
 }
+
+.poll-management__likert {
+    .poll-likert {
+        margin-bottom: 0;
+    }
+
+    .poll-likert__scale {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .poll-likert__option {
+        display: flex;
+        flex: 1 1 0;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 6px 8px;
+        background: $white;
+        border: 1px solid $border-color;
+    }
+
+    .poll-likert__input {
+        position: relative;
+        flex: 0 0 20px;
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        background-color: transparent;
+        border: 1px solid $border-color;
+        border-radius: 50%;
+        appearance: none;
+
+        &:checked {
+            background-color: $secondary;
+            border-color: $secondary;
+
+            &:before {
+                content: "\f00c";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                color: $white;
+                font-family: "Font Awesome 6 Free", sans-serif;
+                font-size: 12px;
+                font-weight: 900;
+            }
+        }
+    }
+
+    .poll-likert__label {
+        flex: 1;
+        margin: 0;
+        line-height: 1.3;
+    }
+
+    .poll-likert__no-answer {
+        margin-top: 12px;
+    }
+
+    .poll-likert__divider {
+        margin-bottom: 6px;
+        border-top: 1px solid $border-color;
+    }
+
+    .poll-likert__hint {
+        margin-bottom: 6px;
+        color: $gray;
+        font-size: 0.875rem;
+    }
+
+    .poll-likert__option--no-answer {
+        flex: 0 1 auto;
+        width: auto;
+        max-width: 100%;
+    }
+}
+
+.poll-management__likert-preview {
+    margin-top: 1.5 * $spacer;
+    padding: $spacer;
+    background: $gray-lightest;
+    border: 1px dashed $border-color;
+}
+
+.poll-management__type-warning {
+    margin: 1.5 * $spacer 0;
+    padding: $spacer;
+    background: $gray-lightest;
+    border: 1px solid $border-color;
+
+    p {
+        margin-bottom: $spacer;
+    }
+}
+
+@media (width <= 37.5em) {
+    .poll-management__likert .poll-likert__scale {
+        flex-direction: column;
+    }
+
+    .poll-management__likert .poll-likert__option {
+        flex: none;
+        width: 100%;
+    }
+}

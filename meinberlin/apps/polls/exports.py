@@ -9,7 +9,7 @@ class PollCommentExportView(a4_poll_exports.PollCommentExportView):
         return self.module.project
 
 
-class PollExportView(a4_poll_exports.PollExportView):
+class PollExportView(a4_poll_exports.HumanReadablePollExportView):
 
     permission_required = "a4projects.change_project"
 

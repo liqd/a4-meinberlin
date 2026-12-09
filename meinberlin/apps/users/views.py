@@ -107,7 +107,9 @@ SIGNUP_WIZARD_NEXT_KEY = "next"
 SIGNUP_WIZARD_TIMESTAMP_KEY = "staged_at"
 SIGNUP_WIZARD_MAX_AGE = 30 * 60
 SIGNUP_WIZARD_DATA_FIELDS = tuple(
-    name for name, step in SIGNUP_STEP_FIELDS.items() if step < SIGNUP_LAST_STEP
+    name
+    for name, step in SIGNUP_STEP_FIELDS.items()
+    if step < SIGNUP_LAST_STEP and name not in ("password1", "password2")
 )
 
 
@@ -202,6 +204,7 @@ class CustomSignupView(HtmxAuthMixin, SignupView):
         list(get_messages(self.request))
         self.request.session.pop(SIGNUP_WIZARD_SESSION_KEY, None)
         if self._is_htmx():
+            self.request.session.pop("signup_email", None)
             context = self.get_context_data(form=form)
             context["email"] = email
             return render(self.request, "account/signup/_success.html", context)
@@ -218,11 +221,15 @@ class CustomSignupView(HtmxAuthMixin, SignupView):
             self._store_step_data(request, form.cleaned_data)
             if step == 1:
                 return self._render_wizard(request, 2, self._step_form(2))
-            return self._render_wizard(request, SIGNUP_LAST_STEP, self._complete_form())
+            complete_form = self._complete_form()
+            # Keep the passwords in the final form only, never in the session.
+            complete_form.initial["password1"] = form.cleaned_data["password1"]
+            complete_form.initial["password2"] = form.cleaned_data["password2"]
+            return self._render_wizard(request, SIGNUP_LAST_STEP, complete_form)
         return self._render_wizard(request, step, form)
 
     def _store_step_data(self, request, cleaned_data):
-        data = dict(request.session.get(SIGNUP_WIZARD_SESSION_KEY) or {})
+        data = dict(self._session_data(request))
         for name in SIGNUP_WIZARD_DATA_FIELDS:
             if name in cleaned_data:
                 value = cleaned_data[name]
@@ -238,7 +245,7 @@ class CustomSignupView(HtmxAuthMixin, SignupView):
     def _session_data(self, request):
         data = request.session.get(SIGNUP_WIZARD_SESSION_KEY) or {}
         staged_at = data.get(SIGNUP_WIZARD_TIMESTAMP_KEY)
-        if staged_at and time.time() - staged_at > SIGNUP_WIZARD_MAX_AGE:
+        if staged_at is not None and time.time() - staged_at > SIGNUP_WIZARD_MAX_AGE:
             request.session.pop(SIGNUP_WIZARD_SESSION_KEY, None)
             return {}
         return data
@@ -259,10 +266,7 @@ class CustomSignupView(HtmxAuthMixin, SignupView):
 
     def _complete_form(self):
         form = self.get_form_class()()
-        initial = dict(self._session_data(self.request))
-        for name in ("password1", "password2"):
-            initial.pop(name, None)
-        form.initial.update(initial)
+        form.initial.update(self._session_data(self.request))
         return form
 
     def _next_url(self, request):
@@ -296,7 +300,7 @@ class CustomEmailVerificationSentView(EmailVerificationSentView):
         context["enable_guest_users"] = getattr(
             settings, "A4_ENABLE_GUEST_USERS", False
         )
-        context["email"] = self.request.session.get("signup_email", "")
+        context["email"] = self.request.session.pop("signup_email", "")
         return context
 
 

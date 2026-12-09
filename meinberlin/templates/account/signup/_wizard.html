@@ -8,7 +8,7 @@
                hx-target="#signup-wizard"
                hx-swap="innerHTML">
                 <i class="fas fa-arrow-left" aria-hidden="true"></i>
-                <span>{% translate "Back" %}</span>
+                <span>{% translate "Back" context "registration" %}</span>
             </a>
         {% endif %}
 
@@ -38,6 +38,10 @@
           novalidate>
         {% csrf_token %}
         <input type="hidden" name="signup_step" value="{{ signup_step }}">
+        {% if signup_step == 3 %}
+            {{ step_form.password1.as_hidden }}
+            {{ step_form.password2.as_hidden }}
+        {% endif %}
         {% if redirect_field_value %}
             <input type="hidden" name="next" value="{{ redirect_field_value }}"/>
         {% endif %}

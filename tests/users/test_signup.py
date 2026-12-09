@@ -18,6 +18,7 @@ def test_signup_renders_first_step(client):
     step = block.select_one("[data-step]")
     assert step["data-step"] == "1"
     assert step.select_one(".step-wizard__segment.is-active")
+    assert not step.select_one(".signup-wizard__back")
 
     form = step.find("form")
     assert form is not None
@@ -47,6 +48,9 @@ def test_signup_wizard_moves_to_password_step(client):
     assert step.find(attrs={"name": "password1"})
     assert step.find(attrs={"name": "password2"})
     assert step.find(attrs={"data-password-criteria": True})
+    back = step.find("a", class_="signup-wizard__back")
+    assert back is not None
+    assert back["href"].endswith("?step=1")
 
 
 @pytest.mark.django_db
@@ -86,6 +90,76 @@ def test_signup_renders_password_criteria(client):
     assert 'data-criterion="length"' in content
     assert 'data-criterion="username"' in content
     assert 'data-criterion="categories"' in content
+
+
+@pytest.mark.django_db
+def test_signup_final_step_carries_staged_credentials(client):
+    client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "staged@example.com",
+            "username": "stageduser",
+        },
+    )
+    resp = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "2",
+            "password1": "Longenough1!",
+            "password2": "Longenough1!",
+        },
+    )
+    assert resp.status_code == 200
+
+    wizard_data = client.session["signup_wizard"]
+    assert "password1" not in wizard_data
+    assert "password2" not in wizard_data
+
+    soup = BeautifulSoup(resp.content, "html.parser")
+    step_three = soup.select_one('[data-step="3"]')
+    assert step_three.find("input", {"name": "password1", "type": "hidden"})
+    assert step_three.find("input", {"name": "password2", "type": "hidden"})
+
+    response = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "3",
+            "password1": "Longenough1!",
+            "password2": "Longenough1!",
+            "terms_of_use": "on",
+            "captcha": "testpass:0",
+        },
+    )
+
+    assert response.status_code == 302
+    user = User.objects.get()
+    assert user.email == "staged@example.com"
+    assert user.username == "stageduser"
+    assert user.check_password("Longenough1!")
+
+
+@pytest.mark.django_db
+def test_signup_pipeline_resets_expired_staged_data(client):
+    client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "expired@example.com",
+            "username": "expireduser",
+        },
+    )
+
+    session = client.session
+    wizard_data = session["signup_wizard"]
+    wizard_data["staged_at"] = 0
+    session["signup_wizard"] = wizard_data
+    session.save()
+
+    resp = client.get(reverse("account_signup") + "?step=2")
+    assert resp.status_code == 200
+    soup = BeautifulSoup(resp.content, "html.parser")
+    assert soup.select_one("#signup-wizard [data-step]")["data-step"] == "1"
 
 
 @pytest.mark.django_db

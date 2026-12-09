@@ -11,6 +11,7 @@
         display: flex;
         align-items: center;
         gap: 1.4375rem; // 23px
+        min-height: 1.625rem; // 26px
         margin-bottom: 1.4375rem;
     }
 
@@ -109,7 +110,8 @@
         flex: 0 0 12.3125rem; // 197px
         align-items: center;
         gap: 0.5rem;
-        padding: 0.25rem 0;
+        height: 1.625rem; // 26px
+        padding: 1px 0;
         color: $link-color;
         font-size: 1rem;
         line-height: 1.5;

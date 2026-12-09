@@ -4992,6 +4992,10 @@ msgstr ""
 msgid "Back"
 msgstr "Back"
 
+msgctxt "registration"
+msgid "Back"
+msgstr "Back"
+
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_confirm_delete.html:4
 msgid "Confirm Project Deletion"
 msgstr "Confirm Project Deletion"

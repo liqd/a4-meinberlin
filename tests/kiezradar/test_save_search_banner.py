@@ -23,9 +23,22 @@ def test_mark_sets_timestamp(apiclient, user):
     url = reverse("save-search-banner-mark-shown")
     response = apiclient.post(url, {}, format="json")
 
-    assert response.status_code == 204
+    assert response.status_code == 200
+    assert response.json() == {"claimed": True}
     user.refresh_from_db()
     assert user.last_save_search_banner_shown_at is not None
+
+
+@pytest.mark.django_db
+def test_mark_only_first_call_claims(apiclient, user):
+    apiclient.force_authenticate(user)
+
+    url = reverse("save-search-banner-mark-shown")
+    first_response = apiclient.post(url, {}, format="json")
+    second_response = apiclient.post(url, {}, format="json")
+
+    assert first_response.json() == {"claimed": True}
+    assert second_response.json() == {"claimed": False}
 
 
 @pytest.mark.django_db
@@ -38,7 +51,8 @@ def test_mark_does_not_extend_within_30_days(apiclient, user):
     url = reverse("save-search-banner-mark-shown")
     response = apiclient.post(url, {}, format="json")
 
-    assert response.status_code == 204
+    assert response.status_code == 200
+    assert response.json() == {"claimed": False}
     user.refresh_from_db()
     assert user.last_save_search_banner_shown_at == last_shown
 
@@ -53,7 +67,8 @@ def test_mark_updates_after_30_days(apiclient, user):
     url = reverse("save-search-banner-mark-shown")
     response = apiclient.post(url, {}, format="json")
 
-    assert response.status_code == 204
+    assert response.status_code == 200
+    assert response.json() == {"claimed": True}
     user.refresh_from_db()
     assert user.last_save_search_banner_shown_at > last_shown
 
@@ -68,7 +83,8 @@ def test_mark_skipped_when_user_has_search_profile(
     url = reverse("save-search-banner-mark-shown")
     response = apiclient.post(url, {}, format="json")
 
-    assert response.status_code == 204
+    assert response.status_code == 200
+    assert response.json() == {"claimed": False}
     user.refresh_from_db()
     assert user.last_save_search_banner_shown_at is None
 
@@ -81,6 +97,7 @@ def test_guest_user_is_not_marked(apiclient):
     url = reverse("save-search-banner-mark-shown")
     response = apiclient.post(url, {}, format="json")
 
-    assert response.status_code == 204
+    assert response.status_code == 200
+    assert response.json() == {"claimed": False}
     guest.refresh_from_db()
     assert guest.last_save_search_banner_shown_at is None

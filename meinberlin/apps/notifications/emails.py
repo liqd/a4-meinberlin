@@ -95,7 +95,16 @@ class NotifyModeratorsEmail(Email):
 
     def get_receivers(self):
         action = self.object
-        receivers = action.project.moderators.all()
+        project = action.project
+
+        # For group projects, moderation notifications only go to users who
+        # are both project moderators and members of the project's group.
+        # Projects without a group keep the existing moderator notifications.
+        if project.group_id:
+            receivers = project.moderators.filter(groups=project.group)
+        else:
+            receivers = project.moderators.all()
+
         receivers = _exclude_actor(receivers, action.actor)
         receivers = _exclude_notifications_disabled(receivers, "notify_moderator")
         return receivers

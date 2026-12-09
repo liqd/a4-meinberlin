@@ -21,6 +21,64 @@ START = Verbs.START.value
 
 
 @pytest.mark.django_db
+def test_notify_moderators_only_for_group_moderators(
+    idea_factory, user_factory, group_factory
+):
+    idea = idea_factory()
+    project = idea.project
+    group = group_factory()
+    project.group = group
+    project.save()
+
+    group_member = user_factory.create(groups=(group,))
+    group_member_initiator = user_factory.create(groups=(group,))
+    project.organisation.initiators.add(group_member_initiator)
+    actor = user_factory.create(groups=(group,))
+    other_group_member = user_factory.create(groups=(group_factory(),))
+    moderator = project.moderators.first()
+
+    initiator_moderator = user_factory()
+    project.organisation.initiators.add(initiator_moderator)
+    project.moderators.add(initiator_moderator)
+
+    group_moderator = user_factory.create(groups=(group,))
+    project.moderators.add(group_moderator)
+
+    action = Action.objects.create(
+        verb=Verbs.CREATE.value, obj=idea, project=project, actor=actor
+    )
+    email = notification_emails.NotifyModeratorsEmail()
+    email.object = action
+    receivers = set(email.get_receivers())
+
+    assert group_moderator in receivers
+    assert moderator not in receivers
+    assert initiator_moderator not in receivers
+    assert group_member not in receivers
+    assert group_member_initiator not in receivers
+    assert actor not in receivers
+    assert other_group_member not in receivers
+
+
+@pytest.mark.django_db
+def test_notify_moderators_for_project_without_group(idea_factory):
+    idea = idea_factory()
+    project = idea.project
+    project.group = None
+    project.save()
+    moderator = project.moderators.first()
+
+    action = Action.objects.create(
+        verb=Verbs.CREATE.value, obj=idea, project=project, actor=None
+    )
+    email = notification_emails.NotifyModeratorsEmail()
+    email.object = action
+    receivers = set(email.get_receivers())
+
+    assert moderator in receivers
+
+
+@pytest.mark.django_db
 def test_notify_initiators_on_bplan_created_uses_external_url(
     bplan_factory, user_factory
 ):

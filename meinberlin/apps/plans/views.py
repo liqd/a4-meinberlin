@@ -20,6 +20,7 @@ from adhocracy4.filters import views as filter_views
 from adhocracy4.filters import widgets as filter_widgets
 from adhocracy4.filters.filters import DefaultsFilterSet
 from adhocracy4.filters.filters import FreeTextFilter
+from adhocracy4.organisations.predicates import is_initiator
 from adhocracy4.projects.guest_users import is_guest_user
 from adhocracy4.projects.mixins import ProjectMixin
 from adhocracy4.projects.models import Topic
@@ -415,7 +416,12 @@ class PlansDropdownView(
             except (Organisation.DoesNotExist, ValueError):
                 pass
 
-        form.fields["plans"].queryset = selected_organisation.plan_set.all()
+        plans = selected_organisation.plan_set.all()
+        if not request.user.is_superuser and not is_initiator(
+            request.user, selected_organisation
+        ):
+            plans = plans.filter(group__in=request.user.groups.all())
+        form.fields["plans"].queryset = plans
 
         context = {"form": form}
         rendered = render_to_string(self.template_name, context, request=request)

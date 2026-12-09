@@ -137,4 +137,11 @@ urlpatterns = [
         views.ProjectCreateView.as_view(),
         name="project-create",
     ),
+    # Shadow the upstream unprotected redirect so direct access to a project
+    # outside the user's scope is denied before any redirect happens.
+    re_path(
+        r"^projects/(?P<project_slug>[-\w_]+)/$",
+        views.DashboardProjectUpdateView.as_view(),
+        name="project-edit",
+    ),
 ] + a4dashboard_urlpatterns

@@ -65,7 +65,17 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first
 `required-version` in `pyproject.toml`). Dependencies live in `pyproject.toml`
 and are locked in `uv.lock`. `make install` installs into `.venv`. Unset any
 inherited override first — `deactivate` if another environment is active and
-`unset UV_PROJECT_ENVIRONMENT`. Then:
+`unset UV_PROJECT_ENVIRONMENT`.
+
+Enable Corepack so `pnpm` matches the version pinned in `package.json` (on
+Node.js 25+, where Corepack is no longer bundled, run `npm install -g corepack`
+first):
+
+```
+corepack enable
+```
+
+Then:
 
 ```
 git clone https://github.com/liqd/a4-meinberlin.git

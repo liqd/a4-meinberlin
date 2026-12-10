@@ -244,3 +244,17 @@ def test_guest_convert_preserves_next_url(client):
     assert response.status_code == 200
     assert response.context["next"] == next_url
     assert 'name="next"' in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_guest_banner_links_to_guest_conversion(client, project_factory):
+    project = project_factory(access=Access.PUBLIC, is_draft=False)
+    guest = GuestUserCreator().create_guest_user()
+    client.force_login(guest)
+
+    response = client.get(reverse("project-detail", kwargs={"slug": project.slug}))
+
+    content = response.content.decode()
+    assert "data-follow-suggestion" in content
+    convert_url = reverse("guest_convert")
+    assert f'class="follow-suggestion__link" href="{convert_url}?' in content

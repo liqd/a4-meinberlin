@@ -35,6 +35,9 @@ def follow_suggestion(context, project):
 
     return {
         "render": True,
+        # Inclusion tags don't receive context processors, so pass the request
+        # explicitly for `request.user.is_authenticated` in the template.
+        "request": request,
         "project": project,
         "guest": guest,
         "confirmation_auth": confirmation_auth,

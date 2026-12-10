@@ -112,7 +112,6 @@ install:
 clean:
 	@case "$(CHECKOUT_DIR)" in /*) ;; *) echo "Invalid checkout path: $(CHECKOUT_DIR)" >&2; exit 1 ;; esac
 	@case "$(ENV_DIR)" in /*) ;; *) echo "Invalid environment path: $(ENV_DIR)" >&2; exit 1 ;; esac
-	if [ -f pnpm-lock.yaml ]; then rm pnpm-lock.yaml; fi
 	if [ -d node_modules ]; then rm -rf node_modules; fi
 	@for env_dir in "$(ENV_DIR)" "$(DEFAULT_ENV_DIR)" "$(LEGACY_ENV_DIR)"; do \
 		[ -d "$$env_dir" ] || continue; \

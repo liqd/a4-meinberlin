@@ -171,4 +171,4 @@ def get_search_profiles_for_obj(obj: Project | Plan) -> QuerySet[SearchProfile]:
     else:
         filters = get_search_profile_filters_for_project(obj)
 
-    return qs.filter(filters & get_common_filters(obj))
+    return qs.filter(filters & get_common_filters(obj) & Q(notification=True))

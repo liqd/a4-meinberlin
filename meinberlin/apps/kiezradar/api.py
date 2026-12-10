@@ -10,6 +10,7 @@ from .models import KiezRadar
 from .models import SearchProfile
 from .serializers import KiezRadarSerializer
 from .serializers import SearchProfileSerializer
+from .services import delete_kiez_notifications
 
 
 class KiezRadarViewSet(viewsets.ModelViewSet):
@@ -51,6 +52,19 @@ class KiezRadarViewSet(viewsets.ModelViewSet):
 
     def get_permission_object(self):
         return None
+
+    @transaction.atomic
+    def perform_update(self, serializer):
+        from django.contrib.auth import get_user_model
+
+        User = get_user_model()
+        User.objects.select_for_update().get(id=self.request.user.id)
+        serializer.save()
+
+    @transaction.atomic
+    def perform_destroy(self, instance):
+        delete_kiez_notifications(instance)
+        instance.delete()
 
     def get_queryset(self):
         if self.request.user.is_authenticated:

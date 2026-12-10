@@ -155,6 +155,36 @@
   }
 }
 
+.kiezradar__notifications {
+  margin-bottom: 1rem;
+  margin-top: 0;
+}
+
+.kiezradar__form-button .button {
+  width: 100%;
+
+  @media screen and (min-width: $breakpoint-palm) {
+    width: auto;
+  }
+}
+
+.kiezradar__notifications-toggle .toggle-switch__label,
+.kiezradar-list__notifications-toggle .toggle-switch__label {
+  font-weight: bold;
+}
+
+.kiezradar-list__notifications {
+  margin-bottom: 1rem;
+
+  @media screen and (min-width: $breakpoint-palm) {
+    margin-bottom: 0;
+  }
+}
+
+.kiezradar-list__email-hint {
+  margin-bottom: 1rem;
+}
+
 .kiezradar__map {
   margin-bottom: 2.5rem;
   position: relative;

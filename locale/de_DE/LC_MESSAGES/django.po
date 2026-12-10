@@ -6631,6 +6631,8 @@ msgid "Consent"
 msgstr "Einwilligungen"
 
 #: meinberlin/templates/account/signup.html:106
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html
 msgid "Next"
 msgstr "Weiter"
 
@@ -6737,11 +6739,6 @@ msgstr "Schritt"
 #: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html
 msgid "of"
 msgstr "von"
-
-#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html
-#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html
-msgid "Next"
-msgstr "Weiter"
 
 #: adhocracy4/images/templates/a4images/uppy_image_upload_field.html
 msgid "Drop files here or"

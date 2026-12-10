@@ -155,12 +155,6 @@
     padding-left: 76px;
 }
 
-// The shared upload widget still renders its "uploaded once you save" hint.
-// The compact row already shows the design's help text, so hide the duplicate.
-.step-wizard .uppy-image-upload-field .formgroup__help {
-    display: none;
-}
-
 .step-wizard__actions {
     margin-top: 0;
 }

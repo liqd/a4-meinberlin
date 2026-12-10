@@ -54,6 +54,7 @@ def test_user_can_create_mapidea_during_active_phase(
         response = client.post(url, mapidea)
         assert response.status_code == 302
         assert redirect_target(response) == "mapidea-detail"
+        assert response.url.endswith("?created=1")
         count = models.MapIdea.objects.all().count()
         assert count == 1
 
@@ -184,3 +185,4 @@ def test_validation_error_has_no_global_alert(
         assert response.status_code == 200
         html = response.content.decode()
         assert "Error during validation" not in html
+        assert "Bitte verorten Sie Ihren Vorschlag auf der Karte." in html

@@ -328,6 +328,10 @@ local-a4:
 .PHONY: bump-a4
 bump-a4:
 	uv lock --upgrade-package adhocracy4
+	@A4_SHA=$$(grep -oE 'liqd/adhocracy4\.git[^#"]*#[0-9a-f]{40}' uv.lock | head -n1 | sed -E 's/.*#([0-9a-f]{40})$$/\1/'); \
+	if [ -z "$$A4_SHA" ]; then echo "Could not resolve adhocracy4 commit from uv.lock" >&2; exit 1; fi; \
+	$(SED) -i -E "s#(adhocracy4@https://codeload\.github\.com/liqd/adhocracy4/tar\.gz/)[0-9a-f]{40}#\1$$A4_SHA#" pnpm-workspace.yaml; \
+	grep -q "tar\.gz/$$A4_SHA" pnpm-workspace.yaml || { echo "Failed to approve adhocracy4 build for $$A4_SHA in pnpm-workspace.yaml" >&2; exit 1; }
 	pnpm update adhocracy4
 	./scripts/a4-check.sh
 

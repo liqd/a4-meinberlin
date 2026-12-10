@@ -102,8 +102,8 @@ help:
 
 .PHONY: install
 install:
-	npm install --no-save
-	npm run build
+	pnpm install
+	pnpm run build
 	uv sync
 	"$(ENV_BIN)/python" manage.py migrate
 	mkdir -p $(MEDIA_ROOT)
@@ -112,7 +112,6 @@ install:
 clean:
 	@case "$(CHECKOUT_DIR)" in /*) ;; *) echo "Invalid checkout path: $(CHECKOUT_DIR)" >&2; exit 1 ;; esac
 	@case "$(ENV_DIR)" in /*) ;; *) echo "Invalid environment path: $(ENV_DIR)" >&2; exit 1 ;; esac
-	if [ -f package-lock.json ]; then rm package-lock.json; fi
 	if [ -d node_modules ]; then rm -rf node_modules; fi
 	@for env_dir in "$(ENV_DIR)" "$(DEFAULT_ENV_DIR)" "$(LEGACY_ENV_DIR)"; do \
 		[ -d "$$env_dir" ] || continue; \
@@ -168,7 +167,7 @@ server:
 .PHONY: watch
 watch:
 	trap 'kill %1' KILL; \
-	npm run watch & \
+	pnpm run watch & \
 	"$(ENV_BIN)/python" manage.py runserver $(WATCH_ADDRESS)
 
 .PHONY: run
@@ -184,7 +183,7 @@ run:
 		PORT="$$("$(ENV_BIN)/python" scripts/free_port.py "$$HOST" "$$PORT")"; \
 	fi; \
 	echo "Serving on http://$$HOST:$$PORT"; \
-	npm run build && \
+	pnpm run build && \
 	"$(ENV_BIN)/granian" --interface wsgi --host "$$HOST" --port "$$PORT" meinberlin.config.wsgi:application
 
 .PHONY: background
@@ -194,7 +193,7 @@ background:
 .PHONY: test
 test:
 	"$(ENV_BIN)/py.test" --reuse-db
-	npm run testNoCov
+	pnpm run testNoCov
 
 .PHONY: pytest
 pytest:
@@ -211,19 +210,19 @@ pytest-clean:
 
 .PHONY: jstest
 jstest:
-	npm run test
+	pnpm run test
 
 .PHONY: jstest-nocov
 jstest-nocov:
-	npm run testNoCov
+	pnpm run testNoCov
 
 .PHONY: jstest-debug
 jstest-debug:
-	npm run testDebug
+	pnpm run testDebug
 
 .PHONY: jstest-updateSnapshots
 jstest-updateSnapshots:
-	npm run updateSnapshots
+	pnpm run updateSnapshots
 
 .PHONY: coverage
 coverage:
@@ -234,21 +233,21 @@ lint:
 	EXIT_STATUS=0; \
 	"$(ENV_BIN)/isort" --diff -c $(SOURCE_DIRS) ||  EXIT_STATUS=$$?; \
 	"$(ENV_BIN)/flake8" $(SOURCE_DIRS) --exclude migrations,settings ||  EXIT_STATUS=$$?; \
-	npm run lint ||  EXIT_STATUS=$$?; \
+	pnpm run lint ||  EXIT_STATUS=$$?; \
 	"$(ENV_BIN)/python" manage.py makemigrations --dry-run --check --noinput || EXIT_STATUS=$$?; \
 	exit $${EXIT_STATUS}
 
 .PHONY: lint-quick
 lint-quick:
 	EXIT_STATUS=0; \
-	npm run lint-staged ||  EXIT_STATUS=$$?; \
+	pnpm run lint-staged ||  EXIT_STATUS=$$?; \
 	"$(ENV_BIN)/python" manage.py makemigrations --dry-run --check --noinput || EXIT_STATUS=$$?; \
 	exit $${EXIT_STATUS}
 
 .PHONY: lint-js-fix
 lint-js-fix:
 	EXIT_STATUS=0; \
-	npm run lint-fix || EXIT_STATUS=$$?; \
+	pnpm run lint-fix || EXIT_STATUS=$$?; \
 	exit $${EXIT_STATUS}
 
 # Use with caution, the automatic fixing might produce bad results
@@ -290,8 +289,8 @@ mo:
 .PHONY: release
 release: export DJANGO_SETTINGS_MODULE ?= meinberlin.config.settings.build
 release:
-	npm install
-	npm run build:prod
+	pnpm install
+	pnpm run build:prod
 	uv sync --locked --no-default-groups --extra prod
 	"$(ENV_BIN)/python" manage.py compilemessages -v0
 	"$(ENV_BIN)/python" manage.py collectstatic --noinput -v0
@@ -322,19 +321,23 @@ local-a4:
 	if [ -d "../adhocracy4" ]; then \
 		uv pip install --python "$(ENV_BIN)/python" --reinstall ../adhocracy4; \
 		"$(ENV_BIN)/python" manage.py migrate; \
-		npm link ../adhocracy4; \
+		pnpm link ../adhocracy4; \
 	fi
 
 .PHONY: bump-a4
 bump-a4:
 	uv lock --upgrade-package adhocracy4
-	npm update adhocracy4
+	@A4_SHA=$$(grep -oE 'liqd/adhocracy4\.git[^#"]*#[0-9a-f]{40}' uv.lock | head -n1 | sed -E 's/.*#([0-9a-f]{40})$$/\1/'); \
+	if [ -z "$$A4_SHA" ]; then echo "Could not resolve adhocracy4 commit from uv.lock" >&2; exit 1; fi; \
+	$(SED) -i -E "s#(adhocracy4@https://codeload\.github\.com/liqd/adhocracy4/tar\.gz/)[0-9a-f]{40}#\1$$A4_SHA#" pnpm-workspace.yaml; \
+	grep -q "tar\.gz/$$A4_SHA" pnpm-workspace.yaml || { echo "Failed to approve adhocracy4 build for $$A4_SHA in pnpm-workspace.yaml" >&2; exit 1; }
+	pnpm update adhocracy4
 	./scripts/a4-check.sh
 
 .PHONY: local-dsgvo
 local-dsgvo:
 	if [ -d "../dsgvo-video-embed" ]; then \
-		npm link ../dsgvo-video-embed; \
+		pnpm link ../dsgvo-video-embed; \
 	fi
 
 .PHONY: celery-worker-start

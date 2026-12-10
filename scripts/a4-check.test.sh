@@ -14,7 +14,7 @@ SHA_A="98ed5cece944d9bbbfa37e232e72a172508a19c4"
 SHA_B="c576719daff919ba3841b4456f47d47576d7cec4"
 
 UV_LOCK="$WORK/uv.lock"
-PACKAGE_LOCK="$WORK/package-lock.json"
+PACKAGE_LOCK="$WORK/pnpm-lock.yaml"
 
 failures=0
 
@@ -34,16 +34,14 @@ EOF
 
 write_package_lock() {
   cat > "$PACKAGE_LOCK" <<EOF
-{
-  "name": "meinberlin",
-  "lockfileVersion": 3,
-  "packages": {
-    "node_modules/adhocracy4": {
-      "resolved": "git+ssh://git@github.com/liqd/adhocracy4.git#$1",
-      "license": "AGPL-3.0-only"
-    }
-  }
-}
+lockfileVersion: '9.0'
+
+importers:
+  .:
+    dependencies:
+      adhocracy4:
+        specifier: github:liqd/adhocracy4#main
+        version: https://codeload.github.com/liqd/adhocracy4/tar.gz/$1
 EOF
 }
 
@@ -96,25 +94,32 @@ printf 'version = 1\n' > "$UV_LOCK"
 write_package_lock "$SHA_A"
 assert "missing adhocracy4 in uv.lock fails" fail "Could not find the adhocracy4 commit in"
 
-# --- negative: cannot parse package-lock.json ------------------------------
+# --- negative: cannot parse pnpm-lock.yaml --------------------------------
 
 write_uv_lock "$SHA_A"
-printf '{ "name": "meinberlin", "packages": {} }\n' > "$PACKAGE_LOCK"
-assert "missing adhocracy4 in package-lock.json fails" fail "Could not find the adhocracy4 commit in"
+printf "lockfileVersion: '9.0'\n" > "$PACKAGE_LOCK"
+assert "missing adhocracy4 in pnpm-lock.yaml fails" fail "Could not find the adhocracy4 commit in"
 
-# package-lock using a non-git resolved form (e.g. tarball) must not parse
+# pnpm-lock using a non-tarball resolved form (e.g. git+ssh) must not parse
 write_uv_lock "$SHA_A"
 cat > "$PACKAGE_LOCK" <<EOF
-{ "packages": { "node_modules/adhocracy4": { "resolved": "https://codeload.github.com/liqd/adhocracy4/tar.gz/$SHA_A" } } }
+lockfileVersion: '9.0'
+
+importers:
+  .:
+    dependencies:
+      adhocracy4:
+        specifier: github:liqd/adhocracy4#main
+        version: git+ssh://git@github.com/liqd/adhocracy4.git#$SHA_A
 EOF
-assert "non-git package-lock resolved form fails" fail "Could not find the adhocracy4 commit in"
+assert "non-tarball pnpm-lock resolved form fails" fail "Could not find the adhocracy4 commit in"
 
 # --- real repository -------------------------------------------------------
 
-if UV_LOCK_FILE="$REPO_ROOT/uv.lock" PACKAGE_LOCK_FILE="$REPO_ROOT/package-lock.json" "$A4_CHECK" >/dev/null 2>&1; then
-  echo "PASS: repository uv.lock and package-lock.json match"
+if UV_LOCK_FILE="$REPO_ROOT/uv.lock" PACKAGE_LOCK_FILE="$REPO_ROOT/pnpm-lock.yaml" "$A4_CHECK" >/dev/null 2>&1; then
+  echo "PASS: repository uv.lock and pnpm-lock.yaml match"
 else
-  echo "FAIL: repository uv.lock and package-lock.json do not match"
+  echo "FAIL: repository uv.lock and pnpm-lock.yaml do not match"
   failures=$((failures + 1))
 fi
 

@@ -1,11 +1,11 @@
 #!/bin/bash
 
 # Ensure the adhocracy4 commit locked for Python (uv.lock) and JavaScript
-# (package-lock.json) is the same, so backend and frontend come from one a4 commit.
+# (pnpm-lock.yaml) is the same, so backend and frontend come from one a4 commit.
 set -euo pipefail
 
 UV_LOCK_FILE="${UV_LOCK_FILE:-uv.lock}"
-PACKAGE_LOCK_FILE="${PACKAGE_LOCK_FILE:-package-lock.json}"
+PACKAGE_LOCK_FILE="${PACKAGE_LOCK_FILE:-pnpm-lock.yaml}"
 
 PACKAGE_NAME="adhocracy4"
 
@@ -24,19 +24,19 @@ if [[ -z "$UV_HASH" ]]; then
   fail "Could not find the $PACKAGE_NAME commit in $UV_LOCK_FILE."
 fi
 
-# adhocracy4 commit locked for JavaScript in package-lock.json:
-# "resolved": "git+ssh://git@github.com/liqd/adhocracy4.git#<sha>"
-NPM_HASH=$(grep -oE 'git\+ssh://git@github\.com/liqd/adhocracy4\.git#[0-9a-f]{40}' "$PACKAGE_LOCK_FILE" | head -n1 | sed -E 's/.*#([0-9a-f]{40})$/\1/' || true)
+# adhocracy4 commit locked for JavaScript in pnpm-lock.yaml:
+# https://codeload.github.com/liqd/adhocracy4/tar.gz/<sha>
+JS_HASH=$(grep -oE 'codeload\.github\.com/liqd/adhocracy4/tar\.gz/[0-9a-f]{40}' "$PACKAGE_LOCK_FILE" | head -n1 | sed -E 's#.*/tar\.gz/([0-9a-f]{40})$#\1#' || true)
 
-if [[ -z "$NPM_HASH" ]]; then
+if [[ -z "$JS_HASH" ]]; then
   fail "Could not find the $PACKAGE_NAME commit in $PACKAGE_LOCK_FILE."
 fi
 
 # Check if the hashes match
-if [[ "$UV_HASH" != "$NPM_HASH" ]]; then
+if [[ "$UV_HASH" != "$JS_HASH" ]]; then
   echo "$PACKAGE_NAME commit mismatch:" >&2
   echo "  $UV_LOCK_FILE: $UV_HASH" >&2
-  echo "  $PACKAGE_LOCK_FILE: $NPM_HASH" >&2
+  echo "  $PACKAGE_LOCK_FILE: $JS_HASH" >&2
   echo "Run 'make bump-a4' to update both." >&2
   exit 1
 fi

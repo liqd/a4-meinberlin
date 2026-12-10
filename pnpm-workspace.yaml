@@ -1,0 +1,7 @@
+onlyBuiltDependencies:
+  - "adhocracy4@https://codeload.github.com/liqd/adhocracy4/tar.gz/b4ec87e97b07f0df407fe6906097a8d1aa1bff12"
+  - dsgvo-video-embed
+  - leaflet.markercluster
+  - datepicker
+  - "@parcel/watcher"
+  - maplibre-gl

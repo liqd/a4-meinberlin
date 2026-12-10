@@ -46,7 +46,8 @@
     "import/core-modules": [ django ],
     "import/resolver": {
       "node": {
-        "extensions": [".js", ".jsx"]
+        "extensions": [".js", ".jsx"],
+        "preserveSymlinks": false
       }
     }
   }

@@ -293,12 +293,12 @@ module.exports = {
         // adhocracy4 ships as "type": "module" but still uses CommonJS in
         // several files; treat them as javascript/auto so both work.
         test: /\.jsx?$/,
-        include: /node_modules[\\/]adhocracy4[\\/]/,
+        include: /node_modules[\\/](?:\.pnpm[\\/][^\\/]+[\\/]node_modules[\\/])?adhocracy4[\\/]/,
         type: 'javascript/auto'
       },
       {
         test: /\.jsx?$/,
-        exclude: /node_modules\/(?!(adhocracy4)\/).*/, // exclude most dependencies
+        exclude: /node_modules\/(?!(\.pnpm\/[^/]+\/node_modules\/adhocracy4|adhocracy4)\/).*/, // exclude most dependencies
         // The repository and the adhocracy4 package are "type": "module".
         // Their sources are transpiled to CommonJS by babel (plugin below),
         // so let webpack parse them as CommonJS instead of strict ESM.
@@ -375,11 +375,7 @@ module.exports = {
       // wrapper that does this (and still re-exports everything).
       'maplibre-gl$': path.resolve('./meinberlin/assets/js/maplibre-gl.js')
     },
-    // when using `npm link`, dependencies are resolved against the linked
-    // folder by default. This may result in dependencies being included twice.
-    // Setting `resolve.root` forces webpack to resolve all dependencies
-    // against the local directory.
-    modules: [path.resolve('./node_modules')]
+    modules: [path.resolve('./node_modules'), 'node_modules']
   },
   plugins: [
     new webpack.ProvidePlugin({

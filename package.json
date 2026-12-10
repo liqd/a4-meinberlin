@@ -2,6 +2,7 @@
   "name": "a4-meinberlin",
   "version": "2.1.0",
   "license": "AGPL-3.0+",
+  "packageManager": "pnpm@10.34.5",
   "description": "Frontend for meinBerlin",
   "author": {
     "name": "Liquid Democracy e.V.",
@@ -20,6 +21,7 @@
     "@maplibre/maplibre-gl-leaflet": "0.1.4",
     "@react-leaflet/core": "^2.1.0",
     "@turf/turf": "^6.5.0",
+    "@babel/runtime": "7.29.7",
     "@uppy/compressor": "^3.1.0",
     "@uppy/core": "^5.2.0",
     "@uppy/dashboard": "^5.1.1",
@@ -94,6 +96,7 @@
     "stylelint": "16.12.0",
     "stylelint-config-standard-scss": "14.0.0",
     "stylelint-declaration-strict-value": "1.10.7",
+    "terser-webpack-plugin": "5.6.1",
     "webpack": "5.104.1",
     "webpack-cli": "5.1.4",
     "webpack-merge": "6.0.1",

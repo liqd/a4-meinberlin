@@ -106,6 +106,27 @@ def test_dashboard_paginates_projects(client, user, project_factory, module_fact
     assert len(response_last_page.context["moderated_projects"]) == 1
 
 
+@pytest.mark.django_db
+def test_dashboard_pagination_preserves_query_and_sort(
+    client, user, project_factory, module_factory
+):
+    for index in range(11):
+        project = project_factory(moderators=[user], name=f"Project {index}")
+        module_factory(project=project)
+    client.login(username=user.email, password="password")
+
+    response = client.get(
+        reverse("a4moderation:dashboard"),
+        {"q": "Project", "sort": "name"},
+    )
+
+    assert response.status_code == 200
+    html = response.content.decode()
+    assert "page=2" in html
+    assert "q=Project" in html
+    assert "sort=name" in html
+
+
 def test_design_page_range():
     paginator = Paginator(range(198), 1)
     ellipsis = paginator.ELLIPSIS

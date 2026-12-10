@@ -410,6 +410,13 @@ a.moderation-card__action,
     margin-top: 1.5rem;
 }
 
+.moderation-feedback-dialog {
+    max-width: 40rem;
+    width: 100%;
+    padding: 1rem;
+    border: 0;
+}
+
 .moderation-image-dialog {
     max-width: 90vw;
     max-height: 90vh;

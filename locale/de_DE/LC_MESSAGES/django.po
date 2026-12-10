@@ -6650,6 +6650,13 @@ msgid "Please accept the terms of use and privacy policy to continue."
 msgstr "Bitte akzeptieren Sie die Nutzungsbedingungen und die Datenschutzerklärung, um fortzufahren."
 
 #: meinberlin/apps/kiezradar/models.py
+msgid "The Kiez this search profile belongs to, if any."
+msgstr "Der Kiez, zu dem diese gespeicherte Suche gehört, falls zutreffend."
+
+#: meinberlin/apps/kiezradar/models.py
 msgid ""
-"The Kiez this search profile was automatically created for, if any."
-msgstr "Der Kiez, für den diese gespeicherte Suche automatisch erstellt wurde, falls zutreffend."
+"Whether this search profile was created automatically by the Kiez "
+"notifications toggle."
+msgstr ""
+"Ob diese gespeicherte Suche automatisch durch den Kiez-Benachrichtigungs-"
+"Toggle erstellt wurde."

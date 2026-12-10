@@ -21,7 +21,7 @@ CONTROL_CHARACTERS = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 def display_name(event):
     """Return the title of the event."""
-    return event.name or event.module.name or ""
+    return event.name or event.module.name or gettext("Event")
 
 
 def escape_text(value):
@@ -147,4 +147,4 @@ def build_event_ical(event, event_url):
 def ical_filename(event):
     """Return a readable file name based on the event title."""
     name = slugify(display_name(event), allow_unicode=True)
-    return f"{name or slugify(gettext('Event'))}.ics"
+    return f"{name or 'event'}.ics"

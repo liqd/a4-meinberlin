@@ -4032,6 +4032,7 @@ msgstr ""
 "Information event or 3rd public workshop."
 
 #: meinberlin/apps/offlineevents/models.py:18
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:36
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_event.html:29
 msgid "Event type"
 msgstr "Event type"
@@ -4964,11 +4965,11 @@ msgstr "Calendar file (.ics)"
 msgid "%(date)s Uhr"
 msgstr "%(date)s"
 
-#: meinberlin/apps/offlineevents/ical.py:139
+#: meinberlin/apps/offlineevents/ical.py:24
 msgid "Event"
 msgstr "Event"
 
-#: meinberlin/apps/offlineevents/views.py:85
+#: meinberlin/apps/offlineevents/views.py:88
 msgid "The calendar file could not be created. Please try again."
 msgstr "The calendar file could not be created. Please try again."
 
@@ -5029,7 +5030,7 @@ msgstr "Are you sure you want to delete the project?"
 msgid "Event Description"
 msgstr "Event Description"
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:42
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:41
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_event.html:35
 msgid "Date and time"
 msgstr "Date and time"

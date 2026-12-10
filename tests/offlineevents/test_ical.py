@@ -39,6 +39,7 @@ def test_ical_view_returns_calendar_file(client, event):
 
     assert response.status_code == 200
     assert response["Content-Type"] == "text/calendar; charset=utf-8"
+    assert "no-cache" in response["Cache-Control"]
     assert response["Content-Disposition"] == content_disposition_header(
         True, "öffentliche-werkstatt.ics"
     )
@@ -192,6 +193,17 @@ def test_ical_summary_falls_back_to_module_name(event):
     content = ical.build_event_ical(event, "http://testserver/event/")
 
     assert "SUMMARY:Werkstatt Gemeinschaftsgarten" in content
+
+
+@pytest.mark.django_db
+def test_ical_summary_falls_back_to_default_title(event):
+    event.name = ""
+    event.module.name = ""
+    event.event_date = datetime(2024, 7, 1, 18, 0, tzinfo=BERLIN)
+
+    content = ical.build_event_ical(event, "http://testserver/event/")
+
+    assert f"SUMMARY:{gettext('Event')}" in content
 
 
 @pytest.mark.django_db

@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
     })
 
     root.addEventListener('focusout', function (event) {
-      if (!root.contains(event.relatedTarget)) {
+      if (event.relatedTarget && !root.contains(event.relatedTarget)) {
         close()
       }
     })

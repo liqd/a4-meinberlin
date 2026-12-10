@@ -12,6 +12,7 @@ function buildForm () {
            data-min-length="10"
            data-met-text="Met"
            data-unmet-text="Not met"
+           data-invalid-message="Requirements missing"
            hidden>
         <ul>
           <li data-criterion="length"><span class="password-criteria__status"></span></li>
@@ -138,6 +139,21 @@ describe('password criteria widget', () => {
 
     type(username, 'someoneelse')
     expect(submit.disabled).toBe(false)
+  })
+
+  it('uses custom validity instead of disabling the shared step wizard button', () => {
+    const { password, username, criteria, submit } = buildForm()
+    password.closest('form').setAttribute('data-step-wizard', '')
+    init(document)
+
+    expect(submit.disabled).toBe(false)
+    expect(password.validationMessage).toBe('Requirements missing')
+
+    type(username, 'otheruser')
+    type(password, 'Longenough1!')
+
+    expect(criteria.classList.contains('is-valid')).toBe(true)
+    expect(password.validationMessage).toBe('')
   })
 
   it('does not initialize the same container twice', () => {

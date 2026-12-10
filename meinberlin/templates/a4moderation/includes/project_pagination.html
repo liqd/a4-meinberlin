@@ -16,7 +16,7 @@
                     </span>
                 {% endif %}
             </li>
-            {% get_proper_elided_page_range page_obj.paginator page_obj.number as paginated_page_range %}
+            {% get_design_page_range page_obj.paginator page_obj.number as paginated_page_range %}
             {% for page_number in paginated_page_range %}
                 {% if page_number >= 0 %}
                     <li>

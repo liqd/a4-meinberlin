@@ -1,8 +1,10 @@
 import pytest
 from django.contrib.contenttypes.models import ContentType
+from django.core.paginator import Paginator
 from django.urls import reverse
 
 from adhocracy4.reports.models import Report
+from meinberlin.apps.contrib.templatetags.contrib_tags import get_design_page_range
 from meinberlin.test.factories.ideas import IdeaFactory
 
 
@@ -102,6 +104,40 @@ def test_dashboard_paginates_projects(client, user, project_factory, module_fact
     response_last_page = client.get(reverse("a4moderation:dashboard"), {"page": 2})
 
     assert len(response_last_page.context["moderated_projects"]) == 1
+
+
+def test_design_page_range():
+    paginator = Paginator(range(198), 1)
+    ellipsis = paginator.ELLIPSIS
+
+    assert get_design_page_range(paginator, 1) == [1, 2, 3, 4, 5, ellipsis, 198]
+    assert get_design_page_range(paginator, 5) == [
+        1,
+        ellipsis,
+        4,
+        5,
+        6,
+        ellipsis,
+        198,
+    ]
+    assert get_design_page_range(paginator, 100) == [
+        1,
+        ellipsis,
+        99,
+        100,
+        101,
+        ellipsis,
+        198,
+    ]
+    assert get_design_page_range(paginator, 198) == [
+        1,
+        ellipsis,
+        194,
+        195,
+        196,
+        197,
+        198,
+    ]
 
 
 @pytest.mark.django_db

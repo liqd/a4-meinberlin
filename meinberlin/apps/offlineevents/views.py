@@ -59,7 +59,6 @@ class OfflineEventIcalView(rules_mixins.PermissionRequiredMixin, generic.DetailV
     """Download an offline event as an iCalendar (.ics) file."""
 
     model = models.OfflineEventItem
-    permission_required = "a4projects.view_project"
 
     @cached_property
     def event(self):
@@ -70,6 +69,13 @@ class OfflineEventIcalView(rules_mixins.PermissionRequiredMixin, generic.DetailV
 
     def get_permission_object(self):
         return self.event.module.project
+
+    def get_permission_required(self):
+        # Draft modules are not public yet, so only project editors may
+        # download their event.
+        if self.event.module.is_draft:
+            return ["a4projects.change_project"]
+        return ["a4projects.view_project"]
 
     def get(self, request, *args, **kwargs):
         event = self.event

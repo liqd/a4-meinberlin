@@ -136,6 +136,28 @@ def test_ical_view_requires_permission(client, event):
 
 
 @pytest.mark.django_db
+def test_ical_view_draft_module_is_not_public(client, event):
+    event.module.is_draft = True
+    event.module.save()
+
+    response = client.get(get_event_url(event))
+
+    assert response.status_code == 302
+
+
+@pytest.mark.django_db
+def test_ical_view_draft_module_for_initiator(client, event):
+    event.module.is_draft = True
+    event.module.save()
+    initiator = event.module.project.organisation.initiators.first()
+    client.login(username=initiator.email, password="password")
+
+    response = client.get(get_event_url(event))
+
+    assert response.status_code == 200
+
+
+@pytest.mark.django_db
 def test_ical_escapes_special_characters(event):
     event.name = "Werkstatt, Ideen; Café"
     event.description = "<p>Geheime Beschreibung</p>"

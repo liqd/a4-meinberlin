@@ -3,27 +3,44 @@
    newsletter to all followers of a project */
 
 const $ = require('jquery')
-$(function () {
-  const $idReceivers0 = $('#id_receivers_0')
-  const $idReceivers1 = $('#id_receivers_1')
-  const $idReceivers2 = $('#id_receivers_2')
-  const $projectSelect = $('#selection-project')
-  const $organisationSelect = $('#selection-organisation')
 
-  showField()
-  $('#receiver-selection').on('change', showField)
+const PROJECT_RECEIVERS = '2'
+const ORGANISATION_RECEIVERS = '1'
+const INITIATOR_RECEIVERS = '3'
+
+$(function () {
+  const $receiverSelection = $('#receiver-selection')
+  const $projectSelection = $('#selection-project')
+  const $organisationSelection = $('#selection-organisation')
+
+  if (!$receiverSelection.length) return
+
+  function selectedReceivers () {
+    const $checked = $receiverSelection.find('input[type="radio"]:checked')
+    return $checked.length ? String($checked.val()) : ''
+  }
 
   function hideSelection () {
-    $organisationSelect.hide()
-    $projectSelect.hide()
+    $organisationSelection.hide()
+    $projectSelection.hide()
   }
 
   function showField () {
     hideSelection()
-    if ($idReceivers0.prop('checked')) {
-      $projectSelect.show()
-    } else if ($idReceivers1.prop('checked') || $idReceivers2.prop('checked')) {
-      $organisationSelect.show()
+
+    const receivers = selectedReceivers()
+    if (receivers === PROJECT_RECEIVERS) {
+      $projectSelection.show()
+    } else if (
+      receivers === ORGANISATION_RECEIVERS ||
+      receivers === INITIATOR_RECEIVERS
+    ) {
+      $organisationSelection.show()
     }
   }
+
+  $receiverSelection.on('change', showField)
+  $receiverSelection.find('input[type="radio"]').on('change', showField)
+
+  showField()
 })

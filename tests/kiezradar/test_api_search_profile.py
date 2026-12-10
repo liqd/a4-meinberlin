@@ -4,6 +4,7 @@ from django.utils.translation import gettext as _
 
 from adhocracy4.projects.models import Topic
 from meinberlin.apps.kiezradar.models import KiezRadar
+from meinberlin.apps.kiezradar.models import ProjectStatus
 from meinberlin.apps.kiezradar.models import SearchProfile
 
 
@@ -371,3 +372,66 @@ def test_user_cant_see_other_users_searchprofile(
     url = reverse("searchprofiles-detail", kwargs={"pk": search_profile.pk})
     response = apiclient.get(url, format="json")
     assert response.status_code == 404
+
+
+@pytest.mark.django_db
+def test_kiez_saved_search_is_marked_in_search_profile_list(
+    user, apiclient, geojson_point_str
+):
+    apiclient.force_authenticate(user)
+    payload = {
+        "name": "My Kiez",
+        "point": geojson_point_str,
+        "radius": 600,
+        "notifications": True,
+    }
+    response = apiclient.post(reverse("kiezradar-list"), payload, format="json")
+    assert response.status_code == 201
+
+    response = apiclient.get(reverse("searchprofiles-list"), format="json")
+
+    assert response.status_code == 200
+    assert len(response.data) == 1
+    assert response.data[0]["source_kiezradar"]["name"] == "My Kiez"
+    assert (
+        response.data[0]["source_kiezradar"]["id"]
+        == response.data[0]["kiezradars"][0]["id"]
+    )
+
+
+@pytest.mark.django_db
+def test_editing_linked_search_filters_detaches_kiez(
+    user, apiclient, geojson_point_str
+):
+    apiclient.force_authenticate(user)
+    response = apiclient.post(
+        reverse("kiezradar-list"),
+        {
+            "name": "My Kiez",
+            "point": geojson_point_str,
+            "radius": 600,
+            "notifications": True,
+        },
+        format="json",
+    )
+    assert response.status_code == 201
+    kiezradar_id = response.data["id"]
+    search_profile = SearchProfile.objects.get(source_kiezradar_id=kiezradar_id)
+    status_done = ProjectStatus.objects.get(status=ProjectStatus.STATUS_DONE)
+
+    response = apiclient.patch(
+        reverse("searchprofiles-detail", kwargs={"pk": search_profile.pk}),
+        {"status": [status_done.id]},
+        format="json",
+    )
+
+    assert response.status_code == 200
+    search_profile.refresh_from_db()
+    assert search_profile.source_kiezradar is None
+    assert search_profile.kiez_notification_created is False
+
+    response = apiclient.get(
+        reverse("kiezradar-detail", kwargs={"pk": kiezradar_id}),
+        format="json",
+    )
+    assert response.data["notifications_enabled"] is False

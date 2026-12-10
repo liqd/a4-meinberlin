@@ -55,25 +55,29 @@ document.addEventListener('DOMContentLoaded', function () {
       history.back()
     })
   })
+})
 
-  // Password toggle functionality
-  document.querySelectorAll('.password-toggle-btn').forEach(function (button) {
-    button.addEventListener('click', function () {
-      const wrapper = this.closest('.password-field-wrapper')
-      const passwordInput = wrapper.querySelector('input')
-      const icon = this.querySelector('i')
+// Delegated so password fields swapped in by htmx (signup wizard, auth modal)
+// keep their show/hide toggle.
+document.addEventListener('click', function (event) {
+  const button = event.target.closest('.password-toggle-btn')
+  if (!button) return
+  event.preventDefault()
 
-      if (passwordInput.type === 'password') {
-        passwordInput.type = 'text'
-        icon.className = 'fas fa-eye-slash'
-        this.setAttribute('aria-label', '{% translate "Hide password" %}')
-      } else {
-        passwordInput.type = 'password'
-        icon.className = 'fas fa-eye'
-        this.setAttribute('aria-label', '{% translate "Show password" %}')
-      }
-    })
-  })
+  const wrapper = button.closest('.password-field-wrapper')
+  const passwordInput = wrapper ? wrapper.querySelector('input') : null
+  const icon = button.querySelector('i')
+  if (!passwordInput) return
+
+  if (passwordInput.type === 'password') {
+    passwordInput.type = 'text'
+    if (icon) icon.className = 'fas fa-eye-slash'
+    button.setAttribute('aria-label', button.dataset.hideLabel || 'Hide password')
+  } else {
+    passwordInput.type = 'password'
+    if (icon) icon.className = 'fas fa-eye'
+    button.setAttribute('aria-label', button.dataset.showLabel || 'Show password')
+  }
 })
 
 // This function is overwritten with custom behavior in embed.js.

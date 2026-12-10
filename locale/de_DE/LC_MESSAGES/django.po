@@ -5183,6 +5183,10 @@ msgstr ""
 msgid "Back"
 msgstr "zurück"
 
+msgctxt "registration"
+msgid "Back"
+msgstr "Zurück"
+
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_confirm_delete.html:4
 msgid "Confirm Project Deletion"
 msgstr "Bestätigen Sie die Löschung des Projekts"
@@ -6585,3 +6589,74 @@ msgstr ""
 "href=\"%(terms_of_use_url)s\" target=\"_blank\">Nutzungsbedingungen</a> und "
 "die <a href=\"%(privacy_policy)s\" target=\"_blank\"> Datenschutzerklärung</"
 "a> gelesen habe und akzeptiere."
+
+#: meinberlin/templates/account/signup.html:24
+#, python-format
+msgid "Step %(current)s of %(total)s"
+msgstr "Schritt %(current)s von %(total)s"
+
+#: meinberlin/templates/account/signup.html:37
+msgid "E-mail and username"
+msgstr "E-Mail und Benutzername"
+
+#: meinberlin/templates/account/signup.html:48
+msgid "Password"
+msgstr "Passwort"
+
+#: meinberlin/templates/account/signup.html:56
+msgid "Consent"
+msgstr "Einwilligungen"
+
+#: meinberlin/templates/account/signup.html:106
+msgid "Next"
+msgstr "Weiter"
+
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_criteria.html:10
+msgid "Please meet all password requirements."
+msgstr "Bitte erfüllen Sie alle Passwortanforderungen."
+
+#: meinberlin/templates/account/signup.html:115
+msgid "Already registered or want to continue without an account?"
+msgstr "Bereits registriert oder ohne Konto weiter?"
+
+#: meinberlin/templates/account/signup/_success.html:14
+msgid "Almost there!"
+msgstr "Fast geschafft!"
+
+#: meinberlin/templates/account/signup/_success.html:17
+#, python-format
+msgid ""
+"We have sent an e-mail to <a href=\"mailto:%(email)s\">%(email)s</a>. "
+"Please click the link in the e-mail to complete your registration."
+msgstr ""
+"Wir haben Ihnen eine E-Mail an <a href=\"mailto:%(email)s\">%(email)s</a> "
+"gesendet. Bitte klicken Sie auf den Link in der E-Mail, um Ihre "
+"Registrierung abzuschließen."
+
+#: meinberlin/templates/account/signup/_success.html:19
+msgid ""
+"We have sent you an e-mail. Please click the link in the e-mail to complete "
+"your registration."
+msgstr ""
+"Wir haben Ihnen eine E-Mail gesendet. Bitte klicken Sie auf den Link in der "
+"E-Mail, um Ihre Registrierung abzuschließen."
+
+#: meinberlin/templates/account/signup.html:15
+msgid "Please check the marked fields and try again."
+msgstr "Bitte überprüfen Sie die markierten Felder und versuchen Sie es erneut."
+
+#: meinberlin/templates/account/signup.html:66
+msgid "Please accept the terms of use and privacy policy to continue."
+msgstr "Bitte akzeptieren Sie die Nutzungsbedingungen und die Datenschutzerklärung, um fortzufahren."
+
+#: meinberlin/apps/kiezradar/models.py
+msgid "The Kiez this search profile belongs to, if any."
+msgstr "Der Kiez, zu dem diese gespeicherte Suche gehört, falls zutreffend."
+
+#: meinberlin/apps/kiezradar/models.py
+msgid ""
+"Whether this search profile was created automatically by the Kiez "
+"notifications toggle."
+msgstr ""
+"Ob diese gespeicherte Suche automatisch durch den Kiez-Benachrichtigungs-"
+"Toggle erstellt wurde."

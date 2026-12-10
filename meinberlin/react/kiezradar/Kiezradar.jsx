@@ -2,18 +2,29 @@ import React, { Suspense, useState } from 'react'
 import django from 'django'
 import { useNavigate } from 'react-router-dom'
 import { updateItem } from '../contrib/helpers'
+import { ToggleSwitch } from '../contrib/ToggleSwitch'
 import { alert as Alert } from 'adhocracy4'
 
 const KiezradarMap = React.lazy(() => import('./KiezradarMap'))
 
 const loadingMapText = django.gettext('Loading map...')
 const nameYourKiezText = django.gettext('Name your Kiez selection')
+const namePlaceholderText = django.gettext('e.g. “My Kiez”')
 const saveText = django.gettext('Save Kiez selection')
 const savingText = django.gettext('Saving')
 const errorText = django.gettext('Error')
 const errorUpdateKiezText = django.gettext('Failed to update kiezradar filter')
 const isRequiredText = django.pgettext('Form validation', 'is required.')
 const requiredFieldText = `"${nameYourKiezText}" ${isRequiredText}`
+const notificationsToggleText = django.gettext(
+  'Get notified about new projects in the Kiez'
+)
+const emailNotificationsHintText = django.gettext(
+  'E-mail notifications for saved searches are currently disabled.'
+)
+const notificationSettingsLinkText = django.gettext(
+  'Manage notification settings'
+)
 
 const CENTRAL_BERLIN = [13.4050, 52.5200]
 const MIN_RADIUS = 500
@@ -31,6 +42,8 @@ export default function Kiezradar ({
   kiezradar,
   apiUrl,
   kiezradarFiltersUrl,
+  notificationSettingsUrl,
+  notificationEmailHint,
   limitExceeded,
   onKiezradarSave,
   ...props
@@ -40,6 +53,12 @@ export default function Kiezradar ({
   const [error, setError] = useState(null)
   const [point, setPoint] = useState(kiezradar?.point ?? defaultPoint)
   const [radius, setRadius] = useState(kiezradar?.radius ?? MIN_RADIUS)
+  const [notificationsEnabled, setNotificationsEnabled] = useState(
+    kiezradar?.notifications_enabled ?? true
+  )
+  const showEmailHint = kiezradar?.notification_email_hint ?? notificationEmailHint
+  const toggleId = 'kiez-notifications-' + (kiezradar?.id ?? 'new')
+  const emailHintId = toggleId + '-email-hint'
 
   const handleLocationChange = ({ point, radius }) => {
     setPoint(point)
@@ -65,7 +84,8 @@ export default function Kiezradar ({
       const payload = {
         name: nameValue,
         point,
-        radius
+        radius,
+        notifications: notificationsEnabled
       }
       const url = apiUrl + (kiezradar ? kiezradar.id + '/' : '')
       const method = kiezradar ? 'PATCH' : 'POST'
@@ -118,6 +138,23 @@ export default function Kiezradar ({
       )}
 
       <form className="form--base" onSubmit={handleSubmit} noValidate>
+        <div className="form-group kiezradar__notifications">
+          <ToggleSwitch
+            uniqueId={toggleId}
+            className="kiezradar__notifications-toggle"
+            checked={notificationsEnabled}
+            toggleSwitch={() => setNotificationsEnabled(!notificationsEnabled)}
+            labelLeft={false}
+            switchStr={notificationsToggleText}
+            ariaDescribedBy={showEmailHint ? emailHintId : undefined}
+          />
+          {showEmailHint && (
+            <p id={emailHintId} className="form-hint">
+              {emailNotificationsHintText}{' '}
+              <a href={notificationSettingsUrl}>{notificationSettingsLinkText}</a>
+            </p>
+          )}
+        </div>
         <div className="form-group form-group form-group--inline fullspace align-bottom">
           <div className="form-group">
             <label htmlFor="name">{nameYourKiezText}*</label>
@@ -126,8 +163,9 @@ export default function Kiezradar ({
               name="name"
               type="text"
               defaultValue={kiezradar?.name}
+              placeholder={namePlaceholderText}
               required
-              autoComplete="organization"
+              autoComplete="off"
               onChange={handleNameChange}
             />
           </div>

@@ -1,12 +1,13 @@
 {% extends "a4dashboard/base_dashboard.html" %}
-{% load i18n %}
+{% load i18n static %}
 {% block title %}
     {% translate "Newsletter" %} — {{ block.super }}
 {% endblock title %}
 {% block dashboard_content %}
     <div class="offset-lg-2 col-lg-8">
         <h1>{% translate "Create Newsletter" %}</h1>
-        <form novalidate
+        <form id="newsletter-form"
+              novalidate
               enctype="multipart/form-data"
               action="{{ request.path }}"
               method="post">
@@ -24,14 +25,63 @@
                    name="{{ form.organisation.html_name }}"
                    value="{{ view.organisation.id }}" />
             <div class="u-spacer-bottom">
-                <input type="submit"
-                       class="btn btn--primary"
-                       name="send"
-                       value="{% translate 'Send' %}" />
+                <button type="button"
+                        class="btn btn--light newsletter-preview__action js-newsletter-preview-trigger"
+                        hx-post="{% url 'a4dashboard:newsletter-preview' organisation_slug=view.organisation.slug %}"
+                        hx-include="#newsletter-form"
+                        hx-target="#newsletter-preview-modal .modal-content"
+                        hx-swap="innerHTML"
+                        hx-disabled-elt="this"
+                        data-bs-toggle="modal"
+                        data-bs-target="#newsletter-preview-modal">
+                    <i class="fa fa-eye" aria-hidden="true"></i>
+                    {% translate 'Preview' %}
+                </button>
+                <button type="button"
+                        class="btn btn--light newsletter-preview__action js-newsletter-test-send"
+                        hx-post="{% url 'a4dashboard:newsletter-preview-send' organisation_slug=view.organisation.slug %}"
+                        hx-include="#newsletter-form"
+                        hx-target="#newsletter-test-status-page"
+                        hx-swap="innerHTML"
+                        hx-disabled-elt="this">
+                    {% translate 'Send test email to me' %}
+                </button>
+                <button type="submit"
+                        class="btn btn--primary js-newsletter-send"
+                        name="send">
+                    {% translate 'Send' %}
+                </button>
                 <a href="{% url 'a4dashboard:project-list' organisation_slug=view.organisation.slug %}"
                    class="btn btn--light">{% translate 'Cancel' %}</a>
+                <div id="newsletter-test-status-page"
+                     class="newsletter-preview__status js-newsletter-test-status"
+                     role="status"
+                     aria-live="polite"></div>
             </div>
         </form>
         {{ form.media }}
     </div>
+
+    <div id="newsletter-preview-modal"
+         class="modal fade preview-modal-root newsletter-preview-modal-root"
+         tabindex="-1"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="newsletter-preview-modal-label"
+         aria-hidden="true">
+        <h2 id="newsletter-preview-modal-label" class="visually-hidden">{% translate "Newsletter preview" %}</h2>
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable preview-modal">
+            <div class="modal-content">
+                <div class="modal-body newsletter-preview__loading" role="status">
+                    <span class="spinner-border" aria-hidden="true"></span>
+                    <span class="visually-hidden">{% translate "Loading preview" %}</span>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock dashboard_content %}
+
+{% block extra_js %}
+    {{ block.super }}
+    <script src="{% static 'init_newsletter_preview_modal.js' %}"></script>
+{% endblock extra_js %}

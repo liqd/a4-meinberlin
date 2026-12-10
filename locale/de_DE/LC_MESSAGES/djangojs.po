@@ -3052,3 +3052,60 @@ msgstr ""
 #: dsgvo-video-embed/js/dsgvo-video-embed.js:20
 msgid "play video"
 msgstr "Video abspielen"
+
+#: meinberlin/react/kiezradar/Kiezradar.jsx
+msgid "Get notified about new projects in the Kiez"
+msgstr "Bei neuen Projekten im Kiez benachrichtigen"
+
+#: meinberlin/react/kiezradar/Kiezradar.jsx
+msgid "e.g. “My Kiez”"
+msgstr "z. B. „Mein Kiez“"
+
+#: meinberlin/react/kiezradar/Kiezradar.jsx
+#: meinberlin/react/kiezradar/KiezradarList.jsx
+msgid "E-mail notifications for saved searches are currently disabled."
+msgstr ""
+"E-Mail-Benachrichtigungen für gespeicherte Suchen sind derzeit deaktiviert."
+
+#: meinberlin/react/kiezradar/Kiezradar.jsx
+#: meinberlin/react/kiezradar/KiezradarList.jsx
+msgid "Manage notification settings"
+msgstr "Benachrichtigungseinstellungen verwalten"
+
+#: meinberlin/react/kiezradar/Kiezradars.jsx
+msgid ""
+"Your Kiez %(title)s and a matching saved search have been created. You will "
+"be notified about new projects in this Kiez. Manage your Kieze under <a "
+"href=\"%(kiezradar_url)s\">“Manage Kiezes”</a> and your notifications under "
+"<a href=\"%(search_profiles_url)s\">“Saved Searches”</a>."
+msgstr ""
+"Ihr Kiez %(title)s und eine passende gespeicherte Suche wurden erstellt. Sie "
+"werden über neue Projekte in diesem Kiez benachrichtigt. Verwalten Sie Ihre "
+"Kieze unter <a href=\"%(kiezradar_url)s\">„Kieze verwalten“</a> und Ihre "
+"Benachrichtigungen unter <a href=\"%(search_profiles_url)s\">„Gespeicherte "
+"Suchen“</a>."
+
+#: meinberlin/react/kiezradar/Kiezradars.jsx
+msgid "Notifications enabled"
+msgstr "Benachrichtigungen aktiviert"
+
+#: meinberlin/react/kiezradar/Kiezradars.jsx
+msgid "You will be notified about new projects in %(title)s."
+msgstr "Sie werden über neue Projekte in %(title)s benachrichtigt."
+
+#: meinberlin/react/kiezradar/Kiezradars.jsx
+msgid "Notifications disabled"
+msgstr "Benachrichtigungen deaktiviert"
+
+#: meinberlin/react/kiezradar/Kiezradars.jsx
+msgid "You will no longer be notified about new projects in %(title)s."
+msgstr "Sie werden nicht mehr über neue Projekte in %(title)s benachrichtigt."
+
+#: meinberlin/react/kiezradar/Kiezradars.jsx
+#: meinberlin/react/kiezradar/KiezradarList.jsx
+msgid "Failed to update the notifications for this Kiez"
+msgstr "Die Benachrichtigungen für diesen Kiez konnten nicht aktualisiert werden."
+
+#: meinberlin/react/kiezradar/SearchProfile.jsx
+msgid "Saved search for the Kiez %(name)s"
+msgstr "Gespeicherte Suche für den Kiez %(name)s"

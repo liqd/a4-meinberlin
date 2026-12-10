@@ -12,6 +12,12 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Initiators can add additional map layers from Berlin GDI
 - Captcha: self-hosted Cap captcha for registration, guest registration, contact forms and polls
 - Maps: "Show my location" button with a location marker on the project, map idea and Kiezradar maps
+- Newsletter: preview the fully rendered email in a modal before sending, with
+  desktop and mobile views, recipient count and a confirmation step. Includes a
+  "Send test email to me" action using a ``[TEST]`` subject prefix. The preview
+  uses the same email template as the actual send and includes the current,
+  unsaved form values.
+- Kiez: notifications for custom Kieze can be enabled with a toggle; a matching saved search is created automatically and kept in sync
 
 ### Changed
 

@@ -27,6 +27,12 @@ const confirmDeletionText = (name) =>
     true
   )
 const confirmDeletionDescriptionText = django.gettext('You will no longer receive notifications about new participation projects with the selected filters.')
+const kiezSearchText = (name) =>
+  django.interpolate(
+    django.gettext('Saved search for the Kiez %(name)s'),
+    { name },
+    true
+  )
 
 export default function SearchProfile ({ apiUrl, planListUrl, searchProfile, onSave, onDelete }) {
   const [isEditing, setIsEditing] = useState(false)
@@ -96,6 +102,11 @@ export default function SearchProfile ({ apiUrl, planListUrl, searchProfile, onS
         <div className="search-profile__header">
           <div>
             <h2 className="search-profile__title title-3">{searchProfile.name}</h2>
+            {searchProfile.source_kiezradar && (
+              <p className="search-profile__kiez">
+                {kiezSearchText(searchProfile.source_kiezradar.name)}
+              </p>
+            )}
             <ul className="search-profile__filters">
               {selection.map((filter) => (
                 <li key={filter} className="search-profile__filter">{filter}</li>

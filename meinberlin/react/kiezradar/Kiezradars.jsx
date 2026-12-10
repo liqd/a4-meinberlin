@@ -7,6 +7,15 @@ import EditKiezradar from './EditKiezradar'
 import { alert as Alert, classNames } from 'adhocracy4'
 import Loading from './Loading'
 
+const escapeHtml = (value) =>
+  String(value).replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  })[char])
+
 const translations = {
   titleText: django.gettext('Kiez selection'),
   descriptionText: django.gettext(
@@ -28,6 +37,39 @@ const translations = {
       { title },
       true
     ),
+  kiezCreatedWithNotificationsText: (title, kiezradarUrl, searchProfilesUrl) =>
+    django.interpolate(
+      django.gettext(
+        'Your Kiez %(title)s and a matching saved search have been created. You will be notified about new projects in this Kiez. Manage your Kieze under <a href="%(kiezradar_url)s">“Manage Kiezes”</a> and your notifications under <a href="%(search_profiles_url)s">“Saved Searches”</a>.'
+      ),
+      {
+        title: escapeHtml(title),
+        kiezradar_url: kiezradarUrl,
+        search_profiles_url: searchProfilesUrl
+      },
+      true
+    ),
+  notificationsEnabledTitle: django.gettext('Notifications enabled'),
+  notificationsEnabledText: (title) =>
+    django.interpolate(
+      django.gettext(
+        'You will be notified about new projects in %(title)s.'
+      ),
+      { title },
+      true
+    ),
+  notificationsDisabledTitle: django.gettext('Notifications disabled'),
+  notificationsDisabledText: (title) =>
+    django.interpolate(
+      django.gettext(
+        'You will no longer be notified about new projects in %(title)s.'
+      ),
+      { title },
+      true
+    ),
+  errorUpdateKiezText: django.gettext(
+    'Failed to update the notifications for this Kiez'
+  ),
   kiezSavedTitle: (title) =>
     django.interpolate(
       django.gettext('%(title)s successfully updated'),
@@ -84,9 +126,11 @@ export default function Kiezradars (props) {
     fetchKiezradars()
   }, [])
 
-  const handleAlert = ({ title, message }) => {
-    setAlert({ title, message })
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+  const handleAlert = ({ title, message, htmlMessage, scroll = true }) => {
+    setAlert({ title, message, htmlMessage })
+    if (scroll) {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
   }
 
   const limitExceeded = kiezradars.length === 5
@@ -112,6 +156,7 @@ export default function Kiezradars (props) {
           type="success"
           title={alert.title}
           message={alert.message}
+          htmlMessage={alert.htmlMessage}
           onClick={() => setAlert(null)}
         />
       )}
@@ -166,6 +211,30 @@ export default function Kiezradars (props) {
                           message: translations.kiezDeletedText(kiezradar.name)
                         })
                       }}
+                      onKiezradarUpdate={(kiezradar) => {
+                        setKiezradars((prevKiezradars) =>
+                          prevKiezradars.map((prevKiezradar) =>
+                            prevKiezradar.id === kiezradar.id
+                              ? kiezradar
+                              : prevKiezradar
+                          )
+                        )
+
+                        handleAlert(
+                          kiezradar.notifications_enabled
+                            ? {
+                                title: translations.notificationsEnabledTitle,
+                                message: translations.notificationsEnabledText(kiezradar.name),
+                                scroll: false
+                              }
+                            : {
+                                title: translations.notificationsDisabledTitle,
+                                message: translations.notificationsDisabledText(kiezradar.name),
+                                scroll: false
+                              }
+                        )
+                      }}
+                      errorUpdateKiezText={translations.errorUpdateKiezText}
                     />
                   }
                 />
@@ -180,10 +249,21 @@ export default function Kiezradars (props) {
                           [...prevKiezradars, kiezradar]
                         )
 
-                        handleAlert({
-                          title: translations.kiezCreatedTitle(kiezradar.name),
-                          message: translations.kiezCreatedText(kiezradar.name)
-                        })
+                        if (kiezradar.notifications_enabled) {
+                          handleAlert({
+                            title: translations.kiezCreatedTitle(kiezradar.name),
+                            htmlMessage: translations.kiezCreatedWithNotificationsText(
+                              kiezradar.name,
+                              props.kiezradarFiltersUrl,
+                              props.searchProfilesUrl
+                            )
+                          })
+                        } else {
+                          handleAlert({
+                            title: translations.kiezCreatedTitle(kiezradar.name),
+                            message: translations.kiezCreatedText(kiezradar.name)
+                          })
+                        }
                       }}
                     />
                   }

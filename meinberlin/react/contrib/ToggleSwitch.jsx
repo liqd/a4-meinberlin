@@ -10,7 +10,9 @@ export const ToggleSwitch = ({
   className,
   labelLeft = true,
   size = 'large',
-  ariaLabelledBy
+  ariaLabelledBy,
+  ariaDescribedBy,
+  disabled
 }) => (
   <div className={classNames('toggle-switch form-check', className)}>
     {labelLeft && switchStr && !ariaLabelledBy && <label className="toggle-switch__label" htmlFor={uniqueId}>{switchStr}</label>}
@@ -22,7 +24,9 @@ export const ToggleSwitch = ({
       onChange={toggleSwitch}
       defaultChecked={defaultChecked}
       checked={checked}
+      disabled={disabled}
       aria-labelledby={ariaLabelledBy || (labelLeft && switchStr ? undefined : uniqueId + '-label')}
+      aria-describedby={ariaDescribedBy}
     />
     <span className={classNames('toggle-switch__display', size === 'small' && 'toggle-switch__display--small')} hidden>
       <i className="bicon bicon-check toggle-switch__icon toggle-switch__icon--on" aria-hidden="true" />

@@ -4217,6 +4217,7 @@ msgstr ""
 "Informationsveranstaltung oder 3. öffentlicher Workshop."
 
 #: meinberlin/apps/offlineevents/models.py:18
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:36
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_event.html:29
 msgid "Event type"
 msgstr "Art der Veranstaltung"
@@ -5134,13 +5135,34 @@ msgstr "Ablehnen"
 msgid "This project has not yet been published."
 msgstr "Dieses Projekt wurde noch nicht veröffentlicht."
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:34
-msgid "Event Type:"
-msgstr "Veranstaltungsart:"
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:55
+msgid "Add to calendar"
+msgstr "Zum Kalender hinzufügen"
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:38
-msgid "Date:"
-msgstr "Datum:"
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:66
+msgid "Apple Calendar"
+msgstr "Apple Kalender"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:75
+msgid "Google Calendar"
+msgstr "Google Kalender"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:92
+msgid "Calendar file (.ics)"
+msgstr "Kalenderdatei (.ics)"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:43
+#, python-format
+msgid "%(date)s Uhr"
+msgstr "%(date)s Uhr"
+
+#: meinberlin/apps/offlineevents/ical.py:24
+msgid "Event"
+msgstr "Veranstaltung"
+
+#: meinberlin/apps/offlineevents/views.py:88
+msgid "The calendar file could not be created. Please try again."
+msgstr "Die Kalenderdatei konnte nicht erstellt werden. Bitte versuchen Sie es erneut."
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/participantinvite_detail.html:4
 #: meinberlin/apps/projects/templates/meinberlin_projects/participantinvite_form.html:4
@@ -5199,6 +5221,7 @@ msgstr "Sind Sie sicher, dass Sie das Projekt löschen wollen?"
 msgid "Event Description"
 msgstr "Beschreibung der Veranstaltung"
 
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:41
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_event.html:35
 msgid "Date and time"
 msgstr "Datum und Uhrzeit"

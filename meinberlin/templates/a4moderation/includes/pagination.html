@@ -1,36 +1,68 @@
-{% load i18n moderation_tags %}
+{% load i18n moderation_tags contrib_tags %}
 {% if is_paginated %}
-    <nav class="moderation-pagination" aria-label="{% translate 'Page navigation' %}">
-        <ul class="pagination">
-            {% if page_obj.has_previous %}
-                <li class="pagination__item">
+    <nav class="pagination moderation-pagination"
+         aria-label="{% translate 'Page navigation' %}">
+        <ul>
+            <li class="pager-item-previous">
+                {% if page_obj.has_previous %}
                     <a href="{% moderation_page_url page_obj.previous_page_number %}"
                        hx-get="{% moderation_page_url page_obj.previous_page_number %}"
                        hx-target="#moderation-items"
                        hx-swap="innerHTML"
                        hx-push-url="true"
+                       title="{% translate 'Previous page' %}"
                        aria-label="{% translate 'Previous page' %}">
-                        <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                        <i class="bicon bicon-chevron-left" aria-hidden="true"></i>
                     </a>
-                </li>
-            {% endif %}
-            <li class="pagination__item">
-                <span>
-                    {% blocktranslate with current=page_obj.number total=page_obj.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktranslate %}
+                {% else %}
+                    <span aria-disabled="true">
+                        <i class="bicon bicon-chevron-left" aria-hidden="true"></i>
+                    </span>
+                {% endif %}
+            </li>
+            {% get_design_page_range page_obj.paginator page_obj.number as paginated_page_range %}
+            {% for page_number in paginated_page_range %}
+                {% if page_number >= 0 %}
+                    <li>
+                        <a href="{% moderation_page_url page_number %}"
+                           hx-get="{% moderation_page_url page_number %}"
+                           hx-target="#moderation-items"
+                           hx-swap="innerHTML"
+                           hx-push-url="true"
+                           {% if page_number == page_obj.number %}class="active" aria-current="page"{% endif %}
+                           aria-label="{% blocktranslate with page=page_number %}Page {{ page }}{% endblocktranslate %}">
+                            <span class="aural">{% translate "Page" %}</span>{{ page_number }}
+                        </a>
+                    </li>
+                {% else %}
+                    <li>
+                        <span aria-hidden="true">{{ page_number }}</span>
+                    </li>
+                {% endif %}
+            {% endfor %}
+            <li class="mobile-counter">
+                <span aria-current="true"
+                      title="{% blocktranslate with current=page_obj.number total=page_obj.paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktranslate %}">
+                    {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
                 </span>
             </li>
-            {% if page_obj.has_next %}
-                <li class="pagination__item">
+            <li class="pager-item-next">
+                {% if page_obj.has_next %}
                     <a href="{% moderation_page_url page_obj.next_page_number %}"
                        hx-get="{% moderation_page_url page_obj.next_page_number %}"
                        hx-target="#moderation-items"
                        hx-swap="innerHTML"
                        hx-push-url="true"
+                       title="{% translate 'Next page' %}"
                        aria-label="{% translate 'Next page' %}">
-                        <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                        <i class="bicon bicon-chevron-right" aria-hidden="true"></i>
                     </a>
-                </li>
-            {% endif %}
+                {% else %}
+                    <span aria-disabled="true">
+                        <i class="bicon bicon-chevron-right" aria-hidden="true"></i>
+                    </span>
+                {% endif %}
+            </li>
         </ul>
     </nav>
 {% endif %}

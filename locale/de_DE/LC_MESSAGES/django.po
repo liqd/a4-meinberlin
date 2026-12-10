@@ -6780,3 +6780,15 @@ msgstr "Offene Beiträge"
 #: a4moderation
 msgid "Do you really want to delete this contribution?"
 msgstr "Möchten Sie diesen Beitrag wirklich löschen?"
+
+#: a4moderation
+msgid "Page"
+msgstr "Seite"
+
+#: a4moderation
+msgid "Page %(page)s"
+msgstr "Seite %(page)s"
+
+#: a4moderation
+msgid "Sort"
+msgstr "Sortieren"

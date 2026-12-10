@@ -20,6 +20,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 ### Changed
 
+- Migrate Python dependency management from pip/requirements to uv
 - Kiezradar Bezirk filters now has Gesamtstädtisch at the top of the list
 
 ### Fixed

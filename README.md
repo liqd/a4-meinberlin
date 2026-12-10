@@ -78,6 +78,21 @@ make watch
 If you still have a `venv/` directory from the previous pip setup, remove it (`rm -rf venv`);
 the environment now lives in `.venv`.
 
+### Run Several Dev Servers in Parallel
+
+Browsers do not scope cookies by port, so two servers on `localhost` would
+overwrite each other's `sessionid` cookie and log you out of one of them when
+you log into the other. The dev settings derive the session cookie name from
+the port the server is started on (`sessionid_8003`, `sessionid_8004`, ...), so
+use a different port per server:
+
+```
+make watch 8004
+make run 127.0.0.1:8004
+```
+
+Changing the port changes the cookie name, so you have to log in again once.
+
 ### Start virtual environment
 
 ```

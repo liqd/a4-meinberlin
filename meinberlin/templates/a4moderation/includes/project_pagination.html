@@ -1,6 +1,7 @@
 {% load i18n moderation_tags contrib_tags %}
 {% if is_paginated %}
-    <nav class="pagination" aria-label="{% translate 'Page navigation' %}">
+    <nav class="pagination moderation-dashboard__pagination"
+         aria-label="{% translate 'Page navigation' %}">
         <ul>
             <li class="pager-item-previous">
                 {% if page_obj.has_previous %}

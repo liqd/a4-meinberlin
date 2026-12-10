@@ -77,7 +77,31 @@ def test_dashboard_query_count_does_not_scale_with_projects(
         response = client.get(reverse("a4moderation:dashboard"))
 
     assert response.status_code == 200
-    assert len(response.context["moderated_projects"]) == 20
+    assert len(response.context["moderated_projects"]) == 10
+    assert response.context["is_paginated"] is True
+    assert response.context["page_obj"].paginator.count == 20
+
+
+@pytest.mark.django_db
+def test_dashboard_paginates_projects(client, user, project_factory, module_factory):
+    for _ in range(11):
+        project = project_factory(moderators=[user])
+        module = module_factory(project=project)
+        IdeaFactory(module=module)
+    client.login(username=user.email, password="password")
+
+    response = client.get(reverse("a4moderation:dashboard"))
+
+    assert response.status_code == 200
+    assert len(response.context["moderated_projects"]) == 10
+    assert response.context["is_paginated"] is True
+    assert response.context["page_obj"].paginator.count == 11
+    assert b'class="pagination"' in response.content
+    assert b'aria-current="page"' in response.content
+
+    response_last_page = client.get(reverse("a4moderation:dashboard"), {"page": 2})
+
+    assert len(response_last_page.context["moderated_projects"]) == 1
 
 
 @pytest.mark.django_db

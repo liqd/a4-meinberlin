@@ -3,10 +3,10 @@ from django.utils.translation import gettext_lazy as _
 
 from adhocracy4.categories.forms import CategorizableFieldMixin
 from adhocracy4.labels.mixins import LabelsAddableFieldMixin
-from adhocracy4.maps_react import widgets as maps_widgets
 from meinberlin.apps.contrib.mixins import CategoryAndLabelAliasMixin
 from meinberlin.apps.contrib.mixins import ContactInfoFormMixin
 from meinberlin.apps.contrib.mixins import ImageRightOfUseMixin
+from meinberlin.apps.maps.widgets import MapChoosePointWithLayerWidget
 
 from . import models
 
@@ -22,8 +22,8 @@ class MapIdeaForm(
     def __init__(self, *args, **kwargs):
         self.settings = kwargs.pop("settings_instance")
         super().__init__(*args, **kwargs)
-        self.fields["point"].widget = maps_widgets.MapChoosePointWidget(
-            polygon=self.settings.polygon
+        self.fields["point"].widget = MapChoosePointWithLayerWidget(
+            self.settings.module
         )
         self.fields["point"].error_messages["required"] = _(
             "Please locate your proposal on the map."

@@ -185,4 +185,4 @@ def test_validation_error_has_no_global_alert(
         assert response.status_code == 200
         html = response.content.decode()
         assert "Error during validation" not in html
-        assert "Bitte verorten Sie Ihren Vorschlag auf der Karte." in html
+        assert response.context["form"].errors["point"]

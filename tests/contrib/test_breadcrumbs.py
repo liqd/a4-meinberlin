@@ -115,7 +115,7 @@ def test_render_breadcrumbs_item(
 
 
 @pytest.mark.django_db
-def test_render_breadcrumbs_item_edit(
+def test_item_edit_has_no_breadcrumbs(
     phase_factory,
     idea_factory,
     superuser_client,
@@ -127,11 +127,12 @@ def test_render_breadcrumbs_item_edit(
         "meinberlin_ideas:idea-update",
         kwargs={"pk": idea.pk, "year": idea.created.year},
     )
-    data = extract_data(superuser_client.get(url))
+    response = superuser_client.get(url)
 
-    assert data["length"] == 6
-    assert data["last"]["title"] == _("Edit idea")
-    assert data["last"]["url"] == url
+    assert response.status_code == 200
+    # The edit form uses the same wizard layout as the create form.
+    with pytest.raises(KeyError):
+        response.context["pages"]
 
 
 @pytest.mark.django_db
@@ -155,7 +156,7 @@ def test_render_breadcrumbs_item_moderate(
 
 
 @pytest.mark.django_db
-def test_render_breadcrumbs_item_create(
+def test_item_create_has_no_breadcrumbs(
     phase_factory,
     idea_factory,
     superuser_client,
@@ -164,8 +165,9 @@ def test_render_breadcrumbs_item_create(
         phase_factory, idea_factory, phases.CollectPhase
     )
     url = reverse("meinberlin_ideas:idea-create", kwargs={"module_slug": module.slug})
-    data = extract_data(superuser_client.get(url))
+    response = superuser_client.get(url)
 
-    assert data["length"] == 5
-    assert data["last"]["title"] == _("Create idea")
-    assert data["last"]["url"] == url
+    assert response.status_code == 200
+    # The multi step form design starts with the back link, not breadcrumbs.
+    with pytest.raises(KeyError):
+        response.context["pages"]

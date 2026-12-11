@@ -1,0 +1,202 @@
+// meinBerlin adjustments on top of the shared adhocracy4 wizard styles.
+// The base layout and behaviour live in adhocracy4; this file maps the page,
+// indicator and the compact image upload row onto the Figma design.
+.step-wizard-header {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5 * $spacer;
+    margin-bottom: 1.5 * $spacer;
+}
+
+.step-wizard-header__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5 * $spacer;
+    align-self: flex-start;
+    padding: 0.25 * $spacer 0;
+    color: $link-color;
+    font-size: $font-size-base;
+    line-height: 1.5;
+}
+
+.step-wizard-header__back .fa {
+    color: inherit;
+}
+
+.step-wizard-intro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5 * $spacer;
+}
+
+.step-wizard-intro__details {
+    display: flex;
+    flex-direction: column;
+}
+
+.step-wizard-intro__title {
+    margin: 0;
+    font-size: 1.6875rem;
+    font-weight: bold;
+    line-height: 1.15;
+}
+
+.step-wizard-intro__module {
+    margin: 0;
+    font-size: $font-size-base;
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+.step-wizard-intro__description {
+    margin: 0;
+    font-size: $font-size-base;
+    line-height: 1.5;
+}
+
+.step-wizard {
+    margin-top: 0;
+}
+
+// The indicator is only meaningful once JavaScript hides the inactive steps.
+// Without JavaScript all steps stay visible and the whole form is submitted.
+.step-wizard__progress,
+.step-wizard__status {
+    display: none;
+}
+
+.step-wizard .step-wizard__progress {
+    display: flex;
+    gap: 0;
+    padding: 6px 0 7px;
+    margin-bottom: 8px;
+}
+
+.step-wizard .step-wizard__status {
+    display: block;
+    margin-bottom: 1.5 * $spacer;
+    color: $text-base;
+}
+
+.step-wizard__segment {
+    background-color: $message-light-green;
+}
+
+// Each step is the light panel from the design. The indicator and the actions
+// stay on the white page background.
+.step-wizard__step {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5 * $spacer;
+    min-width: 0;
+    padding: 1.5 * $spacer 1.125 * $spacer;
+    margin: 0 0 1.5 * $spacer;
+    border: 0;
+    background-color: $panel-heavy;
+}
+
+// adhocracy4 hides the inactive steps with the `.d-none` utility; the flex
+// display above must not override it.
+.step-wizard__step.d-none {
+    display: none;
+}
+
+.step-wizard__step > .form-group,
+.step-wizard__step > .form-check {
+    margin-bottom: 0 !important;
+}
+
+.step-wizard__step input[type="text"],
+.step-wizard__step input[type="email"],
+.step-wizard__step input[type="tel"],
+.step-wizard__step input[type="number"],
+.step-wizard__step input[type="url"],
+.step-wizard__step select,
+.step-wizard__step textarea,
+.step-wizard__step .form-control {
+    border: 2px solid $black;
+}
+
+.step-wizard__step .ck.ck-toolbar {
+    border: 2px solid $black !important;
+    border-bottom: 0 !important;
+}
+
+.step-wizard__step .ck.ck-editor .ck-editor__main > .ck-editor__editable {
+    border: 2px solid $black;
+    min-height: 96px;
+    height: 96px;
+}
+
+.step-wizard__step--location {
+    gap: 0.5 * $spacer;
+}
+
+.step-wizard__step input.js-contact-email {
+    width: calc(100% - 1.5 * $spacer);
+    margin-left: 1.5 * $spacer;
+}
+
+.step-wizard__step .contact-information__title {
+    margin: 0;
+    font-size: 1.0625rem;
+    font-weight: bold;
+    line-height: 1.35;
+}
+
+.step-wizard .upload-wrapper__preview {
+    width: 64px;
+    height: 32px;
+    top: 5px;
+    left: 5px;
+}
+
+.step-wizard .upload-wrapper__fields .form-control-file-dummy {
+    padding-left: 76px;
+}
+
+.step-wizard__actions {
+    margin-top: 0;
+}
+
+.step-wizard__cancel,
+.step-wizard__cancel:link {
+    color: $text-base;
+}
+
+.step-wizard__cancel:hover,
+.step-wizard__cancel:focus {
+    text-decoration: underline;
+}
+
+@media (max-width: $breakpoint-palm) {
+    .step-wizard__actions {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .step-wizard__actions > .form-actions__left,
+    .step-wizard__actions > .form-actions__right {
+        flex: 1 1 0;
+        flex-direction: row;
+        width: auto;
+    }
+
+    .step-wizard__actions > .form-actions__left {
+        justify-content: center;
+    }
+
+    .step-wizard__actions > .form-actions__right {
+        justify-content: flex-end;
+    }
+
+    .step-wizard__actions .step-wizard__cancel {
+        width: auto;
+    }
+
+    .step-wizard__actions .button {
+        width: auto;
+    }
+}

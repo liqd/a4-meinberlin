@@ -12,6 +12,9 @@ import './navigation_primary.js'
 import './auth_modal.js'
 import './password_criteria.js'
 
+// Shared multi step form wizard (idea and map idea submission).
+import 'adhocracy4/adhocracy4/static/step_wizard'
+
 // map search function
 import 'adhocracy4/adhocracy4/maps/static/a4maps/a4maps_address.js'
 

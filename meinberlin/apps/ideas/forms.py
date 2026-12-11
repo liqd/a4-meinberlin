@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from adhocracy4.categories.forms import CategorizableFieldMixin
 from adhocracy4.labels.mixins import LabelsAddableFieldMixin
@@ -17,6 +18,20 @@ class IdeaForm(
     CategoryAndLabelAliasMixin,
     forms.ModelForm,
 ):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["image"].label = _("File upload")
+        self.fields["category"].help_text = _(
+            "Assign your proposal to a category. This automatically appears in "
+            "the display of your proposal. The list of all proposals can be "
+            "filtered by category."
+        )
+        self.fields["labels"].help_text = _(
+            "Specify your proposal with one or more labels. These will "
+            "automatically appear in the display of your proposal. In addition, "
+            "the list of all proposals can be filtered by labels."
+        )
+
     class Meta:
         model = models.Idea
         fields = [

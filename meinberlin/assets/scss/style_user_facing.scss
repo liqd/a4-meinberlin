@@ -18,7 +18,6 @@ $text-color: $text-base;
 $breakpoint: $breakpoint-palm;
 $font-family-serif: $font-family-base;
 
-@import "~adhocracy4/adhocracy4/static/step_wizard";
 
 // New styles begin
 @import "../berlin_css/berlin_marketing";
@@ -72,6 +71,18 @@ $font-family-serif: $font-family-base;
 @import "components_user_facing/search-profiles";
 @import "components_user_facing/searchform-slot";
 @import "components_user_facing/stat-items";
+
+// The multi step form wizard lives in adhocracy4. Map its design tokens onto
+// the meinBerlin palette before importing the shared styles.
+$brand-primary: $primary;
+$brand-danger: $text-error;
+$text-color: $text-base;
+$breakpoint: $breakpoint-palm;
+$font-family-serif: $font-family-base;
+
+@import "~adhocracy4/adhocracy4/static/step_wizard";
+@import "components_user_facing/step-wizard";
+
 @import "components_user_facing/service-panel";
 @import "components_user_facing/signup-wizard";
 @import "components_user_facing/sticky_cta";

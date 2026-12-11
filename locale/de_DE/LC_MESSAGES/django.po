@@ -1029,7 +1029,7 @@ msgstr "Bitte fügen Sie jedem Bild einen Alternativtext hinzu."
 
 #: adhocracy4/images/widgets.py:27
 msgid "Select a picture from a local folder."
-msgstr "Wählen Sie ein Bild von Ihrem Gerät aus."
+msgstr "Wählen Sie ein Bild"
 
 #: adhocracy4/labels/dashboard.py:15
 #: meinberlin/templates/a4labels/includes/module_labels_form.html:6
@@ -2859,7 +2859,7 @@ msgstr "Breadcrumb-Navigation"
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_detail.html:125
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_information.html:45
 msgid "Contact Information"
-msgstr "Kontaktinformation"
+msgstr "Kontaktinformationen"
 
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/contact_information.html:15
 #, python-format
@@ -5203,7 +5203,7 @@ msgstr ""
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_actions.html:6
 msgid "Back"
-msgstr "zurück"
+msgstr "Zurück"
 
 msgctxt "registration"
 msgid "Back"
@@ -6631,6 +6631,8 @@ msgid "Consent"
 msgstr "Einwilligungen"
 
 #: meinberlin/templates/account/signup.html:106
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html
 msgid "Next"
 msgstr "Weiter"
 
@@ -6683,3 +6685,122 @@ msgid ""
 msgstr ""
 "Ob diese gespeicherte Suche automatisch durch den Kiez-Benachrichtigungs-"
 "Toggle erstellt wurde."
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/components/hero.html:17
+msgid "Image"
+msgstr "Bild"
+
+#: meinberlin/apps/users/templates/meinberlin_users/guest_create.html:39
+#: meinberlin/templates/account/signup.html:55
+#, python-format
+msgid ""
+"I hereby expressly consent to the collection and processing (storage) of my "
+"data and expressly consent to the processing and publication of my ideas, "
+"comments and contributions as described in the privacy policy. I also "
+"confirm that I have read and accept the\n"
+"                        <a href=\"%(terms_of_use_url)s\" "
+"target=\"_blank\">terms of use</a>\n"
+"                        and the\n"
+"                        <a href=\"%(privacy_policy)s\" "
+"target=\"_blank\">privacy policy</a>."
+msgstr ""
+"Ich willige hiermit ausdrücklich in die Erhebung und Verarbeitung "
+"(Speicherung) meiner Daten ein und stimme der Verarbeitung und "
+"Veröffentlichung meiner Ideen, Kommentare und Beiträge, wie in der "
+"Datenschutzerklärung beschrieben, ausdrücklich zu. Ich bestätige außerdem, "
+"dass ich die\n"
+"                        <a href=\"%(terms_of_use_url)s\" "
+"target=\"_blank\">Nutzungsbedingungen</a>\n"
+"                        und die\n"
+"                        <a href=\"%(privacy_policy)s\" "
+"target=\"_blank\">Datenschutzbestimmungen</a>\n"
+"                        gelesen habe und akzeptiere."
+
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html
+msgid "Title and description"
+msgstr "Titel und Beschreibung"
+
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html
+msgid "Image and details"
+msgstr "Bild und Angaben"
+
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html
+msgid "Contact information"
+msgstr "Kontaktinformationen"
+
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html
+msgid "Step"
+msgstr "Schritt"
+
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html
+msgid "of"
+msgstr "von"
+
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html
+msgid "Drop files here or"
+msgstr "Dateien hier ablegen oder"
+
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html
+msgid "browse files"
+msgstr "Dateien auswählen"
+
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html
+msgid "Change image"
+msgstr "Bild ändern"
+
+#: meinberlin/apps/ideas/forms.py
+#: meinberlin/apps/mapideas/forms.py
+msgid "File upload"
+msgstr "Datei Upload"
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Show my location"
+msgstr "Meinen Standort"
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Locating..."
+msgstr "Standort wird ermittelt …"
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Location found."
+msgstr "Standort gefunden."
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Your location"
+msgstr "Ihr Standort"
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Geolocation is not supported by your browser."
+msgstr "Die Standortbestimmung wird von Ihrem Browser nicht unterstützt."
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Location is only available over a secure HTTPS connection. Please open this page via HTTPS or localhost."
+msgstr "Die Standortbestimmung ist nur über eine sichere HTTPS-Verbindung verfügbar. Bitte öffnen Sie diese Seite über HTTPS oder localhost."
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Location access was denied. Please enable location services in your browser settings and try again."
+msgstr "Der Zugriff auf den Standort wurde verweigert. Bitte aktivieren Sie die Standortdienste in Ihren Browsereinstellungen und versuchen Sie es erneut."
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Could not determine your location. Please try again."
+msgstr "Ihr Standort konnte nicht ermittelt werden. Bitte versuchen Sie es erneut."
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Locating your position took too long. Please try again."
+msgstr "Die Standortbestimmung hat zu lange gedauert. Bitte versuchen Sie es erneut."
+
+#: adhocracy4/maps_react/static/a4maps_react/ShowMyLocationControl.jsx
+msgid "Your location is outside the map area. The map was not moved."
+msgstr "Ihr Standort liegt außerhalb des Kartenbereichs. Die Karte wurde nicht verschoben."
+
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html
+msgid "Your idea has been created."
+msgstr "Ihre Idee wurde erstellt."
+
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html
+msgid "You can edit it anytime: click the ⋯ menu and choose Edit."
+msgstr "Sie können sie jederzeit bearbeiten: Klicken Sie dazu auf das Menü ⋯ und wählen Sie Bearbeiten."

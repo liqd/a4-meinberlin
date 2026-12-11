@@ -141,6 +141,9 @@ class IdeaCreateView(AbstractIdeaCreateView):
     permission_required = "meinberlin_ideas.add_idea"
     template_name = "meinberlin_ideas/idea_create_form.html"
 
+    def get_success_url(self):
+        return f"{self.object.get_absolute_url()}?created=1"
+
 
 class AbstractIdeaUpdateView(
     ProjectMixin, rules_mixins.PermissionRequiredMixin, generic.UpdateView

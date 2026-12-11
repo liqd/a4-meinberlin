@@ -1,7 +1,7 @@
 {% load i18n widget_tweaks %}
 
 {% if form.show_contact_info %}
-<h2>{% blocktranslate %}Contact Information{% endblocktranslate %}</h2>
+<h2 class="contact-information__title">{% blocktranslate %}Contact Information{% endblocktranslate %}</h2>
 
 {% include 'meinberlin_contrib/includes/form_checkbox_field.html' with field=form.allow_contact %}
 

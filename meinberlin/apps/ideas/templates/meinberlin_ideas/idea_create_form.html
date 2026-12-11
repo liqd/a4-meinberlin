@@ -3,28 +3,13 @@
 
 {% block title %}{% translate 'Create a new proposal' %} - {{ block.super }}{% endblock title %}
 
-{% block breadcrumbs %}
-    {% translate "Create idea" as final_title %}
-    {% render_breadcrumbs final_title=final_title %}
-{% endblock breadcrumbs %}
+{% block breadcrumbs %}{% endblock breadcrumbs %}
 
 {% block content %}
 <div id="layout-grid__area--maincontent">
-    <h1>{% translate 'Submit a new idea for this project' %}</h1>
+    {% translate 'Submit a new idea for this project' as form_title %}
+    {% include 'meinberlin_contrib/includes/step_wizard_header.html' with title=form_title back_url=module.get_absolute_url module=module project=project %}
 
-    {% if form.errors %}
-        {% trans 'Error during validation. Please check your entries.' as alert_message %}
-        {% include 'meinberlin_contrib/components/alert.html' with alert_message=alert_message alert_type='danger' %}
-    {% endif %}
-
-    <div class="u-bottom-divider">
-        <h3>{{ module.name }}</h3>
-        {% if module.description %}
-        <p>{{ module.description }}</p>
-        {% else %}
-        <p>{{ project.description }}</p>
-        {% endif %}
-    </div>
-    {% include "meinberlin_ideas/includes/idea_form.html" with idea=idea cancel=module.get_absolute_url %}
+    {% include "meinberlin_ideas/includes/idea_form.html" with idea=idea cancel=module.get_absolute_url wizard=True %}
 </div>
 {% endblock content %}

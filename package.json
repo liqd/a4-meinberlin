@@ -68,11 +68,11 @@
     "timeago.js": "4.0.2"
   },
   "devDependencies": {
-    "@babel/core": "7.29.17",
+    "@babel/core": "7.29.19",
     "@babel/eslint-parser": "^7.28.6",
     "@babel/eslint-plugin": "7.29.17",
     "@babel/plugin-transform-modules-commonjs": "7.29.17",
-    "@babel/plugin-transform-runtime": "7.29.17",
+    "@babel/plugin-transform-runtime": "7.29.18",
     "@babel/preset-env": "7.29.17",
     "@babel/preset-react": "7.29.17",
     "@testing-library/jest-dom": "6.6.3",

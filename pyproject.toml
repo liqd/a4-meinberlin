@@ -33,7 +33,7 @@ dependencies = [
     "django-autoslug==1.9.9",
     "django-ckeditor-5",
     "django-filter==24.3",
-    "django-widget-tweaks==1.5.1",
+    "django-widget-tweaks==1.6.0",
     "Django>=5.2,<5.3",
     "djangorestframework==3.18.3",
     "easy-thumbnails==2.10",

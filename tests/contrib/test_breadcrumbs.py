@@ -115,7 +115,7 @@ def test_render_breadcrumbs_item(
 
 
 @pytest.mark.django_db
-def test_render_breadcrumbs_item_edit(
+def test_item_edit_has_no_breadcrumbs(
     phase_factory,
     idea_factory,
     superuser_client,
@@ -127,11 +127,12 @@ def test_render_breadcrumbs_item_edit(
         "meinberlin_ideas:idea-update",
         kwargs={"pk": idea.pk, "year": idea.created.year},
     )
-    data = extract_data(superuser_client.get(url))
+    response = superuser_client.get(url)
 
-    assert data["length"] == 6
-    assert data["last"]["title"] == _("Edit idea")
-    assert data["last"]["url"] == url
+    assert response.status_code == 200
+    # The edit form uses the same wizard layout as the create form.
+    with pytest.raises(KeyError):
+        response.context["pages"]
 
 
 @pytest.mark.django_db

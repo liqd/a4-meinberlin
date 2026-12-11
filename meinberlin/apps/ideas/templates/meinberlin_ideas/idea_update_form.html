@@ -3,10 +3,7 @@
 
 {% block title %}{% blocktranslate with title=object.name %}Edit {{ title }}{% endblocktranslate %} - {{ block.super }}{% endblock title %}
 
-{% block breadcrumbs %}
-    {% translate "Edit idea" as final_title %}
-    {% render_breadcrumbs final_title=final_title %}
-{% endblock breadcrumbs %}
+{% block breadcrumbs %}{% endblock breadcrumbs %}
 
 {% block content %}
 <div id="layout-grid__area--maincontent">

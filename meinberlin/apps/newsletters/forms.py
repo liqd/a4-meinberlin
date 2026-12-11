@@ -107,8 +107,7 @@ class RestrictedNewsletterForm(forms.ModelForm):
                 user_groups = user.groups.all()
                 org_groups = organisation.groups.all()
                 shared_groups = user_groups & org_groups
-                group = shared_groups.distinct().first()
-                project_qs = project_qs.filter(group=group)
+                project_qs = project_qs.filter(group__in=shared_groups)
 
         self.fields["project"] = forms.ModelChoiceField(
             label=_("Project"), queryset=project_qs, required=False, empty_label=None

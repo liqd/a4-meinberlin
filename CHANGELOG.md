@@ -25,10 +25,13 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 - Migrate Python dependency management from pip/requirements to uv
 - Kiezradar Bezirk filters now has Gesamtstädtisch at the top of the list
+- Dashboard project duplication is restricted to projects the user may moderate
+- Moderation notifications for group projects now only go to project moderators who are also members of the project's group
 
 ### Fixed
 
 - Project create: remove the non-functional image upload field
+- Direct access to a project dashboard outside the user's group now returns an access-denied page instead of redirecting into the project
 
 ## v2611.2
 

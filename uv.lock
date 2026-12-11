@@ -573,14 +573,15 @@ wheels = [
 
 [[package]]
 name = "django-polymorphic"
-version = "4.8.0"
+version = "4.11.7"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
+    { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ec/96/5d43bb5eaa21f8cc46308ced697da3f99856272ba168088080563cb7b0fd/django_polymorphic-4.8.0.tar.gz", hash = "sha256:fc7b3b322b23e04e51b469c13972d4525701881c30966bf98ad033f360e0e510", size = 53198, upload-time = "2026-01-08T08:01:14.349Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/13/d2/2760062d571e534153e5e842ee56660b0ea87c0da93c2dd87a4c44becbf0/django_polymorphic-4.11.7.tar.gz", hash = "sha256:9d616e9e2870efd62a5ee387294830c80935a31786e50da137bd76668dd5437d", size = 62105, upload-time = "2026-08-01T06:40:26.796Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/65/4f/a24a917818b7d17eee7dbc8a84e46559f67265acb33bfa731caa6044d747/django_polymorphic-4.8.0-py3-none-any.whl", hash = "sha256:7ce8ecdf9b5adadde6d5515893450cdce75221692f96c71960b2ecaac9733094", size = 67812, upload-time = "2026-01-08T08:01:13.022Z" },
+    { url = "https://files.pythonhosted.org/packages/9e/db/544272a8852d47fe5a6e7b29b4dd8050e89fb674dec447c93c5284c5a427/django_polymorphic-4.11.7-py3-none-any.whl", hash = "sha256:23ee903f79b9c4ebd36fee952f955d80c3d51f3eee9fa23639c4bafe3be616a2", size = 79239, upload-time = "2026-08-01T06:40:25.431Z" },
 ]
 
 [[package]]
@@ -1177,7 +1178,7 @@ requires-dist = [
     { name = "django-csp", specifier = "==4.0" },
     { name = "django-filter", specifier = "==24.3" },
     { name = "django-guest-user", git = "https://github.com/liqd/django-guest-user.git?rev=00e250018ccd4ee848e01eaa0f6b2c6882ebc22c" },
-    { name = "django-polymorphic", specifier = "==4.8.0" },
+    { name = "django-polymorphic", specifier = "==4.11.7" },
     { name = "django-widget-tweaks", specifier = "==1.5.1" },
     { name = "djangorestframework", specifier = "==3.18.3" },
     { name = "djangorestframework-gis", specifier = "==1.3.0" },

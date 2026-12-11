@@ -86,6 +86,8 @@ help:
 	@echo "  make lint-html-fix				-- fix linting for all html files passed as argument"
 	@echo "  make lint-html-files			-- lint for all html files with django profile rules"
 	@echo "  make lint-python-files			-- lint all python files passed as argument"
+	@echo "  make review					-- run CodeRabbit review on branch changes"
+	@echo "  make review-staged				-- run CodeRabbit review on uncommitted changes"
 	@echo "  make po						-- create new po files from the source"
 	@echo "  make mo						-- create new mo files from the translated po files"
 	@echo "  make release					-- build everything required for a release"
@@ -352,6 +354,14 @@ celery-worker-dummy-task:
 .PHONY: celery-beat
 celery-beat:
 	"$(ENV_BIN)/celery" --app meinberlin beat --loglevel INFO -S django
+
+.PHONY: review
+review:
+	./scripts/coderabbit-review.sh branch
+
+.PHONY: review-staged
+review-staged:
+	./scripts/coderabbit-review.sh staged
 
 # allow positional arguments for other targets (e.g. `make watch 8017`)
 %:

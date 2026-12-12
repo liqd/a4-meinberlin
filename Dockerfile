@@ -58,7 +58,7 @@ RUN apt-get update \
 
 WORKDIR /app
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.9 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /uvx /bin/
 
 COPY pyproject.toml uv.lock ./
 # The prod extra instead of the dev group: the image only needs to run the

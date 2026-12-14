@@ -8,7 +8,7 @@ based on [adhocracy 4](https://github.com/liqd/adhocracy4).
 
 ## Requirements
 
-- Node.js (+ npm)
+- Node.js (+ pnpm, installed via Corepack)
 - Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/)
 - libmagic
 - libjpeg
@@ -65,7 +65,17 @@ Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first
 `required-version` in `pyproject.toml`). Dependencies live in `pyproject.toml`
 and are locked in `uv.lock`. `make install` installs into `.venv`. Unset any
 inherited override first — `deactivate` if another environment is active and
-`unset UV_PROJECT_ENVIRONMENT`. Then:
+`unset UV_PROJECT_ENVIRONMENT`.
+
+Enable Corepack so `pnpm` matches the version pinned in `package.json` (on
+Node.js 25+, where Corepack is no longer bundled, run `npm install -g corepack`
+first):
+
+```
+corepack enable
+```
+
+Then:
 
 ```
 git clone https://github.com/liqd/a4-meinberlin.git
@@ -100,8 +110,8 @@ source .venv/bin/activate
 ```
 
 To add a dependency use `uv add <package>`; it updates `pyproject.toml` and `uv.lock`.
-adhocracy4 follows the commit locked in `uv.lock` and `package-lock.json`;
-`make bump-a4` runs `uv lock --upgrade-package adhocracy4`, `npm update adhocracy4`,
+adhocracy4 follows the commit locked in `uv.lock` and `pnpm-lock.yaml`;
+`make bump-a4` runs `uv lock --upgrade-package adhocracy4`, `pnpm update adhocracy4`,
 then `scripts/a4-check.sh` to verify both lockfiles agree.
 Inside the environment you can also use `uv run python manage.py ...` without activating it.
 
@@ -114,7 +124,7 @@ uv sync --frozen --no-default-groups --extra prod
 source .venv/bin/activate
 ```
 
-Then run `npm install`, `npm run build:prod`, `python manage.py compilemessages`,
+Then run `pnpm install`, `pnpm run build:prod`, `python manage.py compilemessages`,
 `python manage.py collectstatic`. The provided `make release` target runs
 `uv sync --locked --no-default-groups --extra prod` for you.
 
@@ -134,7 +144,7 @@ make postgres-start
 make watch
 ```
 
-To remove the Python virtual environment and npm modules:
+To remove the Python virtual environment and node modules:
 
 ```
 make clean
@@ -214,6 +224,6 @@ For style-guide alignment with the **Vertical Participation** design system ([de
 
 - Download `berlin_marketing.css` from berlin.de; update paths in `berlin_marketing.scss` as noted in the file header.
 - When the participation style guide changes, diff `berlin_participation.css` against marketing and port only what meinBerlin still needs into the override files above.
-- Run `npm run build` and regression-test key pages.
+- Run `pnpm run build` and regression-test key pages.
 
 Font Awesome and `berlin_marketing.js` are still loaded from berlin.de separately (`base.html`). Until upstream versions are pinned, update vendor CSS only before releases — breaking changes are not always announced.

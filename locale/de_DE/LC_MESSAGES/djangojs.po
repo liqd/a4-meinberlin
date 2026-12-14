@@ -336,13 +336,23 @@ msgstr "Klicken Sie, um den Rest des Kommentars zu sehen."
 msgid "Click to hide expanded text."
 msgstr "Klicken Sie, um den erweiterten Text auszublenden."
 
-#: adhocracy4/comments_async/static/comments_async/comment.jsx:46
+#: adhocracy4/comments_async/static/comments_async/comment.jsx:42
+msgid "Hide 1 reply"
+msgstr "Eine Antwort ausblenden"
+
+#: adhocracy4/comments_async/static/comments_async/comment.jsx:43
+msgid "Show 1 reply"
+msgstr "Eine Antwort anzeigen"
+
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:46
 #, javascript-format
-msgid "1 reply"
-msgid_plural "%s replies"
-msgstr[0] "Eine Antwort"
-msgstr[1] "%s Antworten"
+msgid "Hide %s replies"
+msgstr "%s Antworten ausblenden"
+
+#: adhocracy4/comments_async/static/comments_async/comment.jsx:47
+#, javascript-format
+msgid "Show %s replies"
+msgstr "%s Antworten anzeigen"
 
 #: adhocracy4/comments_async/static/comments_async/comment_box.jsx:14
 #: adhocracy4/comments_async/static/comments_async/comment_box.jsx:14

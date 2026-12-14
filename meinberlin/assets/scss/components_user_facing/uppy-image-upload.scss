@@ -6,36 +6,42 @@
 
 @import "../styles_user_facing/variables";
 
-// Upload field on forms
+// Upload field on forms.
+// adhocracy4 owns the Uppy behaviour and provides a dropzone template by
+// default. meinBerlin overrides `a4images/uppy_image_upload_field.html` to
+// keep the compact upload row used on the platform; aplus keeps the a4
+// default. These rules only bridge the a4 behaviour and the legacy widget.
 .uppy-image-upload-field {
   // The native file input is an invisible full-size overlay in the base
   // upload-wrapper styles. It is a sibling of .upload-wrapper__fields (not a
   // child), so hide it on the whole widget; otherwise it intercepts clicks
-  // meant for the Uppy trigger and opens the native file picker. The textual
-  // dummy input stays visible and shows the name of the selected image.
+  // meant for the Uppy trigger and opens the native file picker.
   .upload-wrapper .form-control-file {
     display: none;
   }
 
   // The widget renders a native upload label next to the Uppy trigger; hide
-  // it so the trigger is the only upload affordance. It keeps the base
-  // .upload-wrapper__action look (icon overlaid on the input, as before the
-  // Uppy introduction).
+  // it so the trigger is the only upload affordance.
   .upload-wrapper__action.btn--primary:not(.uppy-image-upload-field__trigger) {
     display: none;
   }
 
-  // The trigger replaces the native label but does not carry the
-  // .input-group__after class, which used to square off its corners. Restore
-  // the rectangular button shape of the base upload action.
-  .upload-wrapper__action.uppy-image-upload-field__trigger {
-    border-radius: 0;
+  // When an image is set the widget renders the delete action. Hide the
+  // upload trigger then, so the delete icon replaces it as before.
+  &.has-image .uppy-image-upload-field__trigger {
+    display: none;
   }
 
-  // Once an image is set the widget renders a delete label; hide the upload
-  // trigger then so the icon is replaced by the delete action.
-  &:has(.btn--danger) .uppy-image-upload-field__trigger {
-    display: none;
+  // The legacy widget keeps the help text inside the input-group flex row.
+  // Put it on its own line below the input, as in the platform design, and
+  // stretch the upload action to the input height.
+  .upload-wrapper__fields {
+    align-items: stretch;
+
+    .formgroup__help {
+      flex: 1 0 100%;
+      width: 100%;
+    }
   }
 }
 
@@ -167,16 +173,17 @@
     &:after {
       content: "\f178";
       position: absolute;
-      top: -2px;
-      right: -2px;
-      bottom: -2px;
+      top: 0;
+      right: 0;
+      bottom: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       width: 43px;
       color: $black;
       background-color: $primary;
-      border: 2px solid $black;
+      border: 0;
+      border-left: 2px solid $black;
       font-family: "Font Awesome 6 Free";
       font-weight: 900;
       font-size: 24px;

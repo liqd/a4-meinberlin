@@ -19,24 +19,132 @@
         }
     }
 
-    @media screen, (max-width: $breakpoint-palm) {
+    @media screen and (max-width: $breakpoint-palm) {
         width: calc(100% + 24px);
         margin-left: -12px;
         margin-right: -12px;
-    }  
+    }
 }
 
+.a4-comments__commentbox__form,
+.a4-comments__child--list {
+    fieldset,
+    .form-group {
+        margin-bottom: 0;
+    }
+}
+
+.a4-comments__comment-form__terms-and-buttons {
+    margin-bottom: 0;
+}
+
+.a4-comments__comment-form__actions__left {
+    display: flex;
+}
+
+.a4-comments__comment-form__actions {
+    @extend .form-actions;
+    margin-top: 0.25 * $spacer;
+}
+
+.a4-comments__comment-form__actions__right {
+    @extend .form-actions__right;
+
+    @media screen and (max-width: $breakpoint-palm) {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+}
+
+// Compact comment layout from adhocracy4 #1907.
 .a4-comments__box {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacer;
     padding-top: $em-spacer;
 
-    .row {
-        position: relative;
-    }
-
-    @media screen, (max-width: $breakpoint-palm) {
+    @media screen and (max-width: $breakpoint-palm) {
         padding-left: 12px;
         padding-right: 12px;
-    }  
+    }
+}
+
+.a4-comments__user-img {
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    line-height: 0;
+}
+
+.a4-comments__user-img .userindicator__btn-img,
+.a4-comments__comment-form__avatar .userindicator__btn-img {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-right: 0;
+}
+
+.a4-comments__content {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.a4-comments__meta {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: $spacer;
+}
+
+.a4-comments__comment-form__input {
+    display: flex;
+    align-items: flex-start;
+    gap: $spacer;
+    width: 100%;
+}
+
+.a4-comments__comment-form__avatar {
+    display: none;
+    flex: 0 0 auto;
+
+    @media screen and (min-width: $breakpoint-palm) {
+        display: block;
+    }
+}
+
+.a4-comments__child--list .a4-comments__comment-form__avatar {
+    display: block;
+}
+
+.a4-comments__comment-form__textarea-container {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.a4-comments__textarea--big,
+.a4-comments__textarea--small {
+    width: 100%;
+    overflow-y: auto;
+    max-height: 400px;
+    min-height: 100px;
+}
+
+.a4-comments__child--list .a4-comments__textarea--small {
+    min-height: 3 * $spacer;
+}
+
+.a4-comments__comment {
+    position: relative;
+    padding: $spacer 0;
+}
+
+// Vertical line from the parent avatar down to the reply thread.
+.a4-comments__comment--has-replies:after {
+    content: "";
+    position: absolute;
+    top: calc(#{$spacer} + 2.5rem);
+    bottom: 0;
+    left: 1.25 * $spacer;
+    width: 1px;
+    background-color: $gray-lightest;
 }
 
 .a4-comments__commentbox__title-comments {
@@ -59,7 +167,10 @@
 .a4-comments__submit-input {
     @extend .button;
     @extend .button--fullwidth-palm;
+
+    min-width: 6.15 * $spacer;
 }
+
 
 // The shared comments component now uses btn--transparent-bordered, whose
 // poll styles remove the right padding that the Berlin button needs for its
@@ -80,28 +191,6 @@
 .a4-comments__comment-form__heading-comments-allowed {
     @extend h2;
     margin-bottom: 0.75 * $spacer;
-}
-
-.a4-comments__comment-form__actions {
-    @extend .form-actions;
-    margin-top: 0.25 * $spacer;
-}
-
-.a4-comments__comment-form__actions__left {
-    @extend .form-actions__left;
-
-    @media screen and (max-width: $breakpoint-palm) {
-        margin-bottom: 0 !important;
-    }
-}
-
-.a4-comments__comment-form__actions__right {
-    @extend .form-actions__right;
-
-    @media screen and (max-width: $breakpoint-palm) {
-        margin-top: 0 !important;
-        margin-bottom: 0 !important;
-    }
 }
 
 .a4-comments__comment-form__form {
@@ -144,9 +233,10 @@
 }
 
 .a4-comments__author {
+    display: inline-block;
+    margin: 0 0.25 * $spacer 0 0;
     font-weight: bold !important;
-    display: inline;
-    margin-right: 0.5 * $spacer;
+    overflow-wrap: break-word;
 }
 
 .a4-comments__deleted-author {
@@ -161,57 +251,146 @@
 
 .a4-comments__submission-date {
     display: block;
+    color: $gray-light;
+    font-size: $font-size-sm;
+    font-style: normal;
+    margin-bottom: 0.25 * $spacer;
 }
 
 .a4-comments__text {
-    margin-top: $spacer;
-}
-
-.a4-comments__action {
-    margin-left: 12px;
+    margin: 0.75 * $spacer 0;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
 }
 
 .a4-comments__action-bar-container {
     display: flex;
-    max-width: 100%;
-    padding: $em-spacer 0 1.5em 0;
-    overflow-x: scroll;
-    scrollbar-width: none;
-    justify-content: space-between;
-    width: 100%;
-    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.5 * $spacer;
+    align-items: center;
+    justify-content: flex-start;
+    padding: $em-spacer 0 1.5em;
+}
+
+.a4-comments__action-separator {
+    color: $gray;
 }
 
 .a4-comments__action-bar {
-    white-space: nowrap;
     display: flex;
     align-items: center;
+    gap: 0.25 * $spacer;
+    padding: 0.25 * $spacer 0;
 
     button {
-        margin-right: $spacer;
         padding: 0;
     }
 }
 
 .a4-comments__action-bar__btn {
-  color: $link-color;
-  text-decoration: none;
-  
-  &:hover,
-  &:focus {
-    color: darken($link-color, 10%);
-    text-decoration: underline;
-  }
-  
-  .fa,
-  .far,
-  .fas,
-  i[class*="fa-"] {
-    color: inherit; // Inherit from button
-    display: inline;
-    text-align: left;
-    margin-right: 0.5rem;
-  }
+    margin-left: 0 !important;
+    color: $link-color;
+    text-decoration: none;
+
+    &:hover,
+    &:focus {
+        color: darken($link-color, 10%);
+        text-decoration: underline;
+    }
+
+    .fa,
+    .far,
+    .fas,
+    i[class*="fa-"] {
+        margin-right: 0.4em;
+        color: inherit;
+        display: inline;
+        text-align: left;
+    }
+}
+
+.a4-comments__reply-btn {
+    border: none;
+    background-color: transparent;
+}
+
+.a4-comments__replies-toggle {
+    display: flex;
+    align-items: center;
+    padding: 0.5 * $spacer 0;
+    color: $link-color;
+    font-size: $font-size-sm;
+    font-weight: bold;
+
+    i {
+        margin-right: 0.25 * $spacer;
+    }
+}
+
+.a4-comments__reply-form {
+    padding-top: $spacer;
+}
+
+// Child comments: connected to their parent comment with lines.
+.a4-comments__child--list {
+    $child-indent: 4.125 * $spacer;
+
+    margin: 0 0 0 1.25 * $spacer;
+    padding-left: $child-indent;
+
+    .a4-comments__comment,
+    .a4-comments__reply-form {
+        position: relative;
+
+        &:before {
+            content: "";
+            position: absolute;
+            top: calc(#{$spacer} + 1.25rem);
+            left: -1 * $child-indent;
+            width: $child-indent;
+            height: 1px;
+            background-color: $gray-lightest;
+        }
+
+        &:after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -1 * $child-indent;
+            width: 1px;
+            background-color: $gray-lightest;
+        }
+    }
+
+    // The reply form closes the thread.
+    .a4-comments__reply-form:after {
+        bottom: auto;
+        height: calc(#{$spacer} + 1.25rem);
+    }
+
+    // Without a reply form the line stops at the last reply's avatar.
+    > ul:last-child > li:last-child .a4-comments__comment:after {
+        bottom: auto;
+        height: calc(#{$spacer} + 1.25rem);
+    }
+
+    .a4-comments__comment-form__heading-comments-allowed {
+        margin-top: $spacer * 1.8;
+    }
+
+    form {
+        padding-top: $spacer;
+        border-top: solid 1px $gray-lightest;
+    }
+}
+
+.a4-comments__read-btn-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $spacer;
+    margin: 0.5 * $spacer 0;
 }
 
 .a4-comments__login {
@@ -223,38 +402,20 @@
     background-color: $message-light-yellow;
 }
 
-.a4-comments__child--list {
-    margin-left: 2.5em;
-    padding-right: 12px;
+.a4-comments__dropdown-container {
+    flex: 0 0 auto;
     margin-right: 0;
+}
 
-    .a4-comments__box {
-        padding-right: 12px;
+.a4-comments__dropdown {
+    text-align: right;
+
+    i {
+        padding: 0.5 * $spacer;
     }
 
-    .a4-comments__comment-form__heading-comments-allowed {
-        margin-top: $spacer * 1.8;
-    }
-
-    form {
-        padding-top: $spacer;
-        border-top: solid 1px $gray-lightest;
-    }
-
-    &__text {
-        margin-top: $spacer;
-    }
-
-    &__box {
-        padding-top: 0;
-    }
-
-    &__comment {
-        margin-top: $spacer;
-    }
-
-    @media screen and (min-width: $breakpoint-palm) {
-        margin-left: $spacer * 5;
+    .fa-ellipsis-h {
+        transform: rotate(90deg);
     }
 }
 
@@ -263,4 +424,14 @@
     i {
         display: none;
     }
+}
+
+.a4-comments__text--highlighted {
+    padding-left: 0.5 * $padding;
+    border-left: 2px solid $primary;
+}
+
+.a4-comments__comment mark > p {
+    display: inherit;
+    background-color: $message-light-green;
 }

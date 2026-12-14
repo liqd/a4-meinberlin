@@ -25,10 +25,12 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 - Migrate Python dependency management from pip/requirements to uv
 - Kiezradar Bezirk filters now has Gesamtstädtisch at the top of the list
+- Comments: adapt the compact comment layout and hide the textarea placeholders
 
 ### Fixed
 
 - Project create: remove the non-functional image upload field
+- Image upload: restore the platform upload row while keeping the a4 Uppy behaviour
 
 ## v2611.2
 

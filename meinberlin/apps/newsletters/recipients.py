@@ -11,9 +11,10 @@ User = auth.get_user_model()
 def get_newsletter_receivers(receivers, organisation, project=None):
     """Return the users a newsletter with the given settings is sent to.
 
-    This has to mirror ``NewsletterEmail.get_receivers`` and the participant
-    selection in ``DashboardNewsletterCreateView.form_valid`` so that the
-    recipient count shown in the form matches the actual recipients.
+    Used for the live recipient count and the preview. Keep in sync with
+    ``NewsletterEmail.get_receivers`` and the participant selection in
+    ``DashboardNewsletterCreateView.form_valid`` so the displayed count matches
+    the actual recipients.
     """
     verified_emails = EmailAddress.objects.filter(verified=True).values("email")
     users = User.objects.filter(

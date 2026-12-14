@@ -4,11 +4,9 @@ from email.errors import HeaderParseError
 from email.header import decode_header
 from email.header import make_header
 
-from allauth.account.models import EmailAddress
 from bs4 import BeautifulSoup
 from django.apps import apps
 from django.conf import settings
-from django.contrib import auth
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.core.exceptions import ValidationError
@@ -36,7 +34,6 @@ from .forms import NewsletterForm
 from .forms import RestrictedNewsletterForm
 
 Organisation = apps.get_model(settings.A4_ORGANISATIONS_MODEL)
-User = auth.get_user_model()
 
 logger = logging.getLogger(__name__)
 
@@ -284,30 +281,9 @@ class DashboardNewsletterPreviewView(NewsletterPreviewMixin):
         )
 
     def _get_recipient_count(self, newsletter):
-        verified_emails = EmailAddress.objects.filter(verified=True).values("email")
-        receivers = (
-            User.objects.filter(notification_settings__email_newsletter=True)
-            .filter(is_active=True)
-            .filter(email__in=verified_emails)
-        )
-
-        participant_ids = None
-        if newsletter.receivers == models.PROJECT:
-            if not newsletter.project_id:
-                return 0
-            participant_ids = Follow.objects.filter(
-                project_id=newsletter.project_id, enabled=True
-            ).values_list("creator", flat=True)
-        elif newsletter.receivers == models.ORGANISATION:
-            participant_ids = Follow.objects.filter(
-                project__organisation=self.organisation, enabled=True
-            ).values_list("creator", flat=True)
-        elif newsletter.receivers == models.INITIATOR:
-            participant_ids = self.organisation.initiators.values_list("pk", flat=True)
-
-        if participant_ids is None:
-            return receivers.distinct().count()
-        return receivers.filter(id__in=participant_ids).distinct().count()
+        return recipients.get_newsletter_receivers(
+            newsletter.receivers, self.organisation, newsletter.project
+        ).count()
 
     @staticmethod
     def _decode_header(value):

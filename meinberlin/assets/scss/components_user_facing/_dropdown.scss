@@ -89,11 +89,6 @@
 
 // a4-comments dropdown - bootstrap overwrites
 .a4-comments__dropdown {
-    .dropdown-toggle {
-        position: absolute;
-        top: -40px;
-    }
-
     .dropdown-menu {
         --bs-dropdown-min-width: 0; // Bootstrap custom property overwrite
 

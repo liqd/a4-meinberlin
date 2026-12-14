@@ -1,0 +1,52 @@
+{% load i18n %}
+<li class="moderation-item moderation-card{% if not item.is_reviewed %} moderation-card--unread{% endif %}{% if item.is_resolved %} moderation-card--resolved{% endif %}{% if item.is_deleted %} moderation-card--deleted{% endif %}"
+    id="moderation-item-{{ item.key }}">
+    {% include "a4moderation/includes/moderation_item_header.html" %}
+    <form class="moderation-card__edit-form"
+          method="post"
+          action="{% url 'a4moderation:item-edit' project.pk item.type item.pk %}"
+          hx-post="{% url 'a4moderation:item-edit' project.pk item.type item.pk %}"
+          hx-target="closest .moderation-item"
+          hx-swap="outerHTML"
+          hx-disabled-elt="find button[type='submit']">
+        {% csrf_token %}
+        <input type="hidden" name="state" value="{{ state }}">
+        <input type="hidden" name="content_type" value="{{ content_type }}">
+        <input type="hidden" name="ordering" value="{{ ordering }}">
+        {% if feedback_mode %}<input type="hidden" name="feedback" value="1">{% endif %}
+        {% if form.non_field_errors %}<div class="moderation-card__form-errors">{{ form.non_field_errors }}</div>{% endif %}
+        {% if item.is_comment and not feedback_mode %}
+            <div class="moderation-card__field">
+                <label for="{{ form.comment.id_for_label }}">{{ form.comment.label }}</label>
+                {{ form.comment }}
+                {% for error in form.comment.errors %}<p class="moderation-card__form-error">{{ error }}</p>{% endfor %}
+            </div>
+        {% elif item.is_comment %}
+            <div class="moderation-card__field">
+                <label for="{{ form.feedback_text.id_for_label }}">{{ form.feedback_text.label }}</label>
+                {{ form.feedback_text }}
+                {% for error in form.feedback_text.errors %}<p class="moderation-card__form-error">{{ error }}</p>{% endfor %}
+            </div>
+        {% else %}
+            <div class="moderation-card__field">
+                <label for="{{ form.moderator_status.id_for_label }}">{% translate "Status" %}</label>
+                {{ form.moderator_status }}
+            </div>
+            <div class="moderation-card__field">
+                <label for="{{ form.feedback_text.id_for_label }}">{{ form.feedback_text.label }}</label>
+                {{ form.feedback_text }}
+            </div>
+        {% endif %}
+        <div class="moderation-card__edit-actions">
+            <button type="submit" class="moderation-card__action">
+                <i class="fa fa-floppy-disk" aria-hidden="true"></i>
+                <span>{% translate "Save" %}</span>
+            </button>
+            <a class="moderation-card__action"
+               href="{% url 'a4moderation:item-edit' project.pk item.type item.pk %}?cancel=1&state={{ state }}&content_type={{ content_type }}&ordering={{ ordering }}"
+               hx-get="{% url 'a4moderation:item-edit' project.pk item.type item.pk %}?cancel=1&state={{ state }}&content_type={{ content_type }}&ordering={{ ordering }}"
+               hx-target="closest .moderation-item"
+               hx-swap="outerHTML">{% translate "Cancel" %}</a>
+        </div>
+    </form>
+</li>

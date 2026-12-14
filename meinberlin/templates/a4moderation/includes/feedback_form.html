@@ -1,0 +1,12 @@
+{% load i18n %}
+<div class="moderation-feedback-form">
+    <h2 class="moderation-feedback-form__title">{% translate "Official feedback" %}</h2>
+    <form method="post"
+          action="{% url 'a4moderation:item-feedback' project.pk item.type item.pk %}?state={{ state }}">
+        {% include "a4moderation/includes/feedback_form_fields.html" %}
+        <div class="moderation-feedback-form__actions">
+            <a class="button button--light" href="{{ item.detail_url }}">{% translate "Cancel" %}</a>
+            <button class="button" type="submit">{% translate "Save" %}</button>
+        </div>
+    </form>
+</div>

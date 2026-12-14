@@ -94,6 +94,7 @@ INSTALLED_APPS = (
     "adhocracy4.labels",
     "adhocracy4.maps",
     "adhocracy4.maps_react",
+    "adhocracy4.moderation",
     "adhocracy4.modules",
     "adhocracy4.organisations",
     "adhocracy4.phases",
@@ -331,6 +332,10 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 LOGIN_URL = "account_login"
 LOGIN_REDIRECT_URL = "/"
 
+# Comments: the meinBerlin design has no placeholder inside the textarea.
+# adhocracy4 defaults to the shared "Share your thoughts" placeholder.
+A4_COMMENTS_SHOW_PLACEHOLDER = False
+
 # Guest users (django-guest-user)
 A4_ENABLE_GUEST_USERS = True
 GUEST_USER_NAME_SUFFIX_DIGITS = 5
@@ -501,6 +506,11 @@ A4_REPORTABLES = (
     ("meinberlin_mapideas", "mapidea"),
     ("meinberlin_budgeting", "proposal"),
     ("meinberlin_kiezkasse", "proposal"),
+)
+
+A4_MODERATION_ITEMABLES = (
+    ("meinberlin_ideas", "idea"),
+    ("meinberlin_mapideas", "mapidea"),
 )
 
 A4_ACTIONABLES = (

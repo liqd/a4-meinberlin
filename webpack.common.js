@@ -104,6 +104,10 @@ module.exports = {
     init_newsletter_preview_modal: {
       import: './meinberlin/apps/newsletters/assets/init_newsletter_preview_modal.js'
     },
+    moderation: {
+      import: 'adhocracy4/adhocracy4/moderation/assets/moderation.js',
+      dependOn: 'adhocracy4'
+    },
     react_map_teaser: {
       import: './meinberlin/react/plans/react_map_teaser.jsx'
     },

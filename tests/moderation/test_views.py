@@ -98,7 +98,7 @@ def test_dashboard_paginates_projects(client, user, project_factory, module_fact
     assert len(response.context["moderated_projects"]) == 10
     assert response.context["is_paginated"] is True
     assert response.context["page_obj"].paginator.count == 11
-    assert b'class="pagination"' in response.content
+    assert b"moderation-dashboard__pagination" in response.content
     assert b'aria-current="page"' in response.content
 
     response_last_page = client.get(reverse("a4moderation:dashboard"), {"page": 2})

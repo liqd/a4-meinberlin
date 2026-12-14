@@ -1,0 +1,61 @@
+{% load i18n easy_thumbnails_tags %}
+{% if item.is_comment %}
+    {% translate "Edit" as edit_action_label %}
+{% else %}
+    {% translate "Add feedback" as edit_action_label %}
+{% endif %}
+<div class="moderation-card__header">
+    <span class="moderation-card__avatar" aria-hidden="true">
+        {% if item.is_comment %}
+            <i class="fa fa-comment"></i>
+        {% else %}
+            <i class="fa fa-lightbulb"></i>
+        {% endif %}
+    </span>
+    <p class="moderation-card__byline">
+        <strong>{{ item.author }}</strong>
+        {% if item.is_comment %}
+            {% translate "commented on" %}
+        {% else %}
+            {% translate "submitted the idea at" %}
+        {% endif %}
+        <a href="{{ project.get_absolute_url }}">{{ project.name }}</a>
+        <span class="moderation-card__date">· {{ item.created|date:"d.m.Y, H:i" }}</span>
+    </p>
+    <details class="moderation-card__menu">
+        <summary class="moderation-card__menu-button"
+                 aria-label="{% translate 'More actions' %}">
+            <i class="fa fa-ellipsis" aria-hidden="true"></i>
+        </summary>
+        <ul class="moderation-card__menu-list">
+            <li>
+                <form method="post"
+                      action="{% url 'a4moderation:item-read' project.pk item.type item.pk %}"
+                      hx-post="{% url 'a4moderation:item-read' project.pk item.type item.pk %}"
+                      hx-target="closest .moderation-item"
+                      hx-swap="outerHTML">
+                    {% csrf_token %}
+                    <input type="hidden" name="state" value="{{ state }}">
+                    <input type="hidden" name="content_type" value="{{ content_type }}">
+                    <input type="hidden" name="ordering" value="{{ ordering }}">
+                    {% if item.is_reviewed %}
+                        <input type="hidden" name="read" value="0">
+                        <button type="submit" class="moderation-card__menu-action">{% translate "Mark as unread" %}</button>
+                    {% else %}
+                        <input type="hidden" name="read" value="1">
+                        <button type="submit" class="moderation-card__menu-action">{% translate "Mark as read" %}</button>
+                    {% endif %}
+                </form>
+            </li>
+        </ul>
+    </details>
+</div>
+{% if item.status %}
+    <span class="moderation-card__status moderation-card__status--{{ item.status_value }}">{{ item.status }}</span>
+{% endif %}
+{% if item.num_reports %}
+    <span class="moderation-card__reports">
+        <i class="fa fa-triangle-exclamation" aria-hidden="true"></i>
+        {{ item.num_reports }} {% translate "reports" %}
+    </span>
+{% endif %}

@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 
-# The image is built in three stages so that build-only tooling (Node/npm,
+# The image is built in three stages so that build-only tooling (Node/pnpm,
 # compilers, -dev headers, gettext) never ends up in the runtime layer:
 #
-#   assets       -> node + npm, only the compiled JS/CSS is copied over
+#   assets       -> node + pnpm, only the compiled JS/CSS is copied over
 #   python-deps  -> slim python + compilers/headers, only the venv is copied
 #   app          -> slim python + runtime libs + venv + source
 #
@@ -29,11 +29,11 @@ RUN apt-get update \
 # husky installs git hooks and would fail because the build context has no .git.
 ENV HUSKY=0
 
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN corepack enable && pnpm install --frozen-lockfile
 
 COPY . .
-RUN npm run build:prod
+RUN pnpm run build:prod
 
 
 # --- 2. Python dependencies --------------------------------------------------

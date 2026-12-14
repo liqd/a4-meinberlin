@@ -28,6 +28,49 @@
       "allowedVersions": "5.2.3"
     },
     {
+      "description": "Defer ESLint major upgrades until config and plugins are migrated",
+      "matchPackageNames": [
+        "eslint",
+        "/^eslint-/"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "react-leaflet v5 requires React 19",
+      "matchPackageNames": [
+        "react-leaflet",
+        "@react-leaflet/core"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Hold django-polymorphic until coordinated a4 and project migrations",
+      "matchPackageNames": [
+        "django-polymorphic"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "Hold react-router v8 until react-router-dom is upgraded",
+      "matchPackageNames": [
+        "react-router"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
       "matchDepTypes": [
         "dependencies",
         "project.dependencies",

@@ -171,13 +171,6 @@
     min-width: 6.15 * $spacer;
 }
 
-// adhocracy4 #1907 switched the comment submit button to
-// btn--transparent-bordered. The poll styles for that class remove the right
-// padding that the Berlin button needs for its arrow block, so win on
-// specificity.
-.btn.btn--transparent-bordered.a4-comments__submit-input {
-    padding: 0 59px 0 16px;
-}
 
 // The shared comments component now uses btn--transparent-bordered, whose
 // poll styles remove the right padding that the Berlin button needs for its

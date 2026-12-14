@@ -71,10 +71,10 @@ class DashboardNewsletterRecipientCountView(
             models.PROJECT, self.organisation, project
         ).count()
         text = ngettext(
-            "This project has %(count)s follower. "
-            "Your newsletter will be sent to this person.",
-            "This project has %(count)s followers. "
-            "Your newsletter will be sent to these people.",
+            "This project has %(count)s follower who has opted to receive "
+            "newsletters. Your newsletter will be sent to this person.",
+            "This project has %(count)s followers who have opted to receive "
+            "newsletters. Your newsletter will be sent to these people.",
             count,
         ) % {"count": count}
 

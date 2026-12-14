@@ -3966,17 +3966,17 @@ msgstr "Every user of the platform"
 #: meinberlin/apps/newsletters/views.py:62
 #, python-format
 msgid ""
-"This project has %(count)s follower. Your newsletter will be sent to this "
-"person."
+"This project has %(count)s follower who has opted to receive "
+"newsletters. Your newsletter will be sent to this person."
 msgid_plural ""
-"This project has %(count)s followers. Your newsletter will be sent to these "
-"people."
+"This project has %(count)s followers who have opted to receive "
+"newsletters. Your newsletter will be sent to these people."
 msgstr[0] ""
-"This project has %(count)s follower. Your newsletter will be sent to this "
-"person."
+"This project has %(count)s follower who has opted to receive "
+"newsletters. Your newsletter will be sent to this person."
 msgstr[1] ""
-"This project has %(count)s followers. Your newsletter will be sent to these "
-"people."
+"This project has %(count)s followers who have opted to receive "
+"newsletters. Your newsletter will be sent to these people."
 
 #: meinberlin/apps/newsletters/models.py:29
 #: meinberlin/apps/platformemails/models.py:16

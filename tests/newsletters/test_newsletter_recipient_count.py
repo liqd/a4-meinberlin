@@ -115,6 +115,7 @@ def test_recipient_count_counts_only_actual_receivers(
     assert data["visible"] is True
     assert data["count"] == 2
     assert "2 followers" in data["text"]
+    assert "opted to receive newsletters" in data["text"]
     assert "these people" in data["text"]
 
 
@@ -135,6 +136,7 @@ def test_recipient_count_uses_singular_for_one_receiver(
     assert data["count"] == 1
     assert "1 follower" in data["text"]
     assert "1 followers" not in data["text"]
+    assert "opted to receive newsletters" in data["text"]
     assert "this person" in data["text"]
 
 

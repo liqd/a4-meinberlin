@@ -8,8 +8,8 @@ conflicts = [[
 
 [[package]]
 name = "adhocracy4"
-version = "2611.4.dev22+g631d949ba"
-source = { git = "https://github.com/liqd/adhocracy4.git?rev=gg-2026-10-moderation-dashboard#631d949ba99c441910a38ebd410bf7cc3382fb42" }
+version = "2611.4.dev24+g8340a9ee5"
+source = { git = "https://github.com/liqd/adhocracy4.git?rev=gg-2026-10-moderation-dashboard#8340a9ee57e0aae7422d7be3e4df05b84ee25c1c" }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "bleach", extra = ["css"] },

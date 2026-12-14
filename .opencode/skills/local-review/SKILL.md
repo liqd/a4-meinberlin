@@ -34,8 +34,17 @@ Overrides:
   for branches based on dev).
 - `CODERABBIT_GATE` — failure threshold
   `critical|major|minor|trivial|info|none` (default `major`).
-- Exit codes: `0` passed, `2` blocked by major/critical findings, `1`
-  incomplete or setup/authentication failure.
+- Review script exit codes: `0` passed, `2` a finding met the configured gate
+  threshold (`CODERABBIT_GATE`, default `major`), `1` incomplete or
+  setup/authentication failure, `64` usage or configuration errors (for example
+  an unsupported `CODERABBIT_FORMAT`).
+- `make review` and `make review-staged` wrap the script, and GNU Make returns
+  `2` for any failing recipe — including when the script exits `1`. Do not treat
+  a make exit `2` on its own as "findings blocked": read this run's output,
+  including setup errors (which abort before any log is written), instead of
+  trusting a possibly stale log. In agent format the script writes
+  `.coderabbit/last-review.ndjson` and prints a summary; plain format writes
+  `.coderabbit/last-review.txt` and prints no summary.
 
 If CodeRabbit is unavailable or not authenticated, report it and continue with
 the normal test and lint checks. Do not silently skip the review.

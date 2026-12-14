@@ -1,5 +1,5 @@
 onlyBuiltDependencies:
-  - "adhocracy4@https://codeload.github.com/liqd/adhocracy4/tar.gz/be9dce657e9e11d52c75c8a6577d6bd782122b9b"
+  - "adhocracy4@https://codeload.github.com/liqd/adhocracy4/tar.gz/e7ddb0afc4c8032795769af43e730b2944826a5f"
   - dsgvo-video-embed
   - leaflet.markercluster
   - datepicker

@@ -4033,6 +4033,21 @@ msgstr "Initiator*innen Ihrer Organisation"
 msgid "Every user of the platform"
 msgstr "Alle Nutzer*innen der Plattform"
 
+#: meinberlin/apps/newsletters/views.py:62
+#, python-format
+msgid ""
+"This project has %(count)s follower who has opted to receive "
+"newsletters. Your newsletter will be sent to this person."
+msgid_plural ""
+"This project has %(count)s followers who have opted to receive "
+"newsletters. Your newsletter will be sent to these people."
+msgstr[0] ""
+"Diesem Projekt folgt %(count)s Nutzer*in, der/die den Newsletter abonniert "
+"hat. Ihr Newsletter wird an diese Person gesendet."
+msgstr[1] ""
+"Diesem Projekt folgen %(count)s Nutzer*innen, die den Newsletter abonniert "
+"haben. Ihr Newsletter wird an diese Personen gesendet."
+
 #: meinberlin/apps/newsletters/models.py:29
 #: meinberlin/apps/platformemails/models.py:16
 msgid "Sender"

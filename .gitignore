@@ -76,3 +76,6 @@ media/
 
 # sass
 .sass-cache
+
+# CodeRabbit local review output
+.coderabbit/

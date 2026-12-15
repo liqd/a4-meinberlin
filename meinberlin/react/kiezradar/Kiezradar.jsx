@@ -1,6 +1,6 @@
 import React, { Suspense, useState } from 'react'
 import django from 'django'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router'
 import { updateItem } from '../contrib/helpers'
 import { ToggleSwitch } from '../contrib/ToggleSwitch'
 import { alert as Alert } from 'adhocracy4'

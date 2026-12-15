@@ -28,6 +28,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Newsletter: when sending to followers of a specific project, info text displays how many followers
 - Comments: adapt the compact comment layout and hide the textarea placeholders
 - ESLint upgrade to v10
+- React Router upgrade to v8
 
 ### Fixed
 

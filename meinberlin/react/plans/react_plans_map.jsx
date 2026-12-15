@@ -1,7 +1,7 @@
 import React from 'react'
 import { createRoot } from 'react-dom/client'
 import ProjectsListMapBox from '../projects/ProjectsListMapBox'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter } from 'react-router'
 
 function init () {
   const plansMapBox = document.querySelectorAll('[data-map="plans"]')

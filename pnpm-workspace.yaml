@@ -6,6 +6,7 @@ onlyBuiltDependencies:
   - "@parcel/watcher"
   - maplibre-gl
 overrides:
+  adhocracy4: 'https://codeload.github.com/liqd/adhocracy4/tar.gz/e7ddb0afc4c8032795769af43e730b2944826a5f'
   brace-expansion@<2.0.0: '>=1.1.21 <2.0.0'
   colord: '>=2.9.4 <3.0.0'
   cross-spawn: '>=7.1.1 <8.0.0'

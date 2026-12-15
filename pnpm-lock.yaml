@@ -65,7 +65,7 @@ importers:
         version: https://codeload.github.com/liqd/adhocracy4/tar.gz/e7ddb0afc4c8032795769af43e730b2944826a5f(@react-leaflet/core@3.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.2.17)(react-dom@19.3.1(react@19.3.1))(react-leaflet@5.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)
       autoprefixer:
         specifier: 10.6.2
-        version: 10.6.2(postcss@8.5.34)
+        version: 10.6.2(postcss@8.5.35)
       bootstrap:
         specifier: 5.2.3
         version: 5.2.3(@popperjs/core@2.11.8)
@@ -131,7 +131,7 @@ importers:
         version: 1.0.1
       postcss-loader:
         specifier: 8.1.1
-        version: 8.1.1(postcss@8.5.34)(typescript@7.0.2)(webpack@5.104.1)
+        version: 8.1.1(postcss@8.5.35)(typescript@7.0.2)(webpack@5.104.1)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -227,23 +227,23 @@ importers:
         specifier: 0.14.2
         version: 0.14.2(eslint@10.17.0(jiti@1.21.7))(typescript@7.0.2)
       postcss:
-        specifier: 8.5.34
-        version: 8.5.34
+        specifier: 8.5.35
+        version: 8.5.35
       stylelint:
         specifier: 16.12.0
         version: 16.12.0(typescript@7.0.2)
       stylelint-config-standard-scss:
         specifier: 14.0.0
-        version: 14.0.0(postcss@8.5.34)(stylelint@16.12.0(typescript@7.0.2))
+        version: 14.0.0(postcss@8.5.35)(stylelint@16.12.0(typescript@7.0.2))
       stylelint-declaration-strict-value:
         specifier: 1.10.7
         version: 1.10.7(stylelint@16.12.0(typescript@7.0.2))
       terser-webpack-plugin:
         specifier: 5.6.1
-        version: 5.6.1(postcss@8.5.34)(webpack@5.104.1)
+        version: 5.6.1(postcss@8.5.35)(webpack@5.104.1)
       webpack:
         specifier: 5.104.1
-        version: 5.104.1(postcss@8.5.34)(webpack-cli@5.1.4)
+        version: 5.104.1(postcss@8.5.35)(webpack-cli@5.1.4)
       webpack-cli:
         specifier: 5.1.4
         version: 5.1.4(webpack@5.104.1)
@@ -4961,8 +4961,8 @@ packages:
   postcss-value-parser@4.2.0:
     resolution: {integrity: sha512-1NNCs6uurfkVbeXG4S8JFT9t19m45ICnif8zWLd5oPSZ50QnwMfK+H3jv408d4jw/7Bttv5axS5IiHoLaVNHeQ==}
 
-  postcss@8.5.34:
-    resolution: {integrity: sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==}
+  postcss@8.5.35:
+    resolution: {integrity: sha512-BcO2AITrmcLMT9E6ePMePF2b8zIO3bDQrwcojnCZFncJ0V5cdITS09TOST7mj1wm/lCCMPmwkYUX3kY5zdLifA==}
     engines: {node: ^10 || ^12 || >=14}
 
   potpack@2.1.0:
@@ -9908,17 +9908,17 @@ snapshots:
 
   '@webpack-cli/configtest@2.1.1(webpack-cli@5.1.4)(webpack@5.104.1)':
     dependencies:
-      webpack: 5.104.1(postcss@8.5.34)(webpack-cli@5.1.4)
+      webpack: 5.104.1(postcss@8.5.35)(webpack-cli@5.1.4)
       webpack-cli: 5.1.4(webpack@5.104.1)
 
   '@webpack-cli/info@2.0.2(webpack-cli@5.1.4)(webpack@5.104.1)':
     dependencies:
-      webpack: 5.104.1(postcss@8.5.34)(webpack-cli@5.1.4)
+      webpack: 5.104.1(postcss@8.5.35)(webpack-cli@5.1.4)
       webpack-cli: 5.1.4(webpack@5.104.1)
 
   '@webpack-cli/serve@2.0.5(webpack-cli@5.1.4)(webpack@5.104.1)':
     dependencies:
-      webpack: 5.104.1(postcss@8.5.34)(webpack-cli@5.1.4)
+      webpack: 5.104.1(postcss@8.5.35)(webpack-cli@5.1.4)
       webpack-cli: 5.1.4(webpack@5.104.1)
 
   '@xtuc/ieee754@1.2.0': {}
@@ -10099,13 +10099,13 @@ snapshots:
 
   asynckit@0.4.0: {}
 
-  autoprefixer@10.6.2(postcss@8.5.34):
+  autoprefixer@10.6.2(postcss@8.5.35):
     dependencies:
       browserslist: 4.29.6
       caniuse-lite: 1.0.30001832
       fraction.js: 5.3.4
       picocolors: 1.1.1
-      postcss: 8.5.34
+      postcss: 8.5.35
       postcss-value-parser: 4.2.0
 
   available-typed-arrays@1.0.7:
@@ -10134,7 +10134,7 @@ snapshots:
       '@babel/core': 7.29.17
       find-cache-dir: 4.0.0
       schema-utils: 4.3.3
-      webpack: 5.104.1(postcss@8.5.34)(webpack-cli@5.1.4)
+      webpack: 5.104.1(postcss@8.5.35)(webpack-cli@5.1.4)
 
   babel-plugin-istanbul@6.1.1:
     dependencies:
@@ -10427,7 +10427,7 @@ snapshots:
       schema-utils: 4.3.3
       serialize-javascript: 7.1.5
       tinyglobby: 0.2.17
-      webpack: 5.104.1(postcss@8.5.34)(webpack-cli@5.1.4)
+      webpack: 5.104.1(postcss@8.5.35)(webpack-cli@5.1.4)
 
   core-js-compat@3.49.0:
     dependencies:
@@ -10469,16 +10469,16 @@ snapshots:
 
   css-loader@7.1.5(webpack@5.104.1):
     dependencies:
-      icss-utils: 5.1.0(postcss@8.5.34)
-      postcss: 8.5.34
-      postcss-modules-extract-imports: 3.1.0(postcss@8.5.34)
-      postcss-modules-local-by-default: 4.2.0(postcss@8.5.34)
-      postcss-modules-scope: 3.2.1(postcss@8.5.34)
-      postcss-modules-values: 4.0.0(postcss@8.5.34)
+      icss-utils: 5.1.0(postcss@8.5.35)
+      postcss: 8.5.35
+      postcss-modules-extract-imports: 3.1.0(postcss@8.5.35)
+      postcss-modules-local-by-default: 4.2.0(postcss@8.5.35)
+      postcss-modules-scope: 3.2.1(postcss@8.5.35)
+      postcss-modules-values: 4.0.0(postcss@8.5.35)
       postcss-value-parser: 4.2.0
       semver: 7.8.5
     optionalDependencies:
-      webpack: 5.104.1(postcss@8.5.34)(webpack-cli@5.1.4)
+      webpack: 5.104.1(postcss@8.5.35)(webpack-cli@5.1.4)
 
   css-mediaquery@0.1.2: {}
 
@@ -11311,9 +11311,9 @@ snapshots:
     dependencies:
       safer-buffer: 2.1.2
 
-  icss-utils@5.1.0(postcss@8.5.34):
+  icss-utils@5.1.0(postcss@8.5.35):
     dependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
   ignore@5.3.2: {}
 
@@ -12387,7 +12387,7 @@ snapshots:
     dependencies:
       schema-utils: 4.3.3
       tapable: 2.3.3
-      webpack: 5.104.1(postcss@8.5.34)(webpack-cli@5.1.4)
+      webpack: 5.104.1(postcss@8.5.35)(webpack-cli@5.1.4)
 
   minimatch@11.0.13:
     dependencies:
@@ -12668,49 +12668,49 @@ snapshots:
 
   possible-typed-array-names@1.1.0: {}
 
-  postcss-loader@8.1.1(postcss@8.5.34)(typescript@7.0.2)(webpack@5.104.1):
+  postcss-loader@8.1.1(postcss@8.5.35)(typescript@7.0.2)(webpack@5.104.1):
     dependencies:
       cosmiconfig: 9.0.2(typescript@7.0.2)
       jiti: 1.21.7
-      postcss: 8.5.34
+      postcss: 8.5.35
       semver: 7.8.5
     optionalDependencies:
-      webpack: 5.104.1(postcss@8.5.34)(webpack-cli@5.1.4)
+      webpack: 5.104.1(postcss@8.5.35)(webpack-cli@5.1.4)
     transitivePeerDependencies:
       - typescript
 
   postcss-media-query-parser@0.2.3: {}
 
-  postcss-modules-extract-imports@3.1.0(postcss@8.5.34):
+  postcss-modules-extract-imports@3.1.0(postcss@8.5.35):
     dependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
-  postcss-modules-local-by-default@4.2.0(postcss@8.5.34):
+  postcss-modules-local-by-default@4.2.0(postcss@8.5.35):
     dependencies:
-      icss-utils: 5.1.0(postcss@8.5.34)
-      postcss: 8.5.34
+      icss-utils: 5.1.0(postcss@8.5.35)
+      postcss: 8.5.35
       postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
 
-  postcss-modules-scope@3.2.1(postcss@8.5.34):
+  postcss-modules-scope@3.2.1(postcss@8.5.35):
     dependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
       postcss-selector-parser: 7.2.1
 
-  postcss-modules-values@4.0.0(postcss@8.5.34):
+  postcss-modules-values@4.0.0(postcss@8.5.35):
     dependencies:
-      icss-utils: 5.1.0(postcss@8.5.34)
-      postcss: 8.5.34
+      icss-utils: 5.1.0(postcss@8.5.35)
+      postcss: 8.5.35
 
   postcss-resolve-nested-selector@0.1.6: {}
 
-  postcss-safe-parser@7.0.1(postcss@8.5.34):
+  postcss-safe-parser@7.0.1(postcss@8.5.35):
     dependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
-  postcss-scss@4.0.9(postcss@8.5.34):
+  postcss-scss@4.0.9(postcss@8.5.35):
     dependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
   postcss-selector-parser@7.2.1:
     dependencies:
@@ -12718,7 +12718,7 @@ snapshots:
 
   postcss-value-parser@4.2.0: {}
 
-  postcss@8.5.34:
+  postcss@8.5.35:
     dependencies:
       nanoid: 3.3.20
       picocolors: 1.1.1
@@ -13093,7 +13093,7 @@ snapshots:
       neo-async: 2.6.2
     optionalDependencies:
       sass: 1.83.0
-      webpack: 5.104.1(postcss@8.5.34)(webpack-cli@5.1.4)
+      webpack: 5.104.1(postcss@8.5.35)(webpack-cli@5.1.4)
 
   sass@1.83.0:
     dependencies:
@@ -13343,26 +13343,26 @@ snapshots:
     dependencies:
       inline-style-parser: 0.2.7
 
-  stylelint-config-recommended-scss@14.1.0(postcss@8.5.34)(stylelint@16.12.0(typescript@7.0.2)):
+  stylelint-config-recommended-scss@14.1.0(postcss@8.5.35)(stylelint@16.12.0(typescript@7.0.2)):
     dependencies:
-      postcss-scss: 4.0.9(postcss@8.5.34)
+      postcss-scss: 4.0.9(postcss@8.5.35)
       stylelint: 16.12.0(typescript@7.0.2)
       stylelint-config-recommended: 14.0.1(stylelint@16.12.0(typescript@7.0.2))
       stylelint-scss: 6.14.0(stylelint@16.12.0(typescript@7.0.2))
     optionalDependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
   stylelint-config-recommended@14.0.1(stylelint@16.12.0(typescript@7.0.2)):
     dependencies:
       stylelint: 16.12.0(typescript@7.0.2)
 
-  stylelint-config-standard-scss@14.0.0(postcss@8.5.34)(stylelint@16.12.0(typescript@7.0.2)):
+  stylelint-config-standard-scss@14.0.0(postcss@8.5.35)(stylelint@16.12.0(typescript@7.0.2)):
     dependencies:
       stylelint: 16.12.0(typescript@7.0.2)
-      stylelint-config-recommended-scss: 14.1.0(postcss@8.5.34)(stylelint@16.12.0(typescript@7.0.2))
+      stylelint-config-recommended-scss: 14.1.0(postcss@8.5.35)(stylelint@16.12.0(typescript@7.0.2))
       stylelint-config-standard: 36.0.1(stylelint@16.12.0(typescript@7.0.2))
     optionalDependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
   stylelint-config-standard@36.0.1(stylelint@16.12.0(typescript@7.0.2)):
     dependencies:
@@ -13414,9 +13414,9 @@ snapshots:
       micromatch: 4.0.8
       normalize-path: 3.0.0
       picocolors: 1.1.1
-      postcss: 8.5.34
+      postcss: 8.5.35
       postcss-resolve-nested-selector: 0.1.6
-      postcss-safe-parser: 7.0.1(postcss@8.5.34)
+      postcss-safe-parser: 7.0.1(postcss@8.5.35)
       postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
       resolve-from: 5.0.0
@@ -13466,15 +13466,15 @@ snapshots:
 
   tapable@2.3.3: {}
 
-  terser-webpack-plugin@5.6.1(postcss@8.5.34)(webpack@5.104.1):
+  terser-webpack-plugin@5.6.1(postcss@8.5.35)(webpack@5.104.1):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.3.3
       terser: 5.51.4
-      webpack: 5.104.1(postcss@8.5.34)(webpack-cli@5.1.4)
+      webpack: 5.104.1(postcss@8.5.35)(webpack-cli@5.1.4)
     optionalDependencies:
-      postcss: 8.5.34
+      postcss: 8.5.35
 
   terser@5.51.4:
     dependencies:
@@ -13779,7 +13779,7 @@ snapshots:
       import-local: 3.2.0
       interpret: 3.1.1
       rechoir: 0.8.0
-      webpack: 5.104.1(postcss@8.5.34)(webpack-cli@5.1.4)
+      webpack: 5.104.1(postcss@8.5.35)(webpack-cli@5.1.4)
       webpack-merge: 5.10.0
 
   webpack-merge@5.10.0:
@@ -13796,7 +13796,7 @@ snapshots:
 
   webpack-sources@3.5.1: {}
 
-  webpack@5.104.1(postcss@8.5.34)(webpack-cli@5.1.4):
+  webpack@5.104.1(postcss@8.5.35)(webpack-cli@5.1.4):
     dependencies:
       '@types/eslint-scope': 3.7.7
       '@types/estree': 1.0.9
@@ -13820,7 +13820,7 @@ snapshots:
       neo-async: 2.6.2
       schema-utils: 4.3.3
       tapable: 2.3.3
-      terser-webpack-plugin: 5.6.1(postcss@8.5.34)(webpack@5.104.1)
+      terser-webpack-plugin: 5.6.1(postcss@8.5.35)(webpack@5.104.1)
       watchpack: 2.5.2
       webpack-sources: 3.5.1
     optionalDependencies:

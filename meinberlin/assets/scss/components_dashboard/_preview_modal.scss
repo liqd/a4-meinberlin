@@ -3,6 +3,8 @@
 $preview-modal-max-width: 1440px;
 $preview-modal-desktop-frame-inset: 124px;
 $preview-modal-mobile-frame-width: 430px;
+$preview-modal-view-live-breakpoint: 56rem;
+$preview-modal-view-live-breakpoint-down: $preview-modal-view-live-breakpoint - 0.1rem;
 $preview-modal-header-bg: #f5f5f5;
 $preview-modal-body-bg: #ddd;
 
@@ -82,6 +84,12 @@ $preview-modal-body-bg: #ddd;
   width: 40px;
 }
 
+@media screen and (max-width: $preview-modal-view-live-breakpoint-down) {
+  .preview-modal__view-live {
+    display: none;
+  }
+}
+
 @media screen and (max-width: $breakpoint-down) {
   .preview-modal__toggle-btn[data-preview-device="desktop"] {
     display: none;
@@ -97,6 +105,28 @@ $preview-modal-body-bg: #ddd;
   }
 }
 
+.preview-modal__actions {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.preview-modal__view-live {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.preview-modal--mobile .preview-modal__view-live {
+  display: none;
+}
+
 .preview-modal__close {
   align-items: center;
   background: transparent;
@@ -109,10 +139,6 @@ $preview-modal-body-bg: #ddd;
   gap: 8px;
   line-height: 1.5;
   padding: 4px 0;
-  position: absolute;
-  right: 1rem;
-  top: 50%;
-  transform: translateY(-50%);
   white-space: nowrap;
 }
 

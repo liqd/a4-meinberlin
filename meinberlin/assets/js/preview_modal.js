@@ -12,6 +12,12 @@ export function getDefaultPreviewDevice () {
 export function setPreviewDevice (previewModal, device) {
   if (!previewModal) return
 
+  previewModal.classList.remove(
+    'preview-modal--desktop',
+    'preview-modal--mobile'
+  )
+  previewModal.classList.add(`preview-modal--${device}`)
+
   const frame = previewModal.querySelector('.preview-modal__frame')
   if (frame) {
     frame.classList.remove(

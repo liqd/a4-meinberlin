@@ -13,6 +13,22 @@ function initPreviewIframe (previewModal) {
   iframe.addEventListener('load', dispatchEmbedReady)
 }
 
+function dismissPreviewModal (modalRoot) {
+  const closeButton = modalRoot.querySelector('[data-bs-dismiss="modal"]')
+  if (closeButton) {
+    closeButton.click()
+    return
+  }
+
+  // Bootstrap's data API is bound to the same modal instance that opened it.
+  const dismissButton = document.createElement('button')
+  dismissButton.type = 'button'
+  dismissButton.dataset.bsDismiss = 'modal'
+  modalRoot.append(dismissButton)
+  dismissButton.click()
+  dismissButton.remove()
+}
+
 function init () {
   const modalRoot = document.getElementById('modal-root')
   if (!modalRoot) return
@@ -43,6 +59,12 @@ function init () {
       lastPreviewTrigger.blur()
       lastPreviewTrigger = null
     }
+  })
+
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return
+    // Returning via browser back can restore the open modal from bfcache.
+    dismissPreviewModal(modalRoot)
   })
 }
 

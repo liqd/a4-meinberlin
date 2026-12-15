@@ -1,12 +1,9 @@
 import Swiper from 'swiper'
 
-// Needed due to issue with Swiper, issue link: https://github.com/import-js/eslint-plugin-import/issues/2266
-/* eslint-disable import/no-unresolved */
 import { Navigation, Pagination } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
-/* eslint-enable import/no-unresolved */
 
 const createSwiper = ({ rootElement, options }) =>
   new Swiper(rootElement, options)

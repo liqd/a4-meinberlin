@@ -158,7 +158,6 @@ const ProjectsMap = memo(forwardRef(function ProjectsMap ({
 
   useEffect(() => {
     // Debug logging for district and kiezradar overlays
-    // eslint-disable-next-line no-console
     console.log('[Kiezradar][ProjectsMap] filters changed', {
       activeDistricts,
       activeKiezradars,
@@ -207,7 +206,6 @@ const ProjectsMap = memo(forwardRef(function ProjectsMap ({
   const { greyedOutArea, selectionBbox } = useMemo(
     () => {
       if (activeDistrictFeatures.length === 0 && activeKiezradarFeatures.length === 0) {
-        // eslint-disable-next-line no-console
         console.log('[Kiezradar][ProjectsMap] no active districts, skipping mask')
         return { greyedOutArea: null, selectionBbox: null }
       }
@@ -222,7 +220,6 @@ const ProjectsMap = memo(forwardRef(function ProjectsMap ({
       const selectedFeatures = [...selectedDistrictFeatures, ...selectedKiezFeatures]
 
       if (selectedFeatures.length === 0) {
-        // eslint-disable-next-line no-console
         console.log('[Kiezradar][ProjectsMap] active selection without features', {
           activeDistrictFeatures,
           activeKiezradarFeatures
@@ -249,7 +246,6 @@ const ProjectsMap = memo(forwardRef(function ProjectsMap ({
             const nextMask = turf.difference(mask, feature)
 
             if (!nextMask) {
-              // eslint-disable-next-line no-console
               console.log('[Kiezradar][ProjectsMap] mask difference returned null for feature', {
                 index,
                 featureBbox: turf.bbox(feature)
@@ -259,7 +255,6 @@ const ProjectsMap = memo(forwardRef(function ProjectsMap ({
 
             mask = nextMask
           } catch (e) {
-            // eslint-disable-next-line no-console
             console.error('[Kiezradar][ProjectsMap] error while subtracting feature from mask', {
               index,
               error: e
@@ -271,7 +266,6 @@ const ProjectsMap = memo(forwardRef(function ProjectsMap ({
           return { greyedOutArea: null, selectionBbox }
         }
 
-        // eslint-disable-next-line no-console
         console.log('[Kiezradar][ProjectsMap] mask computed', {
           selectionBbox,
           featureCount: selectedFeatures.length
@@ -285,7 +279,6 @@ const ProjectsMap = memo(forwardRef(function ProjectsMap ({
           selectionBbox
         }
       } catch (e) {
-        // eslint-disable-next-line no-console
         console.error('[Kiezradar][ProjectsMap] error while computing mask', e)
         return { greyedOutArea: null, selectionBbox: null }
       }

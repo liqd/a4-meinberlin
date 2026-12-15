@@ -44,7 +44,7 @@ const PresentBox = (props) => {
   }, [])
 
   return (
-    /* eslint-disable multiline-ternary */
+    /* eslint-disable @stylistic/multiline-ternary */
     <>
       {questions.length > 0
         ? (
@@ -62,7 +62,7 @@ const PresentBox = (props) => {
             <p>No questions available at the moment.</p>
           )}
     </>
-    /* eslint-enable multiline-ternary */
+    /* eslint-enable @stylistic/multiline-ternary */
   )
 }
 

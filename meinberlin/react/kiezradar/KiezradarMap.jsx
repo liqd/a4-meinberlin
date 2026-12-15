@@ -1,4 +1,3 @@
-/* eslint-disable no-restricted-syntax */
 import L from 'leaflet'
 import React, { useMemo, useRef, useEffect } from 'react'
 import { createPortal } from 'react-dom'

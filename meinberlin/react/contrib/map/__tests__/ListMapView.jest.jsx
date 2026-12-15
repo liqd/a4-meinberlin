@@ -38,7 +38,6 @@ describe('ListMapView', () => {
       }
     }
 
-    // eslint-disable-next-line n/no-unsupported-features/node-builtins
     useSearchParams.mockImplementation(() => [new URLSearchParams()])
     useFetchedItems.mockImplementation(() => ({ results: mockResults }))
   })
@@ -50,7 +49,6 @@ describe('ListMapView', () => {
   })
 
   it('renders list mode when set in url', () => {
-    // eslint-disable-next-line n/no-unsupported-features/node-builtins
     useSearchParams.mockImplementation(() => [new URLSearchParams({ mode: 'list' })])
     render(<ListMapView map={{}} />)
     expect(screen.getByText('CardList')).toBeTruthy()
@@ -58,7 +56,6 @@ describe('ListMapView', () => {
   })
 
   it('renders map when set in url', () => {
-    // eslint-disable-next-line n/no-unsupported-features/node-builtins
     useSearchParams.mockImplementation(() => [new URLSearchParams({ mode: 'map' })])
     render(<ListMapView map={{}} />)
     expect(screen.queryByText('CardList')).toBeFalsy()

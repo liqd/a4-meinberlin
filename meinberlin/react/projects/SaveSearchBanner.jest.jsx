@@ -1,6 +1,6 @@
 import React from 'react'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
-import { MemoryRouter } from 'react-router-dom'
+import { MemoryRouter } from 'react-router'
 import SaveSearchBanner, { PENDING_SAVE_KEY, getSearchIdentity } from './SaveSearchBanner'
 import { updateItem } from '../contrib/helpers'
 

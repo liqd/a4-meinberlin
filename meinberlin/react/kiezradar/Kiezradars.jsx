@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import django from 'django'
 import KiezradarList from './KiezradarList'
-import { Route, Routes, useLocation, Link } from 'react-router-dom'
+import { Route, Routes, useLocation, Link } from 'react-router'
 import NewKiezradar from './NewKiezradar'
 import EditKiezradar from './EditKiezradar'
 import { alert as Alert, classNames } from 'adhocracy4'

@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import django from 'django'
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import Loading from './Loading'
 import { alert as Alert } from 'adhocracy4'
 import { updateItem } from '../contrib/helpers'

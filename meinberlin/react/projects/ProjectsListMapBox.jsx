@@ -10,7 +10,7 @@ import Spinner from '../contrib/Spinner'
 import { ProjectsControlBar } from './ProjectsControlBar'
 import { filterProjects } from './filter-projects'
 import { getDefaultProjectState, getDefaultState } from './getDefaultState'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router'
 import { toSearchParams } from '../contrib/helpers'
 
 const pageHeader = django.gettext('Kiezradar')

@@ -2592,7 +2592,7 @@ packages:
     hasBin: true
 
   adhocracy4@https://codeload.github.com/liqd/adhocracy4/tar.gz/e7ddb0afc4c8032795769af43e730b2944826a5f:
-    resolution: {tarball: https://codeload.github.com/liqd/adhocracy4/tar.gz/e7ddb0afc4c8032795769af43e730b2944826a5f}
+    resolution: {gitHosted: true, tarball: https://codeload.github.com/liqd/adhocracy4/tar.gz/e7ddb0afc4c8032795769af43e730b2944826a5f}
     version: 1.0.0
     peerDependencies:
       '@react-leaflet/core': ^2.1.0 || ^3.0.0

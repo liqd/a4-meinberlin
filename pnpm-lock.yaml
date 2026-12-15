@@ -206,8 +206,8 @@ importers:
         specifier: 10.17.0
         version: 10.17.0(jiti@1.21.7)
       eslint-plugin-import-x:
-        specifier: 4.20.1
-        version: 4.20.1(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@1.21.7))(typescript@7.0.2))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@1.21.7))(typescript@7.0.2))(eslint-import-resolver-node@0.3.10)(eslint@10.17.0(jiti@1.21.7))
+        specifier: 4.20.2
+        version: 4.20.2(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@1.21.7))(typescript@7.0.2))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@1.21.7))(typescript@7.0.2))(eslint-import-resolver-node@0.3.10)(eslint@10.17.0(jiti@1.21.7))
       eslint-plugin-jsx-a11y:
         specifier: 6.10.2
         version: 6.10.2(eslint@10.17.0(jiti@1.21.7))
@@ -3363,8 +3363,8 @@ packages:
     peerDependencies:
       eslint: '>=8'
 
-  eslint-plugin-import-x@4.20.1:
-    resolution: {integrity: sha512-IcZuM1yJuLoZKuzc8n01LYq3OypwoH3A1n/99GWTkNFLXPrI9m2tRo25cphslqsZS1E2+UEIuRdbn0PIP2l/lQ==}
+  eslint-plugin-import-x@4.20.2:
+    resolution: {integrity: sha512-l0GUt3ZsTJTl+/hyjLDgvqTUbdGhVg2TYfjUvqXEIItxQAh7bF4/2359Y14XLGnV+Hno47VwWXEZ/QSbvj9+VA==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       '@typescript-eslint/parser': '*'
@@ -6069,7 +6069,7 @@ snapshots:
       '@babel/helper-validator-option': 7.29.17
       browserslist: 4.29.6
       lru-cache: 5.1.1
-      semver: 6.3.1
+      semver: 6.3.2
 
   '@babel/helper-create-class-features-plugin@7.29.18(@babel/core@7.29.19)':
     dependencies:
@@ -6080,7 +6080,7 @@ snapshots:
       '@babel/helper-replace-supers': 7.29.17(@babel/core@7.29.19)
       '@babel/helper-skip-transparent-expression-wrappers': 7.29.17
       '@babel/traverse': 7.29.18
-      semver: 6.3.1
+      semver: 6.3.2
     transitivePeerDependencies:
       - supports-color
 
@@ -6089,14 +6089,14 @@ snapshots:
       '@babel/core': 7.29.19
       '@babel/helper-annotate-as-pure': 7.29.17
       regexpu-core: 6.5.5
-      semver: 6.3.1
+      semver: 6.3.2
 
   '@babel/helper-create-regexp-features-plugin@7.29.7(@babel/core@7.29.19)':
     dependencies:
       '@babel/core': 7.29.19
       '@babel/helper-annotate-as-pure': 7.29.7
       regexpu-core: 6.4.0
-      semver: 6.3.1
+      semver: 6.3.2
 
   '@babel/helper-define-polyfill-provider@0.6.8(@babel/core@7.29.19)':
     dependencies:
@@ -10093,7 +10093,7 @@ snapshots:
       '@babel/compat-data': 7.29.17
       '@babel/core': 7.29.19
       '@babel/helper-define-polyfill-provider': 0.6.8(@babel/core@7.29.19)
-      semver: 6.3.1
+      semver: 6.3.2
     transitivePeerDependencies:
       - supports-color
 
@@ -10732,7 +10732,7 @@ snapshots:
       eslint: 10.17.0(jiti@1.21.7)
       eslint-compat-utils: 0.5.1(eslint@10.17.0(jiti@1.21.7))
 
-  eslint-plugin-import-x@4.20.1(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@1.21.7))(typescript@7.0.2))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@1.21.7))(typescript@7.0.2))(eslint-import-resolver-node@0.3.10)(eslint@10.17.0(jiti@1.21.7)):
+  eslint-plugin-import-x@4.20.2(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@1.21.7))(typescript@7.0.2))(@typescript-eslint/utils@8.75.0(eslint@10.17.0(jiti@1.21.7))(typescript@7.0.2))(eslint-import-resolver-node@0.3.10)(eslint@10.17.0(jiti@1.21.7)):
     dependencies:
       cjs-module-lexer: 2.3.0
       comment-parser: 1.4.11
@@ -11469,7 +11469,7 @@ snapshots:
       '@babel/parser': 7.29.18
       '@istanbuljs/schema': 0.1.6
       istanbul-lib-coverage: 3.2.2
-      semver: 6.3.1
+      semver: 6.3.2
     transitivePeerDependencies:
       - supports-color
 
@@ -13061,8 +13061,7 @@ snapshots:
 
   semver@6.3.1: {}
 
-  semver@6.3.2:
-    optional: true
+  semver@6.3.2: {}
 
   semver@7.8.5: {}
 

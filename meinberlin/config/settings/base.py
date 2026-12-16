@@ -415,6 +415,7 @@ BLEACH_LIST = {
     "collapsible-image-editor": {
         "tags": [
             "a",
+            "br",
             "div",
             "em",
             "figcaption",
@@ -442,6 +443,7 @@ BLEACH_LIST = {
         "styles": [
             "aspect-ratio",
             "float",
+            "font-size",
             "height",
             "margin",
             "margin-bottom",

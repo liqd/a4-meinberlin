@@ -205,6 +205,11 @@
         font-size: 0.85em;
     }
 
+    &__editor textarea,
+    &__editor input[type="text"] {
+        border-radius: 0;
+    }
+
     &__nav-button {
         @extend .btn--light;
         min-width: 40px;
@@ -274,6 +279,19 @@
 
     &__btn {
         @extend .btn--light;
+    }
+
+    &__editor &__btn {
+        border: 1px solid $black;
+        border-radius: 0;
+        color: $black;
+
+        &:hover,
+        &:focus,
+        &:active {
+            border-color: $black;
+            color: $black;
+        }
     }
 
     &__btn--active {
@@ -395,19 +413,24 @@
     }
 
     .poll-likert__option {
+        position: relative;
         display: flex;
         flex: 1 1 0;
+        flex-direction: column;
         align-items: center;
-        gap: 8px;
-        min-height: 44px;
-        padding: 6px 8px;
+        justify-content: center;
+        gap: 2px;
+        min-height: 64px;
+        padding: 8px;
         background: $white;
         border: 1px solid $border-color;
+        text-align: center;
     }
 
     .poll-likert__input {
-        position: relative;
-        flex: 0 0 20px;
+        position: absolute;
+        top: 6px;
+        left: 6px;
         width: 20px;
         height: 20px;
         margin: 0;
@@ -434,10 +457,20 @@
         }
     }
 
+    .poll-likert__number {
+        color: $black;
+        font-size: 1.125rem;
+        font-weight: bold;
+        line-height: 1.1;
+        text-align: center;
+    }
+
     .poll-likert__label {
-        flex: 1;
         margin: 0;
-        line-height: 1.3;
+        color: $gray;
+        font-size: 0.75rem;
+        line-height: 1.25;
+        text-align: center;
     }
 
     .poll-likert__no-answer {
@@ -457,8 +490,72 @@
 
     .poll-likert__option--no-answer {
         flex: 0 1 auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 8px;
         width: auto;
+        min-height: 44px;
         max-width: 100%;
+        padding: 6px 8px 6px 36px;
+        text-align: left;
+
+        .poll-likert__label {
+            flex: 1;
+            color: $black;
+            font-size: $font-size-base;
+            text-align: left;
+        }
+    }
+
+    .poll-management__choice .poll-management__likert-number {
+        display: flex;
+        flex: 0 0 2.5em;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.5em;
+        padding: 0 0.5em;
+        background-color: $black;
+        border: 1px solid $black;
+        border-radius: 0;
+        color: $white;
+        font-weight: bold;
+    }
+
+    .poll-management__choice .input-group {
+        position: relative;
+    }
+
+    .poll-management__choice .input-group__input {
+        padding-right: 2.25em;
+        border-radius: 0;
+    }
+
+    .poll-management__choice .poll-management__likert-clear {
+        position: absolute;
+        top: 50%;
+        right: 0.5em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        background: none;
+        border: none;
+        color: $gray;
+        cursor: pointer;
+        transform: translateY(-50%);
+
+        &:disabled {
+            cursor: default;
+            opacity: 0.4;
+        }
+
+        &:hover:not(:disabled) {
+            color: $black;
+        }
+    }
+
+    .poll-management__buttons + .poll-management__confidential {
+        margin-top: $spacer;
     }
 }
 

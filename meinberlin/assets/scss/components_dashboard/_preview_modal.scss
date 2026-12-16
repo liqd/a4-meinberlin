@@ -3,6 +3,8 @@
 $preview-modal-max-width: 1440px;
 $preview-modal-desktop-frame-inset: 124px;
 $preview-modal-mobile-frame-width: 430px;
+
+// Hide View Live before it collides with the centered device toggle.
 $preview-modal-view-live-breakpoint: 56rem;
 $preview-modal-view-live-breakpoint-down: $preview-modal-view-live-breakpoint - 0.1rem;
 $preview-modal-header-bg: #f5f5f5;
@@ -84,12 +86,6 @@ $preview-modal-body-bg: #ddd;
   width: 40px;
 }
 
-@media screen and (max-width: $preview-modal-view-live-breakpoint-down) {
-  .preview-modal__view-live {
-    display: none;
-  }
-}
-
 @media screen and (max-width: $breakpoint-down) {
   .preview-modal__toggle-btn[data-preview-device="desktop"] {
     display: none;
@@ -125,6 +121,12 @@ $preview-modal-body-bg: #ddd;
 
 .preview-modal--mobile .preview-modal__view-live {
   display: none;
+}
+
+@media screen and (max-width: $preview-modal-view-live-breakpoint-down) {
+  .preview-modal__view-live {
+    display: none;
+  }
 }
 
 .preview-modal__close {

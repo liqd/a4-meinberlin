@@ -205,6 +205,11 @@
         font-size: 0.85em;
     }
 
+    &__editor textarea,
+    &__editor input[type="text"] {
+        border-radius: 0;
+    }
+
     &__nav-button {
         @extend .btn--light;
         min-width: 40px;
@@ -274,6 +279,19 @@
 
     &__btn {
         @extend .btn--light;
+    }
+
+    &__editor &__btn {
+        border: 1px solid $black;
+        border-radius: 0;
+        color: $black;
+
+        &:hover,
+        &:focus,
+        &:active {
+            border-color: $black;
+            color: $black;
+        }
     }
 
     &__btn--active {
@@ -381,4 +399,184 @@
 
 .image-upload-hidden-input {
     display: none;
+}
+
+.poll-management__likert {
+    .poll-likert {
+        margin-bottom: 0;
+    }
+
+    .poll-likert__scale {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .poll-likert__option {
+        position: relative;
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-height: 64px;
+        padding: 8px;
+        background: $white;
+        border: 1px solid $border-color;
+        text-align: center;
+    }
+
+    .poll-likert__input {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        background-color: transparent;
+        border: 1px solid $border-color;
+        border-radius: 50%;
+        appearance: none;
+
+        &:checked {
+            background-color: $secondary;
+            border-color: $secondary;
+
+            &:before {
+                content: "\f00c";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                color: $white;
+                font-family: "Font Awesome 6 Free", sans-serif;
+                font-size: 12px;
+                font-weight: 900;
+            }
+        }
+    }
+
+    .poll-likert__number {
+        color: $black;
+        font-size: 1.125rem;
+        font-weight: bold;
+        line-height: 1.1;
+        text-align: center;
+    }
+
+    .poll-likert__label {
+        margin: 0;
+        color: $gray;
+        font-size: 0.75rem;
+        line-height: 1.25;
+        text-align: center;
+    }
+
+    .poll-likert__no-answer {
+        margin-top: 12px;
+    }
+
+    .poll-likert__divider {
+        margin-bottom: 6px;
+        border-top: 1px solid $border-color;
+    }
+
+    .poll-likert__hint {
+        margin-bottom: 6px;
+        color: $gray;
+        font-size: 0.875rem;
+    }
+
+    .poll-likert__option--no-answer {
+        flex: 0 1 auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 8px;
+        width: auto;
+        min-height: 44px;
+        max-width: 100%;
+        padding: 6px 8px 6px 36px;
+        text-align: left;
+
+        .poll-likert__label {
+            flex: 1;
+            color: $black;
+            font-size: $font-size-base;
+            text-align: left;
+        }
+    }
+
+    .poll-management__choice .poll-management__likert-number {
+        display: flex;
+        flex: 0 0 2.5em;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.5em;
+        padding: 0 0.5em;
+        background-color: $black;
+        border: 1px solid $black;
+        border-radius: 0;
+        color: $white;
+        font-weight: bold;
+    }
+
+    .poll-management__choice .input-group {
+        position: relative;
+    }
+
+    .poll-management__choice .input-group__input {
+        padding-right: 2.25em;
+        border-radius: 0;
+    }
+
+    .poll-management__choice .poll-management__likert-clear {
+        position: absolute;
+        top: 50%;
+        right: 0.5em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        background: none;
+        border: none;
+        color: $gray;
+        cursor: pointer;
+        transform: translateY(-50%);
+
+        &:disabled {
+            cursor: default;
+            opacity: 0.4;
+        }
+
+        &:hover:not(:disabled) {
+            color: $black;
+        }
+    }
+
+    .poll-management__buttons + .poll-management__confidential {
+        margin-top: $spacer;
+    }
+}
+
+.poll-management__type-warning {
+    margin: 1.5 * $spacer 0;
+    padding: $spacer;
+    background: $gray-lightest;
+    border: 1px solid $border-color;
+
+    p {
+        margin-bottom: $spacer;
+    }
+}
+
+@media (width <= 37.5em) {
+    .poll-management__likert .poll-likert__scale {
+        flex-direction: column;
+    }
+
+    .poll-management__likert .poll-likert__option {
+        flex: none;
+        width: 100%;
+    }
 }

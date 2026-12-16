@@ -3101,14 +3101,26 @@ msgid "Please select one answer."
 msgstr "Bitte wählen Sie eine Antwort aus."
 
 #, javascript-format
-msgid "Scale point %(number)s"
-msgstr "Skalenpunkt %(number)s"
+msgid "Item %(number)s"
+msgstr "Item %(number)s"
 
-msgid "Add \"No answer\" option"
-msgstr "Antwort „Keine Angabe“ anbieten"
+#, javascript-format
+msgid "Item %(number)s · strongest opposition"
+msgstr "Item %(number)s · stärkste Ablehnung"
+
+#, javascript-format
+msgid "Item %(number)s · Neutral"
+msgstr "Item %(number)s · Neutral"
+
+#, javascript-format
+msgid "Item %(number)s · highest level of support"
+msgstr "Item %(number)s · höchste Zustimmung"
 
 msgid "No answer"
 msgstr "Keine Angabe"
+
+msgid "Clear text"
+msgstr "Text löschen"
 
 msgid "Changing the answer type may delete existing answers to this question."
 msgstr "Das Ändern des Antworttyps kann bestehende Antworten zu dieser Frage löschen."

@@ -759,14 +759,18 @@ body.poll-answering .phase-info {
 }
 
 .poll-likert__option {
+    position: relative;
     display: flex;
     flex: 1 1 0;
+    flex-direction: column;
     align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding: 8px 10px;
+    justify-content: center;
+    gap: 4px;
+    min-height: 72px;
+    padding: 10px;
     background: $white;
     border: 1px solid $border-color;
+    text-align: center;
     cursor: pointer;
     transition: background 0.2s ease-in-out;
 
@@ -776,8 +780,9 @@ body.poll-answering .phase-info {
 }
 
 .poll-likert__input {
-    position: relative;
-    flex: 0 0 24px;
+    position: absolute;
+    top: 8px;
+    left: 8px;
     width: 24px;
     height: 24px;
     margin: 0;
@@ -815,12 +820,20 @@ body.poll-answering .phase-info {
     }
 }
 
-.poll-likert__label {
-    flex: 1;
-    margin: 0;
+.poll-likert__number {
     color: $black;
-    font-size: $font-size-base;
-    line-height: 1.35;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.poll-likert__label {
+    margin: 0;
+    color: $gray;
+    font-size: $font-size-sm;
+    line-height: 1.3;
+    text-align: center;
     cursor: pointer;
 }
 
@@ -841,8 +854,21 @@ body.poll-answering .phase-info {
 
 .poll-likert__option--no-answer {
     flex: 0 1 auto;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
     width: auto;
+    min-height: 44px;
     max-width: 100%;
+    padding: 8px 10px 8px 40px;
+    text-align: left;
+
+    .poll-likert__label {
+        flex: 1;
+        color: $black;
+        font-size: $font-size-base;
+        text-align: left;
+    }
 }
 
 // Likert results

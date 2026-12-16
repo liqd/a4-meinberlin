@@ -22,7 +22,7 @@
     "@maplibre/maplibre-gl-leaflet": "0.1.4",
     "@react-leaflet/core": "^3.0.0",
     "@turf/turf": "^6.5.0",
-    "@babel/runtime": "7.29.19",
+    "@babel/runtime": "7.29.20",
     "@uppy/compressor": "^3.1.0",
     "@uppy/core": "^5.2.0",
     "@uppy/dashboard": "^5.1.1",
@@ -69,10 +69,10 @@
     "timeago.js": "4.0.2"
   },
   "devDependencies": {
-    "@babel/core": "7.29.19",
+    "@babel/core": "7.29.20",
     "@babel/plugin-transform-modules-commonjs": "7.29.17",
-    "@babel/plugin-transform-runtime": "7.29.18",
-    "@babel/preset-env": "7.29.17",
+    "@babel/plugin-transform-runtime": "7.29.20",
+    "@babel/preset-env": "7.29.20",
     "@babel/preset-react": "7.29.17",
     "@eslint/compat": "2.1.1",
     "@testing-library/jest-dom": "6.9.1",

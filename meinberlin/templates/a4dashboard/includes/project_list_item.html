@@ -47,7 +47,7 @@
                         {% if project.is_draft %}
                         {% translate 'Preview' %}
                         {% else %}
-                        {% translate 'View' %}
+                        {% translate 'View Live' %}
                         {% endif %}
                     </a>
                     <a href="{% url 'a4dashboard:project-edit' project_slug=project.slug %}"

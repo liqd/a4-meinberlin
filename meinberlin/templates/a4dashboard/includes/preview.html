@@ -3,12 +3,13 @@
 {% if project|is_external %}
 <a href="{{ project|project_url }}"
    target="_blank"
+   rel="noopener noreferrer"
    class="btn btn--light btn--full u-spacer-bottom">
     <i class="fa fa-eye" aria-hidden="true"></i>
     {% if project.is_draft %}
     {% translate 'Preview' %}
     {% else %}
-    {% translate 'View' %}
+    {% translate 'View Live' %}
     {% endif %}
 </a>
 {% else %}
@@ -26,4 +27,12 @@
     {% translate 'View' %}
     {% endif %}
 </a>
+{% if not project.is_draft %}
+<a href="{{ project|project_url }}"
+   target="_self"
+   class="btn btn--light btn--full u-spacer-bottom">
+    <i class="fa fa-eye" aria-hidden="true"></i>
+    {% translate 'View Live' %}
+</a>
+{% endif %}
 {% endif %}

@@ -32,6 +32,8 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 ### Fixed
 
+- Idea and map idea submission: let the description editor grow with its
+  content up to 400px instead of keeping it at a fixed height
 - Project create: remove the non-functional image upload field
 - Image upload: restore the platform upload row while keeping the a4 Uppy behaviour
 - Moderation: list comment replies as own items, keep moderator feedback in the

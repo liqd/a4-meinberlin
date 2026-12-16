@@ -23,7 +23,7 @@ dependencies = [
     "wagtail==7.4.4",
     "whitenoise==6.9.0",
     "zeep==4.3.3",
-    "drf-spectacular==0.28.0",
+    "drf-spectacular==0.30.0",
 
     # Inherited a4-core requirements
     "celery[redis]==5.7.0",

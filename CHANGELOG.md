@@ -45,6 +45,10 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
   overview sorting on change, and fix the expand/collapse behaviour of long
   texts.
 
+### Security
+
+- Fix stored XSS in notifications, project hero descriptions and offline event descriptions
+
 ## v2611.2
 
 - Moderation dashboard for project moderators: review comments and ideas, mark as read or resolved, filter and sort, edit inline and delete comments

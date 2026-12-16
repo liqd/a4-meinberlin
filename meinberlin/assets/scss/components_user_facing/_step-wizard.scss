@@ -122,10 +122,14 @@
     border-bottom: 0 !important;
 }
 
+// Grow the description editor with its content until it reaches 400px. From
+// then on the editor scrolls internally instead of pushing the page further.
 .step-wizard__step .ck.ck-editor .ck-editor__main > .ck-editor__editable {
     border: 2px solid $black;
     min-height: 96px;
-    height: 96px;
+    max-height: 400px;
+    height: auto;
+    overflow-y: auto;
 }
 
 .step-wizard__step--location {

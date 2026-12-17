@@ -49,6 +49,13 @@
         "patch"
       ],
       "automerge": true
+    },
+    {
+      "groupName": "all minor and patch updates",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ]
     }
   ],
   "digest": {

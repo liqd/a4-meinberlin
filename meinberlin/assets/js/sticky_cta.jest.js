@@ -8,6 +8,7 @@ class MockIntersectionObserver {
     this.callback = callback
     this.options = options
     this.targets = []
+    this.disconnected = false
     createdObservers.push(this)
   }
 
@@ -15,7 +16,9 @@ class MockIntersectionObserver {
     this.targets.push(target)
   }
 
-  disconnect () {}
+  disconnect () {
+    this.disconnected = true
+  }
 
   trigger (entries) {
     this.callback(entries)
@@ -153,5 +156,49 @@ describe('sticky CTA visibility', () => {
     buildPage({ bar: false })
 
     expect(init(document)).toBeNull()
+  })
+
+  it('disconnects the previous observer when reinitializing', () => {
+    buildPage({ sourceVisible: true })
+    const firstObserver = init(document)
+
+    buildPage({ sourceVisible: true })
+    init(document)
+
+    expect(firstObserver.disconnected).toBe(true)
+  })
+
+  it('initializes embedded sticky CTAs on a4.embed.ready', () => {
+    const { bar } = buildPage({ sourceVisible: true })
+
+    document.dispatchEvent(new Event('a4.embed.ready'))
+
+    expect(createdObservers).toHaveLength(1)
+    expect(bar.hidden).toBe(true)
+  })
+
+  it('initializes immediately when DOMContentLoaded has already fired', () => {
+    const readyStateDescriptor = Object.getOwnPropertyDescriptor(document, 'readyState')
+    Object.defineProperty(document, 'readyState', {
+      configurable: true,
+      value: 'complete'
+    })
+
+    try {
+      const { bar } = buildPage({ sourceVisible: true })
+
+      jest.isolateModules(function () {
+        require('./sticky_cta')
+      })
+
+      expect(createdObservers).toHaveLength(1)
+      expect(bar.hidden).toBe(true)
+    } finally {
+      if (readyStateDescriptor) {
+        Object.defineProperty(document, 'readyState', readyStateDescriptor)
+      } else {
+        delete document.readyState
+      }
+    }
   })
 })

@@ -1,3 +1,5 @@
+let activeObserver = null
+
 function isInViewport (element) {
   const rect = element.getBoundingClientRect()
   return (
@@ -9,6 +11,11 @@ function isInViewport (element) {
 }
 
 export function init (root) {
+  if (activeObserver) {
+    activeObserver.disconnect()
+    activeObserver = null
+  }
+
   const scope = root || document
   if (!scope || !scope.querySelectorAll) return null
 
@@ -54,12 +61,21 @@ export function init (root) {
   sources.forEach(function (source) {
     observer.observe(source)
   })
+  activeObserver = observer
 
   return observer
 }
 
 if (typeof document !== 'undefined') {
-  document.addEventListener('DOMContentLoaded', function () {
+  function initialize () {
     init(document)
-  }, false)
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initialize, false)
+  } else {
+    initialize()
+  }
+
+  document.addEventListener('a4.embed.ready', initialize, false)
 }

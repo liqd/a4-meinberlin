@@ -20,6 +20,10 @@
             outline-offset: -1px;
         }
 
+        &[aria-invalid="true"] {
+            border-color: $text-error;
+        }
+
         &.a4-textarea-with-counter__textarea--open {
             min-height: 86px;
             max-height: 86px;

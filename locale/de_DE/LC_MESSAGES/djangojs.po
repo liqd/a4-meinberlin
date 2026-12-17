@@ -656,6 +656,16 @@ msgstr "Frage"
 msgid "Do not display answers publicly"
 msgstr "Eingehende Antworten werden nicht öffentlich angezeigt"
 
+#: adhocracy4/polls/static/PollDashboard/QuestionEditor.jsx:19
+#: adhocracy4/polls/static/PollDetail/PollChoice.jsx:12
+#: adhocracy4/polls/static/PollDetail/PollQuestionLayout.jsx:7
+msgid "Mandatory question"
+msgstr "Pflichtfrage"
+
+#: adhocracy4/polls/static/PollDashboard/QuestionEditor.jsx:20
+msgid "Participants must answer this question before submitting."
+msgstr "Teilnehmende müssen diese Frage beantworten, bevor sie absenden können."
+
 #: adhocracy4/polls/static/PollDashboard/EditPollOpenQuestion.jsx:59
 #: adhocracy4/polls/static/PollDashboard/EditPollQuestion.jsx:131
 #: adhocracy4/polls/static/PollDashboard/HelptextForm.jsx:11
@@ -1075,6 +1085,10 @@ msgstr ""
 msgid "Questions"
 msgstr "Fragen"
 
+#: adhocracy4/polls/static/PollDashboard/PollManagement.jsx:28
+msgid "Remove all mandatory markers"
+msgstr "Alle Pflichtmarkierungen entfernen"
+
 #: adhocracy4/polls/static/PollDashboard/PollManagement.jsx:32
 msgid "The poll could not be updated (HTTP %(status)s). Please try again."
 msgstr ""
@@ -1170,6 +1184,10 @@ msgstr "Frage ausklappen"
 msgid "Collapse question"
 msgstr "Frage einklappen"
 
+#: adhocracy4/polls/static/PollDashboard/QuestionListItem.jsx:15
+msgid "Mandatory"
+msgstr "Pflichtfrage"
+
 #: adhocracy4/polls/static/PollDetail/ChoiceRow.jsx:8
 msgid "Selected"
 msgstr "Ausgewählt"
@@ -1235,6 +1253,10 @@ msgid ""
 msgstr ""
 "Die Antworten auf diese Frage sind nur für die Initiator*innen dieses "
 "Projekts sichtbar."
+
+#: adhocracy4/polls/static/PollDetail/PollQuestions.jsx:174
+msgid "* Mandatory question"
+msgstr "* Pflichtfrage"
 
 #: adhocracy4/polls/static/PollDetail/QuestionFunnel.jsx:118
 msgid "Question %(current)s of %(total)s"
@@ -1320,6 +1342,10 @@ msgstr ""
 #: adhocracy4/polls/static/PollDetail/utils/alerts.js:20
 msgid "Please answer all questions before submitting."
 msgstr ""
+
+#: adhocracy4/polls/static/PollDetail/utils/alerts.js:23
+msgid "Please answer this question to continue."
+msgstr "Bitte beantworten Sie diese Frage, um fortzufahren."
 
 #: adhocracy4/polls/static/PollDetail/utils/alerts.js:25
 msgid "Please complete the captcha before submitting."

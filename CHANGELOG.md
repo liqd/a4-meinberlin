@@ -21,6 +21,8 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Add an "Add to calendar" button to event pages with links for Apple Calendar, Google Calendar, Outlook and an iCalendar (.ics) download
 - Idea and map idea submission: multi step form with progress indicator
 - Add back View Live button to project detail, also to preview modal
+- Polls: initiators can mark questions as mandatory; participants have to
+  answer them before continuing or submitting
 
 ### Changed
 

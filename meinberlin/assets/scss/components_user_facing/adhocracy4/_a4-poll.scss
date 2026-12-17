@@ -10,6 +10,12 @@
     padding-bottom: $spacer;
 }
 
+.poll__mandatory-hint {
+    margin: 0 0 $spacer;
+    color: $text-light;
+    font-size: $font-size-sm;
+}
+
 .poll {
     h2 {
         margin: 0 0 1.5 * $spacer;
@@ -39,6 +45,16 @@
     font-size: 22px;
     font-weight: 700;
     line-height: 26px;
+}
+
+.poll__question-required {
+    margin-left: 0.25em;
+}
+
+.poll .field-error {
+    margin: 0.5 * $spacer 0 0;
+    color: $text-error;
+    font-size: $font-size-sm;
 }
 
 .poll__help-text {
@@ -75,6 +91,10 @@
     }
 }
 
+.poll__mandatory-hint + .poll-question-funnel .poll-progress {
+    margin-top: 0;
+}
+
 .poll-question-header {
     margin-bottom: 0.5 * $spacer;
     color: $black;
@@ -90,6 +110,12 @@
 
 .poll-choice {
     position: relative;
+
+    &:focus-within {
+        outline: 2px solid $secondary;
+        outline-offset: -2px;
+    }
+
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -171,6 +197,12 @@
                 border-color: $border-color;
             }
         }
+    }
+}
+
+.poll--question--error {
+    .poll-choice {
+        border-color: $text-error;
     }
 }
 
@@ -370,20 +402,23 @@
     padding-right: 53px;
 }
 
-.btn.btn--transparent {
-    min-height: 32px;
-    padding: 4px 0;
-    background-color: transparent;
-    border-color: transparent;
-    font-size: 16px;
-    line-height: 24px;
+.poll-start-screen,
+.poll-question-funnel {
+    .btn.btn--transparent {
+        min-height: 44px;
+        padding: 10px 0;
+        background-color: transparent;
+        border-color: transparent;
+        font-size: 16px;
+        line-height: 24px;
 
-    &:focus,
-    &:hover,
-    &:active {
-        background-color: transparent !important;
-        border-color: transparent !important;
-        text-decoration: underline;
+        &:focus,
+        &:hover,
+        &:active {
+            background-color: transparent !important;
+            border-color: transparent !important;
+            text-decoration: underline;
+        }
     }
 }
 
@@ -404,6 +439,15 @@
     &:hover {
         border-color: $black;
         text-decoration: underline;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+
+        &:hover {
+            text-decoration: none;
+        }
     }
 }
 

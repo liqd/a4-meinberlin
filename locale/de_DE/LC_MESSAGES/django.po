@@ -1156,6 +1156,10 @@ msgstr "Ihre Antwort auf das Captcha war falsch."
 msgid "Something about the answer to the captcha was wrong."
 msgstr "Etwas an der Antwort auf das Captcha war falsch."
 
+#: adhocracy4/polls/api.py:220
+msgid "Please provide your votes."
+msgstr "Bitte geben Sie Ihre Antworten an."
+
 #: adhocracy4/polls/api.py:252 adhocracy4/polls/api.py:264
 #, python-format
 msgid "Answer must be at most %(max_length)d characters long."
@@ -1181,6 +1185,10 @@ msgstr "Doppelte choices erkannt."
 #: adhocracy4/polls/api.py:340
 msgid "Multiple choice disabled for question."
 msgstr "Mehrfachantworten nicht möglich für diese Frage."
+
+#: adhocracy4/polls/api.py:371
+msgid "Please answer this question to continue."
+msgstr "Bitte beantworten Sie diese Frage, um fortzufahren."
 
 #: adhocracy4/polls/dashboard.py:15 meinberlin/apps/dashboard/blueprints.py:188
 msgid "Poll"
@@ -1264,6 +1272,14 @@ msgstr ""
 "Einzelne Antworten werden nicht öffentlich angezeigt. Nur die Gesamtzahl der "
 "Einreichungen ist sichtbar."
 
+#: adhocracy4/polls/models.py:91
+msgid "Mandatory question"
+msgstr "Pflichtfrage"
+
+#: adhocracy4/polls/models.py:92
+msgid "Participants have to answer this question before submitting."
+msgstr "Teilnehmer*innen müssen diese Frage beantworten, bevor sie absenden."
+
 #: adhocracy4/polls/models.py:96
 msgid "Image for Question"
 msgstr "Bild für Frage"
@@ -1341,6 +1357,10 @@ msgstr "Umfragen"
 msgid "Please provide a descriptive alt text for the question image."
 msgstr ""
 "Bitte geben Sie einen beschreibenden Alternativtext für das Fragenbild an."
+
+#: adhocracy4/polls/services.py:135
+msgid "A mandatory question needs at least one answer option."
+msgstr "Eine Pflichtfrage benötigt mindestens eine Antwortoption."
 
 #: adhocracy4/polls/templates/a4polls/poll_detail.html:6
 msgid "Start poll"

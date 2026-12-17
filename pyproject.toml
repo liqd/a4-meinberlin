@@ -23,7 +23,7 @@ dependencies = [
     "wagtail==7.4.4",
     "whitenoise==6.9.0",
     "zeep==4.3.3",
-    "drf-spectacular==0.28.0",
+    "drf-spectacular==0.30.0",
 
     # Inherited a4-core requirements
     "celery[redis]==5.7.0",
@@ -53,13 +53,13 @@ prod = [
 
 [dependency-groups]
 dev = [
-    "black==26.10.1",
+    "black==26.12.0",
     "coveralls==4.1.0",
     "django-debug-toolbar==4.4.6",
-    "djlint==1.54.8",
+    "djlint==1.54.9",
     "factory-boy==3.3.3",
     "Faker==33.1.0",
-    "flake8==7.1.1",
+    "flake8==7.5.0",
     "freezegun==1.5.5",
     "isort==5.13.2",
     "psycopg[binary]==3.2.3",

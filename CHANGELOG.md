@@ -24,6 +24,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 ### Changed
 
+- Idea, map idea and budgeting pages: show the sticky bottom participation CTA only after the top create CTA has scrolled out of view
 - Migrate Python dependency management from pip/requirements to uv
 - Kiezradar Bezirk filters now has Gesamtstädtisch at the top of the list
 - Newsletter: when sending to followers of a specific project, info text displays how many followers

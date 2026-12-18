@@ -12,7 +12,7 @@ jobs:
     # Use your self-built image as container for the entire job
     container: ghcr.io/${{ github.repository }}/ci-base:latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Start PostgreSQL and Redis
         run: |
           sudo service postgresql start

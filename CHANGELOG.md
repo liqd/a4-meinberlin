@@ -21,9 +21,13 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Add an "Add to calendar" button to event pages with links for Apple Calendar, Google Calendar, Outlook and an iCalendar (.ics) download
 - Idea and map idea submission: multi step form with progress indicator
 - Kiezradar: offer a save-search banner after a search. Logged-in users see it at most once every 30 days; logged-out users see it once per search run and can save the search automatically after logging in
+- Add back View Live button to project detail, also to preview modal
+- Polls: initiators can mark questions as mandatory; participants have to
+  answer them before continuing or submitting
 
 ### Changed
 
+- Idea, map idea and budgeting pages: show the sticky bottom participation CTA only after the top create CTA has scrolled out of view
 - Migrate Python dependency management from pip/requirements to uv
 - Kiezradar Bezirk filters now has Gesamtstädtisch at the top of the list
 - Newsletter: when sending to followers of a specific project, info text displays how many followers
@@ -44,6 +48,10 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
   keep the selected content type when switching tabs, submit the project
   overview sorting on change, and fix the expand/collapse behaviour of long
   texts.
+
+### Security
+
+- Fix stored XSS in notifications, project hero descriptions and offline event descriptions
 
 ## v2611.2
 

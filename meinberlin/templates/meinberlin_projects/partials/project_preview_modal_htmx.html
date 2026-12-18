@@ -1,5 +1,5 @@
-{% load i18n %}
-<div class="preview-modal">
+{% load i18n meinberlin_project_tags %}
+<div class="preview-modal preview-modal--desktop">
     <div class="modal-content">
         <div class="modal-header preview-modal__header">
             <h2 id="project-preview-modal-label" class="visually-hidden">
@@ -29,12 +29,22 @@
                     </span>
                 </button>
             </div>
-            <button type="button"
-                    class="preview-modal__close"
-                    data-bs-dismiss="modal">
-                <span class="preview-modal__close-label">{% translate 'Close preview mode' %}</span>
-                <i class="fa fa-times preview-modal__close-icon" aria-hidden="true"></i>
-            </button>
+            <div class="preview-modal__actions">
+                {% if not project.is_draft %}
+                <a href="{{ project|project_url }}"
+                   target="_self"
+                   class="btn btn--light preview-modal__view-live">
+                    <i class="fa fa-eye" aria-hidden="true"></i>
+                    {% translate 'View Live' %}
+                </a>
+                {% endif %}
+                <button type="button"
+                        class="preview-modal__close"
+                        data-bs-dismiss="modal">
+                    <span class="preview-modal__close-label">{% translate 'Close preview mode' %}</span>
+                    <i class="fa fa-times preview-modal__close-icon" aria-hidden="true"></i>
+                </button>
+            </div>
         </div>
         <div class="modal-body preview-modal__body">
             <div id="project-preview-frame" class="preview-modal__frame preview-modal__frame--desktop">

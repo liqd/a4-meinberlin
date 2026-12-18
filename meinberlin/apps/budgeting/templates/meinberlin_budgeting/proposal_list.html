@@ -1,19 +1,19 @@
 {% extends extends %}
 {% load i18n discovery_tags static maps_tags react_proposals widget_tweaks rules contrib_tags %}
 {% block extra_js %}
-    <script type="text/javascript" src="{% static 'a4maps_display_points.js' %}"></script>
-    <script type="text/javascript" src="{% static 'budget_proposals.js' %}"></script>
+    <script src="{% static 'a4maps_display_points.js' %}"></script>
+    <script src="{% static 'budget_proposals.js' %}"></script>
     {{ block.super }}
 {% endblock extra_js %}
 {% block extra_css %}
     {{ block.super }}
-    <link type="text/css" href="{% static 'a4maps_display_points.css' %}" rel="stylesheet"/>
+    <link href="{% static 'a4maps_display_points.css' %}" rel="stylesheet"/>
 {% endblock extra_css %}
 
 {% block project_action %}
     {% has_or_would_have_perm 'meinberlin_budgeting.add_proposal' request.user module as propose_allowed %}
     {% if propose_allowed %}
-        <a href="{% url 'meinberlin_budgeting:proposal-create' module_slug=module.slug %}" class="button">
+        <a href="{% url 'meinberlin_budgeting:proposal-create' module_slug=module.slug %}" data-sticky-cta-source class="button">
             {% translate 'Submit proposal' %}
         </a>
     {% endif %}

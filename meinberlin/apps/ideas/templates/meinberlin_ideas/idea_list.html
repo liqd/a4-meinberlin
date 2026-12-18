@@ -2,14 +2,14 @@
 {% load i18n static discovery_tags react_ideas %}
 
 {% block extra_js %}
-    <script type="text/javascript" src="{% static 'ideas.js' %}"></script>
+    <script src="{% static 'ideas.js' %}"></script>
     {{ block.super }}
 {% endblock extra_js %}
 
 {% block project_action %}
     {% has_or_would_have_perm 'meinberlin_ideas.add_idea' request.user module as propose_allowed %}
     {% if propose_allowed %}
-        <a href="{% url 'meinberlin_ideas:idea-create' module_slug=module.slug %}" class="button">
+        <a href="{% url 'meinberlin_ideas:idea-create' module_slug=module.slug %}" data-sticky-cta-source class="button">
             {% translate 'Submit idea' %}
         </a>
     {% endif %}

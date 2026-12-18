@@ -70,6 +70,9 @@ export function useCreateSearchProfile ({
 
     try {
       const response = await updateItem(params, searchProfilesApiUrl, 'POST')
+      if (!response.ok) {
+        throw new Error(errorCreatingSearchProfile)
+      }
       const searchProfile = await response.json()
 
       onSearchProfileCreate(searchProfile)

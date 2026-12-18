@@ -29,6 +29,9 @@ function init () {
     const searchProfilesApiUrl = el.getAttribute('data-search-profiles-api-url')
     const searchProfilesUrl = el.getAttribute('data-search-profiles-url')
     const searchProfilesCount = JSON.parse(el.getAttribute('data-search-profiles-count'))
+    const showSaveSearchBanner = JSON.parse(el.getAttribute('data-show-save-search-banner'))
+    const saveSearchBannerMarkUrl = el.getAttribute('data-save-search-banner-mark-url')
+    const notificationSettingsUrl = el.getAttribute('data-notification-settings-url')
     const isAuthenticated = JSON.parse(el.getAttribute('data-is-authenticated'))
     const isGuestUser = JSON.parse(el.getAttribute('data-is-guest-user'))
     const projectStatus = JSON.parse(el.getAttribute('data-project-status'))
@@ -60,6 +63,9 @@ function init () {
             searchProfilesApiUrl={searchProfilesApiUrl}
             searchProfilesUrl={searchProfilesUrl}
             searchProfilesCount={searchProfilesCount}
+            showSaveSearchBanner={showSaveSearchBanner}
+            saveSearchBannerMarkUrl={saveSearchBannerMarkUrl}
+            notificationSettingsUrl={notificationSettingsUrl}
             isAuthenticated={isAuthenticated}
             isGuestUser={isGuestUser}
             projectStatus={projectStatus}

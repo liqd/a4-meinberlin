@@ -58,7 +58,7 @@ dev = [
     "django-debug-toolbar==9.0.0",
     "djlint==1.54.9",
     "factory-boy==3.3.3",
-    "Faker==33.3.1",
+    "Faker==40.83.0",
     "flake8==7.5.0",
     "freezegun==1.5.5",
     "isort==5.13.2",

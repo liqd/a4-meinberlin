@@ -18,7 +18,7 @@ ARG PYTHON_IMAGE=python:3.15-slim-bookworm
 
 # --- 1. Frontend assets ------------------------------------------------------
 
-FROM node:22-bookworm-slim AS assets
+FROM node:26-bookworm-slim AS assets
 
 WORKDIR /app
 

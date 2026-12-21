@@ -58,6 +58,53 @@
       ]
     },
     {
+      "description": "Group remaining major updates into infrastructure updates",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": "major infrastructure updates",
+      "groupSlug": "major-infrastructure"
+    },
+    {
+      "description": "Group major Python updates",
+      "matchDatasources": [
+        "pypi"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": "major Python updates",
+      "groupSlug": "major-python"
+    },
+    {
+      "description": "Group major frontend runtime updates",
+      "matchDatasources": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "dependencies"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": "major frontend runtime updates",
+      "groupSlug": "major-frontend-runtime"
+    },
+    {
+      "description": "Group major frontend tooling updates",
+      "matchDatasources": [
+        "npm"
+      ],
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "groupName": "major frontend tooling updates",
+      "groupSlug": "major-frontend-tooling"
+    },
+    {
       "description": "pnpm-workspace overrides are security pins managed manually via pnpm audit",
       "matchManagers": [
         "npm"

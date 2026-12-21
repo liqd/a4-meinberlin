@@ -58,6 +58,24 @@
       ]
     },
     {
+      "description": "Require dashboard approval for major updates",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Hold django-polymorphic until coordinated adhocracy4 and project migrations",
+      "matchPackageNames": [
+        "django-polymorphic"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "enabled": false
+    },
+    {
       "description": "pnpm-workspace overrides are security pins managed manually via pnpm audit",
       "matchManagers": [
         "npm"

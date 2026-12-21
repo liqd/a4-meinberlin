@@ -14,7 +14,7 @@
 # Both Python stages must use the same image: the venv is built in one stage
 # and copied into the other, and it references the interpreter and bytecode of
 # that exact Python build.
-ARG PYTHON_IMAGE=python:3.12-slim-bookworm
+ARG PYTHON_IMAGE=python:3.15-slim-bookworm
 
 # --- 1. Frontend assets ------------------------------------------------------
 
@@ -58,7 +58,7 @@ RUN apt-get update \
 
 WORKDIR /app
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.17 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
 COPY pyproject.toml uv.lock ./
 # The prod extra instead of the dev group: the image only needs to run the

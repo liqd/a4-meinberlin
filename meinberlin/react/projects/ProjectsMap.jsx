@@ -243,7 +243,7 @@ const ProjectsMap = memo(forwardRef(function ProjectsMap ({
 
         selectedFeatures.forEach((feature, index) => {
           try {
-            const nextMask = turf.difference(mask, feature)
+            const nextMask = turf.difference(turf.featureCollection([mask, feature]))
 
             if (!nextMask) {
               console.log('[Kiezradar][ProjectsMap] mask difference returned null for feature', {

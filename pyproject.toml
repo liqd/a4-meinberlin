@@ -1,7 +1,7 @@
 [project]
 name = "meinberlin"
 version = "0"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.15,<3.16"
 
 dependencies = [
     # A4
@@ -15,13 +15,13 @@ dependencies = [
     "django-csp==4.0",
     "django-guest-user",
     "djangorestframework-gis==1.3.0",
-    "redis==8.1.0",
-    "requests==2.33.0",
-    "requests-mock==1.11.0",
-    "sentry-sdk[django]==2.34.1",
+    "redis==8.2.1",
+    "requests==2.34.2",
+    "requests-mock==1.12.1",
+    "sentry-sdk[django]==2.78.0",
     "urllib3==2.8.1",
     "wagtail==7.4.4",
-    "whitenoise==6.9.0",
+    "whitenoise==6.12.0",
     "zeep==4.3.3",
     "drf-spectacular==0.30.0",
 
@@ -29,18 +29,18 @@ dependencies = [
     "celery[redis]==5.7.0",
     "kombu==5.7.0",
     "granian==2.8.10",
-    "django-allauth==65.23.1",
+    "django-allauth==65.23.2",
     "django-autoslug==1.9.9",
     "django-ckeditor-5",
     "django-filter==24.3",
-    "django-widget-tweaks==1.6.0",
+    "django-widget-tweaks==1.7.0",
     "Django>=5.2,<5.3",
     "djangorestframework==3.18.3",
-    "easy-thumbnails==2.10",
+    "easy-thumbnails==2.10.1",
     "python-dateutil==2.9.0.post0",
     "python-dotenv==1.2.4",
     "rules==3.5",
-    "XlsxWriter==3.2.0",
+    "XlsxWriter==3.3.7",
     "django-polymorphic==4.8.0",
 ]
 
@@ -48,7 +48,7 @@ dependencies = [
 prod = [
     "hiredis==3.5.0",
     "gunicorn==23.0.0",
-    "psycopg[c]==3.2.3",
+    "psycopg[c]==3.3.10",
 ]
 
 [dependency-groups]
@@ -58,22 +58,22 @@ dev = [
     "django-debug-toolbar==4.4.6",
     "djlint==1.54.9",
     "factory-boy==3.3.3",
-    "Faker==33.1.0",
+    "Faker==33.3.1",
     "flake8==7.5.0",
     "freezegun==1.5.5",
     "isort==5.13.2",
-    "psycopg[binary]==3.2.3",
-    "pytest==9.0.3",
-    "pytest-cov==6.0.0",
-    "pytest-django==4.9.0",
+    "psycopg[binary]==3.3.10",
+    "pytest==9.2.0",
+    "pytest-cov==6.3.0",
+    "pytest-django==4.14.0",
     "pytest-factoryboy==2.8.1",
-    "pytest-testmon==2.2.0",
-    "pytest-xdist==3.8.0",
+    "pytest-testmon==2.4.2",
+    "pytest-xdist==3.9.0",
 ]
 
 [tool.uv]
 package = false
-required-version = ">=0.13,<0.14"
+required-version = ">=0.14,<0.15"
 # dev installs psycopg[binary], prod psycopg[c]; both cannot be active together.
 conflicts = [[{ group = "dev" }, { extra = "prod" }]]
 

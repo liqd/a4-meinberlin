@@ -105,6 +105,16 @@
       "groupSlug": "major-frontend-tooling"
     },
     {
+      "description": "Hold python-dateutil major updates until celery supports v4",
+      "matchPackageNames": [
+        "python-dateutil"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "enabled": false
+    },
+    {
       "description": "pnpm-workspace overrides are security pins managed manually via pnpm audit",
       "matchManagers": [
         "npm"

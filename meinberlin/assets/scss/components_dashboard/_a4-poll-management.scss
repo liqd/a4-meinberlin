@@ -600,9 +600,8 @@
     }
 
     .poll-likert__input {
-        position: absolute;
-        top: 6px;
-        left: 6px;
+        position: relative;
+        flex: 0 0 auto;
         width: 20px;
         height: 20px;
         margin: 0;
@@ -668,7 +667,7 @@
         width: auto;
         min-height: 44px;
         max-width: 100%;
-        padding: 6px 8px 6px 36px;
+        padding: 6px 8px;
         text-align: left;
 
         .poll-likert__label {

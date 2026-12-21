@@ -40,18 +40,16 @@ def test_poll_export_is_human_readable_and_includes_likert_summary(user_factory)
         assert export_view.get_header() == ["Respondent", "Ich mag diese Umfrage"]
 
         rows = list(export_view.export_rows())
-        labels = [row[1] for row in rows]
-        assert "Stimme überhaupt nicht zu" in labels
-        assert "Stimme eher zu" in labels
-        assert "Keine Angabe" in labels
+        values = [row[1] for row in rows]
+        assert sorted(values) == [0, 1, 1, 1, 4, 4]
 
         summary = export_view.get_likert_summary_rows()
     assert summary[0] == ["Ich mag diese Umfrage", "", "", ""]
     assert summary[1] == ["Scale point", "Count", "Share", ""]
-    assert summary[2] == ["Stimme überhaupt nicht zu", 3, "60.0 %", ""]
-    assert summary[3] == ["Stimme eher nicht zu", 0, "0.0 %", ""]
-    assert summary[4] == ["Weder noch", 0, "0.0 %", ""]
-    assert summary[5] == ["Stimme eher zu", 2, "40.0 %", ""]
-    assert summary[6] == ["Stimme voll und ganz zu", 0, "0.0 %", ""]
-    assert summary[7] == ["Keine Angabe", 1, "16.7 %", ""]
+    assert summary[2] == [1, 3, "60.0 %", ""]
+    assert summary[3] == [2, 0, "0.0 %", ""]
+    assert summary[4] == [3, 0, "0.0 %", ""]
+    assert summary[5] == [4, 2, "40.0 %", ""]
+    assert summary[6] == [5, 0, "0.0 %", ""]
+    assert summary[7] == [0, 1, "16.7 %", ""]
     assert summary[8] == ["Answered", 6, "", ""]

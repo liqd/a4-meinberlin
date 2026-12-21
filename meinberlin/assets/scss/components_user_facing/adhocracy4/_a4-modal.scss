@@ -1,10 +1,10 @@
 .a4-modal {
     border: none;
-    box-shadow: 0 0.5em 1em rgba(0, 0, 0, 0.15);
+    box-shadow: 0 0.5em 1em rgb(0, 0, 0, 0.15);
     padding: 2em 1.125em;
 
     &::backdrop {
-        background-color: rgba(0, 0, 0, 0.5);
+        background-color: rgb(0, 0, 0, 0.5);
     }
 
     @media (max-width: $breakpoint-palm) {

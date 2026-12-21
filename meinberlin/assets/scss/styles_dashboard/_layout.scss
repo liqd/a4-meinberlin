@@ -4,7 +4,7 @@
 
     @supports (display: grid) {
         display: grid;
-        grid-column-gap: $spacer;
+        column-gap: $spacer;
         grid-template-columns: repeat($n, 1fr);
 
         > * {

@@ -56,6 +56,19 @@
         "minor",
         "patch"
       ]
+    },
+    {
+      "description": "pnpm-workspace overrides are security pins managed manually via pnpm audit",
+      "matchManagers": [
+        "npm"
+      ],
+      "matchFileNames": [
+        "pnpm-workspace.yaml"
+      ],
+      "matchDepTypes": [
+        "pnpm-workspace.overrides"
+      ],
+      "enabled": false
     }
   ],
   "digest": {

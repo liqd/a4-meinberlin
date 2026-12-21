@@ -1,5 +1,5 @@
 # ci-base/Dockerfile
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 # Install the OS dependencies
 RUN apt update && \
@@ -9,7 +9,7 @@ RUN apt update && \
         postgresql-client \
         postgresql \
         postgresql-contrib \
-        postgresql-16-postgis-3 \
+        postgresql-18-postgis-3 \
         curl \
         unzip \
         sudo \

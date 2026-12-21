@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Use your self-built image as container for the entire job
     container: ghcr.io/${{ github.repository }}/ci-base:latest
     steps:
@@ -27,11 +27,11 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "26"
       - name: Set up pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
-          version: 10.34.10
+          version: 12.30.1
 
       - name: Cache pnpm store
         uses: actions/cache@v6

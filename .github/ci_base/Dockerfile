@@ -9,7 +9,7 @@ RUN apt update && \
         postgresql-client \
         postgresql \
         postgresql-contrib \
-        postgresql-16-postgis-3 \
+        postgresql-18-postgis-3 \
         curl \
         unzip \
         sudo \

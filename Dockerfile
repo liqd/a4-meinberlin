@@ -30,7 +30,8 @@ RUN apt-get update \
 ENV HUSKY=0
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN corepack enable && pnpm install --frozen-lockfile
+RUN npm install --global pnpm@12.30.1 \
+    && pnpm install --frozen-lockfile
 
 COPY . .
 RUN pnpm run build:prod

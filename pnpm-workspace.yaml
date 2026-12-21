@@ -1,10 +1,11 @@
-onlyBuiltDependencies:
-  - "adhocracy4@https://codeload.github.com/liqd/adhocracy4/tar.gz/9c52af137823af6ce941fff3a8316ba3bb00c772"
-  - dsgvo-video-embed
-  - leaflet.markercluster
-  - datepicker
-  - "@parcel/watcher"
-  - maplibre-gl
+blockExoticSubdeps: false
+allowBuilds:
+  'adhocracy4@https://codeload.github.com/liqd/adhocracy4/tar.gz/9c52af137823af6ce941fff3a8316ba3bb00c772': true
+  'datepicker@https://codeload.github.com/liqd/datePicker/tar.gz/88316e26cf0ebc59a8959dd11e58630820ff8387': true
+  'dsgvo-video-embed@https://codeload.github.com/liqd/dsgvo-video-embed/tar.gz/a237d91920aaca2a96c8e336b8729765d3131bd2': true
+  'leaflet.markercluster@https://codeload.github.com/liqd/Leaflet.markercluster/tar.gz/88919e61849389e92559b03380674eca63df193d': true
+  '@parcel/watcher': true
+  maplibre-gl: true
 overrides:
   adhocracy4: 'https://codeload.github.com/liqd/adhocracy4/tar.gz/9c52af137823af6ce941fff3a8316ba3bb00c772'
   brace-expansion@<2.0.0: '>=1.1.21 <2.0.0'

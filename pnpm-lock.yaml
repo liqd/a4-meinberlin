@@ -220,17 +220,17 @@ importers:
         specifier: ^7.0.0
         version: 7.5.1
       '@uppy/compressor':
-        specifier: ^3.1.0
-        version: 3.1.0(@uppy/core@5.2.0)
+        specifier: ^4.0.0
+        version: 4.0.1(@uppy/core@6.4.0)
       '@uppy/core':
-        specifier: ^5.2.0
-        version: 5.2.0
+        specifier: ^6.0.0
+        version: 6.4.0
       '@uppy/dashboard':
-        specifier: ^5.1.1
-        version: 5.1.1(@uppy/core@5.2.0)
+        specifier: ^6.0.0
+        version: 6.0.4(@uppy/core@6.4.0)
       '@uppy/image-editor':
-        specifier: ^4.2.0
-        version: 4.2.0(@uppy/core@5.2.0)
+        specifier: ^5.0.0
+        version: 5.0.2(@uppy/core@6.4.0)
       '@uppy/locales':
         specifier: ^5.1.1
         version: 5.3.3
@@ -274,8 +274,8 @@ importers:
         specifier: 3.1.1
         version: 3.1.1
       jquery:
-        specifier: 3.8.0
-        version: 3.8.0
+        specifier: 4.1.0
+        version: 4.1.0
       js-cookie:
         specifier: 3.0.8
         version: 3.0.8
@@ -322,8 +322,8 @@ importers:
         specifier: ^5.0.0
         version: 5.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react-markdown:
-        specifier: 9.1.0
-        version: 9.1.0(@types/react@19.2.17)(react@19.3.1)(supports-color@8.1.1)
+        specifier: 10.1.0
+        version: 10.1.0(@types/react@19.2.17)(react@19.3.1)(supports-color@8.1.1)
       react-responsive:
         specifier: ^10.0.1
         version: 10.0.1(react@19.3.1)
@@ -334,11 +334,11 @@ importers:
         specifier: 0.31.0
         version: 0.31.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       sass:
-        specifier: 1.109.0
-        version: 1.109.0
+        specifier: 2.3.0
+        version: 2.3.0
       sass-loader:
-        specifier: 16.0.8
-        version: 16.0.8(sass@1.109.0)(webpack@5.114.1)
+        specifier: 17.2.0
+        version: 17.2.0(sass@2.3.0)(webpack@5.114.1)
       select2:
         specifier: 4.2.0
         version: 4.2.0
@@ -346,8 +346,8 @@ importers:
         specifier: 6.2.0
         version: 6.2.0
       swiper:
-        specifier: 12.2.0
-        version: 12.2.0
+        specifier: 14.5.0
+        version: 14.5.0
       timeago.js:
         specifier: 4.3.1
         version: 4.3.1
@@ -2641,6 +2641,11 @@ packages:
     peerDependencies:
       '@uppy/core': ^5.2.0
 
+  '@uppy/compressor@4.0.1':
+    resolution: {integrity: sha512-gGRPGgqeEK/pN22AgKSJpdj783eBAEjMJvxo9SCoY/9vjrDJURAn5AYDXHfhkKarwwQ86NtsaCnhc6zJ1gChFw==}
+    peerDependencies:
+      '@uppy/core': ^6.3.0
+
   '@uppy/core@5.2.0':
     resolution: {integrity: sha512-uvfNyz4cnaplt7LYJmEZHuqOuav0tKp4a9WKJIaH6iIj7XiqYvS2J5SEByexAlUFlzefOAyjzj4Ja2dd/8aMrw==}
 
@@ -2652,10 +2657,20 @@ packages:
     peerDependencies:
       '@uppy/core': ^5.2.0
 
+  '@uppy/dashboard@6.0.4':
+    resolution: {integrity: sha512-bUQUYtoVsfTb7KV68iLhq+ERfs4AjaoUKYZ67zHl04aGkoVQc2g/sF3kI4jLtyOlYgesZD4JqgANobUH3i1JbQ==}
+    peerDependencies:
+      '@uppy/core': ^6.4.0
+
   '@uppy/image-editor@4.2.0':
     resolution: {integrity: sha512-7Mn40hQMEwy9lufXYfNhSDuY24LUUSSmumXEoivGgUnXsNgcmppyzVjY94/Q6S6yX7Bg3L/sMvayjPXhYwt64A==}
     peerDependencies:
       '@uppy/core': ^5.2.0
+
+  '@uppy/image-editor@5.0.2':
+    resolution: {integrity: sha512-Np8jpmM04m8IPfNsOqoPjyEKKZLsh3ENN7CZwWedC9j5zW3Awip8yqckb/Aiz41ZZtlSEXYC5tn8x8ToVHqbvg==}
+    peerDependencies:
+      '@uppy/core': ^6.4.0
 
   '@uppy/locales@5.3.3':
     resolution: {integrity: sha512-Lo63PwJye5tcHxmVv+Mx3COY8+knp1NbOSTxuUn7s0qRdED6+/nqZFyYFxrL2RdfAVgUBcIRt+wJSOsqPs3dIA==}
@@ -2672,6 +2687,11 @@ packages:
     resolution: {integrity: sha512-QAKJHHkMrD/30GOyUb5U9HyJ7Ie3jiMLp4pVdw27PoA4pNV7fDQz0tyDeRPj2H+BWPEB1NsTSSfHI2pjHNI+OQ==}
     peerDependencies:
       '@uppy/core': ^5.2.0
+
+  '@uppy/thumbnail-generator@6.0.3':
+    resolution: {integrity: sha512-MPb0b+GLxTSSeTT30og4YACrv+w7nosBFW8jREIuNpgIyuPSlUiHwuWwo9z8K9J/cpKbluwREGSD7Rh9VsyfZA==}
+    peerDependencies:
+      '@uppy/core': ^6.4.0
 
   '@uppy/utils@7.2.0':
     resolution: {integrity: sha512-6lC246qszMv6bTyl/+QyHwrudgeguWkA94ME1wHn+a6uRAvmtAEaUManIfGqTJfoKvWAiCJqdJPl5xRJjhAloQ==}
@@ -3102,6 +3122,9 @@ packages:
     peerDependenciesMeta:
       typescript:
         optional: true
+
+  cropperjs@1.6.3:
+    resolution: {integrity: sha512-BRb0PRIzjbfM5n+i6L2D85pSbXI/w6cnnwb9W9cRKgAmbiP+OjDeq+Irhd86IujZDXm/7JWECfscllFIdrlmfw==}
 
   cropperjs@1.7.0:
     resolution: {integrity: sha512-AkGnZxr7xAJBa63ObXq5ZKLkh9c8wisC+Ym8VzIDn3KZ+6qRTbBnOl2w2dFOTMzLP5IcfOpEK9PICDywNXhncg==}
@@ -4102,8 +4125,8 @@ packages:
   jquery@3.7.1:
     resolution: {integrity: sha512-m4avr8yL8kmFN8psrbFFFmB/If14iN5o9nw/NgnnM+kybDJpRsAynV2BsfpTYrTRysYUdADVD7CkUUizgkpLfg==}
 
-  jquery@3.8.0:
-    resolution: {integrity: sha512-AOYt0viqPysMUTq45O8gF9DuOnBT3Il/8WtM/TT8z/2QeGsZ70ImwSJtNFxznn2R71v8yIgaEunOGo82OY/f0g==}
+  jquery@4.1.0:
+    resolution: {integrity: sha512-tnN2N83S+xD3yhmdBP4nnJ1XOO0Fl586rG23FA5h/JAe8XN3W9a1zGwDMltBptn+UpcqEKicnO61+jQ0EiF2fw==}
 
   js-cookie@3.0.8:
     resolution: {integrity: sha512-yeJd4aNAdYZQjaon2bpD/Gb0B/omw7HQOsynXXcOiWVCacbBcPlgn8S/d1X6blFSaHao7ozqtW7NZW19xpCtIw==}
@@ -4494,9 +4517,6 @@ packages:
   natural-compare@1.4.0:
     resolution: {integrity: sha512-OWND8ei3VtNC9h7V60qff3SVobHr996CTwgxubgyQYEpg290h9J0buyECNNJexkFm5sOajh5G116RYA1c8ZMSw==}
 
-  neo-async@2.6.2:
-    resolution: {integrity: sha512-Yd3UES5mWCSqR+qNT93S3UoYUkqAZ9lLg8a7g9rimsWmYGK8cVToA4/sF3RrshdyV3sAGMXVUmpMYOw+dLpOuw==}
-
   neostandard@0.14.2:
     resolution: {integrity: sha512-IU9ZOlUefcig4kG+42o5lisaqpIsjVvGgsWGUq3wBTvCi98rpBAo9jjcnOHqDFb6ZmbZsx9da15Ti4T7PfjmPw==}
     engines: {node: ^22.13.0 || >=24}
@@ -4866,14 +4886,14 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
 
-  react-markdown@9.0.3:
-    resolution: {integrity: sha512-Yk7Z94dbgYTOrdk41Z74GoKA7rThnsbbqBTRYuxoe08qvfQ9tJVhmAKw6BJS/ZORG7kTy/s1QvYzSuaoBA1qfw==}
+  react-markdown@10.1.0:
+    resolution: {integrity: sha512-qKxVopLT/TyA6BX3Ue5NwabOsAzm0Q7kAPwq6L+wWDwisYs7R8vZ0nRXqq6rkueboxpkjvLGU9fWifiX/ZZFxQ==}
     peerDependencies:
       '@types/react': '>=18'
       react: '>=18'
 
-  react-markdown@9.1.0:
-    resolution: {integrity: sha512-xaijuJB0kzGiUdG7nc2MOMDUDBWPyGAjZtUrow9XxUeua8IqeP+VlIfAZ3bphpcLTnSZXz6z9jcVC/TCwbfgdw==}
+  react-markdown@9.0.3:
+    resolution: {integrity: sha512-Yk7Z94dbgYTOrdk41Z74GoKA7rThnsbbqBTRYuxoe08qvfQ9tJVhmAKw6BJS/ZORG7kTy/s1QvYzSuaoBA1qfw==}
     peerDependencies:
       '@types/react': '>=18'
       react: '>=18'
@@ -5023,19 +5043,16 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  sass-loader@16.0.8:
-    resolution: {integrity: sha512-hcov4ZwZJIGbEuyNr9EmiTmZueyrxSToE6GOzoZnq5JM7ecRO7ttyvilPn+VmRsqiP16+VYZzVnGZj/hzZgKBA==}
-    engines: {node: '>= 18.12.0'}
+  sass-loader@17.2.0:
+    resolution: {integrity: sha512-GEelx0yU36eZQtl4dUPnS7aDswkC3OMyCok6RG5XFJNpDr5Pvs2RPGauxHCXwosClo82yQ0Yb74Cjx5LQnU4iA==}
+    engines: {node: '>= 22.11.0'}
     peerDependencies:
       '@rspack/core': 0.x || ^1.0.0 || ^2.0.0-0
-      node-sass: ^4.0.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0
-      sass: ^1.3.0
+      sass: ^1.3.0 || ^2.0.0
       sass-embedded: '*'
       webpack: ^5.0.0
     peerDependenciesMeta:
       '@rspack/core':
-        optional: true
-      node-sass:
         optional: true
       sass:
         optional: true
@@ -5044,8 +5061,8 @@ packages:
       webpack:
         optional: true
 
-  sass@1.109.0:
-    resolution: {integrity: sha512-tjCm9Z8mutJQqosjpjrupwdUNo47XyH7l4oqvURS/Gyz1WlBeEV+Jo0ZOyhlIZrmFi+2Zz196Sa/bkX8l1lPRw==}
+  sass@2.3.0:
+    resolution: {integrity: sha512-IGnEzj6u5vQjN/ns19Dafwesz8MuO3t4wXB4GkGKSP033LvGbO6k4ttG+0NUZnLsQCsvd6/S4+1pWL8sZguTtA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -5309,8 +5326,8 @@ packages:
   sweepline-intersections@1.5.0:
     resolution: {integrity: sha512-AoVmx72QHpKtItPu72TzFL+kcYjd67BPLDoR0LarIk+xyaRg+pDTMFXndIEvZf9xEKnJv6JdhgRMnocoG0D3AQ==}
 
-  swiper@12.2.0:
-    resolution: {integrity: sha512-K8uXsBZU6ME97Ia3xbBge8IRCnR1lOmIILzvY/jGVic7dSTQ530s3uO8RvXbPUtkkXLWIwmZLRPbtDxRWVAFdg==}
+  swiper@14.5.0:
+    resolution: {integrity: sha512-d4fR/Dj27KfLksSpz9/Ji2PdZJZZPTLBP83vZGHfJEDuWBt8EPXMpy9aM7KEEE+oSWR7T2i7lfrgJMdaox8WSg==}
     engines: {node: '>= 4.7.0'}
 
   symbol-tree@3.2.4:
@@ -7042,7 +7059,7 @@ snapshots:
       detect-libc: 2.1.2
       is-glob: 4.0.3
       node-addon-api: 7.1.1
-      picomatch: 4.0.5
+      picomatch: 4.0.7
     optionalDependencies:
       '@parcel/watcher-android-arm64': 2.6.0
       '@parcel/watcher-darwin-arm64': 2.6.0
@@ -9710,6 +9727,12 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
+  '@uppy/compressor@4.0.1(@uppy/core@6.4.0)':
+    dependencies:
+      '@transloadit/prettier-bytes': 2.0.0
+      '@uppy/core': 6.4.0
+      compressorjs: 1.4.0
+
   '@uppy/core@5.2.0':
     dependencies:
       '@transloadit/prettier-bytes': 0.3.5
@@ -9752,11 +9775,32 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
+  '@uppy/dashboard@6.0.4(@uppy/core@6.4.0)':
+    dependencies:
+      '@transloadit/prettier-bytes': 2.0.0
+      '@uppy/core': 6.4.0
+      '@uppy/thumbnail-generator': 6.0.3(@uppy/core@6.4.0)
+      classnames: 2.5.1
+      lodash: 4.18.1
+      nanoid: 6.0.2
+      preact: 10.29.8
+      shallow-equal: 3.1.0
+    transitivePeerDependencies:
+      - preact-render-to-string
+
   '@uppy/image-editor@4.2.0(@uppy/core@5.2.0)':
     dependencies:
       '@uppy/core': 5.2.0
       '@uppy/utils': 7.2.0
       cropperjs: 1.7.0
+      preact: 10.29.8
+    transitivePeerDependencies:
+      - preact-render-to-string
+
+  '@uppy/image-editor@5.0.2(@uppy/core@6.4.0)':
+    dependencies:
+      '@uppy/core': 6.4.0
+      cropperjs: 1.6.3
       preact: 10.29.8
     transitivePeerDependencies:
       - preact-render-to-string
@@ -9788,6 +9832,10 @@ snapshots:
       exifr: 7.1.3
     transitivePeerDependencies:
       - preact-render-to-string
+
+  '@uppy/thumbnail-generator@6.0.3(@uppy/core@6.4.0)':
+    dependencies:
+      '@uppy/core': 6.4.0
 
   '@uppy/utils@7.2.0':
     dependencies:
@@ -10280,6 +10328,8 @@ snapshots:
       parse-json: 5.2.0
     optionalDependencies:
       typescript: 6.0.3
+
+  cropperjs@1.6.3: {}
 
   cropperjs@1.7.0: {}
 
@@ -11532,7 +11582,7 @@ snapshots:
 
   jquery@3.7.1: {}
 
-  jquery@3.8.0: {}
+  jquery@4.1.0: {}
 
   js-cookie@3.0.8: {}
 
@@ -11998,8 +12048,6 @@ snapshots:
 
   natural-compare@1.4.0: {}
 
-  neo-async@2.6.2: {}
-
   neostandard@0.14.2(eslint@10.17.0(jiti@2.7.0)(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3):
     dependencies:
       '@humanwhocodes/gitignore-to-minimatch': 1.0.2
@@ -12365,9 +12413,10 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  react-markdown@9.0.3(@types/react@19.2.17)(react@19.3.1)(supports-color@8.1.1):
+  react-markdown@10.1.0(@types/react@19.2.17)(react@19.3.1)(supports-color@8.1.1):
     dependencies:
       '@types/hast': 3.0.5
+      '@types/mdast': 4.0.4
       '@types/react': 19.2.17
       devlop: 1.1.0
       hast-util-to-jsx-runtime: 2.3.6(supports-color@8.1.1)
@@ -12382,10 +12431,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  react-markdown@9.1.0(@types/react@19.2.17)(react@19.3.1)(supports-color@8.1.1):
+  react-markdown@9.0.3(@types/react@19.2.17)(react@19.3.1)(supports-color@8.1.1):
     dependencies:
       '@types/hast': 3.0.5
-      '@types/mdast': 4.0.4
       '@types/react': 19.2.17
       devlop: 1.1.0
       hast-util-to-jsx-runtime: 2.3.6(supports-color@8.1.1)
@@ -12569,14 +12617,12 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sass-loader@16.0.8(sass@1.109.0)(webpack@5.114.1):
-    dependencies:
-      neo-async: 2.6.2
+  sass-loader@17.2.0(sass@2.3.0)(webpack@5.114.1):
     optionalDependencies:
-      sass: 1.109.0
+      sass: 2.3.0
       webpack: 5.114.1(postcss@8.5.35)(webpack-cli@7.3.3)
 
-  sass@1.109.0:
+  sass@2.3.0:
     dependencies:
       chokidar: 5.0.0
       immutable: 5.1.9
@@ -12884,7 +12930,7 @@ snapshots:
     dependencies:
       tinyqueue: 2.0.3
 
-  swiper@12.2.0: {}
+  swiper@14.5.0: {}
 
   symbol-tree@3.2.4: {}
 

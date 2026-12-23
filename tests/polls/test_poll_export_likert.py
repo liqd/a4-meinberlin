@@ -47,17 +47,24 @@ def test_poll_export_is_human_readable_and_includes_likert_summary(user_factory)
 
         rows = list(export_view.export_rows())
         values = [row[1] for row in rows]
-        assert sorted(values) == [0, 1, 1, 1, 4, 4]
+        assert values.count(1) == 3
+        assert values.count(4) == 2
+        assert values.count("No answer") == 1
 
         summary = export_view.get_likert_summary_rows()
     assert summary[0] == ["Ich mag diese Umfrage", "", "", ""]
-    assert summary[1] == ["Scale point", "Count", "Share", ""]
+    assert summary[1] == [
+        "Scale point",
+        "Count",
+        "Share of scale answers",
+        "Share of all answers",
+    ]
     assert summary[2] == [1, 3, "60.0 %", ""]
     assert summary[3] == [2, 0, "0.0 %", ""]
     assert summary[4] == [3, 0, "0.0 %", ""]
     assert summary[5] == [4, 2, "40.0 %", ""]
     assert summary[6] == [5, 0, "0.0 %", ""]
-    assert summary[7] == [0, 1, "16.7 %", ""]
+    assert summary[7] == ["No answer", 1, "", "16.7 %"]
     assert summary[8] == ["Answered", 6, "", ""]
 
 
@@ -104,10 +111,12 @@ def test_poll_export_response_contains_likert_summary_sheet(
             worksheet["A2"].value,
             worksheet["B2"].value,
             worksheet["C2"].value,
+            worksheet["D2"].value,
         ] == [
             "Scale point",
             "Count",
-            "Share",
+            "Share of scale answers",
+            "Share of all answers",
         ]
         assert [
             worksheet["A3"].value,
@@ -130,9 +139,9 @@ def test_poll_export_response_contains_likert_summary_sheet(
         assert [
             worksheet["A8"].value,
             worksheet["B8"].value,
-            worksheet["C8"].value,
+            worksheet["D8"].value,
         ] == [
-            0,
+            "No answer",
             1,
             "16.7 %",
         ]

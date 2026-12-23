@@ -3149,3 +3149,6 @@ msgstr "Verteilung der Antworten auf der Likert-Skala"
 #, javascript-format
 msgid "%s people have answered."
 msgstr "%s Personen haben geantwortet."
+
+msgid "Your previous changes were saved, but you have newer unsaved changes. Save again to apply them."
+msgstr "Ihre vorherigen Änderungen wurden gespeichert, Sie haben jedoch neuere ungespeicherte Änderungen. Speichern Sie erneut, um sie anzuwenden."

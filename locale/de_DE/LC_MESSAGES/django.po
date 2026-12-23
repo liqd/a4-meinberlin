@@ -7072,3 +7072,12 @@ msgstr "Einfachauswahl"
 
 msgid "Multiple choice"
 msgstr "Mehrfachauswahl"
+
+msgid "Share of scale answers"
+msgstr "Anteil der Skalenantworten"
+
+msgid "Share of all answers"
+msgstr "Anteil aller Antworten"
+
+msgid "Likert scale questions are not enabled."
+msgstr "Likert-Skalen-Fragen sind nicht aktiviert."

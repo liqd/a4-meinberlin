@@ -29,7 +29,7 @@
     "@uppy/image-editor": "^5.0.0",
     "@uppy/locales": "^5.1.1",
     "acorn": "8.19.2",
-    "adhocracy4": "github:liqd/adhocracy4#8bd2d3c04437f3c90766dee59dd84206060df367",
+    "adhocracy4": "github:liqd/adhocracy4#95ae26dbeadc5c2a3e1d9279e074e203d1cbe542",
     "autoprefixer": "10.7.1",
     "bootstrap": "5.2.3",
     "copy-webpack-plugin": "14.0.0",

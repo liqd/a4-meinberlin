@@ -760,6 +760,10 @@ body.poll-answering .phase-info {
     margin-bottom: $spacer;
 }
 
+.poll-likert-result__no-answer {
+    margin-top: $spacer;
+}
+
 .poll-likert__scale {
     display: flex;
     align-items: stretch;

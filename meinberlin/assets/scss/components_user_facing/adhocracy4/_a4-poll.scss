@@ -287,6 +287,14 @@
     border-radius: 50%;
 }
 
+.poll-choice__number {
+    flex: 0 0 auto;
+    color: $black;
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
 .poll-choice__percentage {
     flex-shrink: 0;
     color: $gray;
@@ -870,93 +878,6 @@ body.poll-answering .phase-info {
     }
 }
 
-// Likert results
-
-.poll-likert-result__list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 0 0 $spacer;
-    padding: 0;
-    list-style: none;
-}
-
-.poll-likert-result__item {
-    position: relative;
-    overflow: hidden;
-    background: $white;
-    border: 1px solid $border-color;
-}
-
-.poll-likert-result__fill {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 0;
-    background-color: $gray-lightest;
-    transition: width 0.3s ease;
-}
-
-.poll-likert-result__item--selected .poll-likert-result__fill {
-    background-color: $message-light-blue;
-}
-
-.poll-likert-result__content {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 16px;
-}
-
-.poll-likert-result__indicator {
-    display: flex;
-    flex: 0 0 24px;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    color: $white;
-    font-size: 14px;
-    background-color: transparent;
-    border: 1px solid $border-color;
-    border-radius: 50%;
-}
-
-.poll-likert-result__item--selected .poll-likert-result__indicator {
-    background-color: $secondary;
-    border-color: $secondary;
-}
-
-.poll-likert-result__number {
-    flex: 0 0 auto;
-    color: $black;
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.1;
-}
-
-.poll-likert-result__label {
-    flex: 1;
-    color: $black;
-    font-size: $font-size-base;
-    line-height: 1.4;
-}
-
-.poll-likert-result__value {
-    flex-shrink: 0;
-    color: $black;
-    font-size: $font-size-base;
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-.poll-likert-result__item--selected .poll-likert-result__value {
-    color: $link-color;
-}
-
 @media (max-width: $breakpoint-palm) {
     .poll-likert__scale {
         flex-direction: column;
@@ -965,10 +886,5 @@ body.poll-answering .phase-info {
     .poll-likert__option {
         flex: none;
         width: 100%;
-    }
-
-    .poll-likert-result__content {
-        gap: 8px;
-        padding: 12px;
     }
 }

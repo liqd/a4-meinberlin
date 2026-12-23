@@ -25,7 +25,7 @@ RUN apt update && \
     rm -rf /var/lib/apt/lists/*
 
 # Install uv system-wide
-RUN curl -LsSf https://astral.sh/uv/install.sh | sh && \
+RUN curl -LsSf https://astral.sh/uv/0.14.0/install.sh | sh && \
     cp /root/.local/bin/uv /usr/local/bin/uv
 
 # Configure PostgreSQL

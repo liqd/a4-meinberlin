@@ -17,11 +17,11 @@ from rest_framework.renderers import JSONRenderer
 
 from adhocracy4.administrative_districts.models import AdministrativeDistrict
 from adhocracy4.dashboard import mixins as a4dashboard_mixins
+from adhocracy4.dashboard.components.forms.views import ProjectComponentFormView
 from adhocracy4.filters import views as filter_views
 from adhocracy4.filters import widgets as filter_widgets
 from adhocracy4.filters.filters import DefaultsFilterSet
 from adhocracy4.filters.filters import FreeTextFilter
-from adhocracy4.organisations.predicates import is_initiator
 from adhocracy4.projects.guest_users import is_guest_user
 from adhocracy4.projects.mixins import ProjectMixin
 from adhocracy4.projects.models import Topic
@@ -393,6 +393,13 @@ class PlanPublishView(
         messages.success(self.request, _("The plan is unpublished."))
 
 
+class ProjectPlansComponentView(ProjectComponentFormView):
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        return kwargs
+
+
 class PlansDropdownView(
     ProjectMixin,
     a4dashboard_mixins.DashboardBaseMixin,
@@ -408,40 +415,20 @@ class PlansDropdownView(
         return self.project
 
     def get(self, request, *args, **kwargs):
-        from django.apps import apps
         from django.template.loader import render_to_string
 
         organisation_id = request.GET.get("organisation")
         project = self.project
 
-        # Create form instance with project and organisation data
         form_data = {}
         if organisation_id:
             form_data["organisation"] = organisation_id
 
         form = ProjectPlansDashboardForm(
-            instance=project, data=form_data if form_data else None
+            instance=project,
+            data=form_data if form_data else None,
+            user=request.user,
         )
-
-        # Update plans queryset based on selected organisation or default to project's organisation
-        Organisation = apps.get_model(settings.A4_ORGANISATIONS_MODEL)
-        selected_organisation = (
-            project.organisation
-        )  # Default to project's organisation
-
-        if organisation_id:
-            try:
-                selected_organisation = Organisation.objects.get(id=organisation_id)
-                form.initial["organisation"] = selected_organisation
-            except (Organisation.DoesNotExist, ValueError):
-                pass
-
-        plans = selected_organisation.plan_set.all()
-        if not request.user.is_superuser and not is_initiator(
-            request.user, selected_organisation
-        ):
-            plans = plans.filter(group__in=request.user.groups.all())
-        form.fields["plans"].queryset = plans
 
         context = {"form": form}
         rendered = render_to_string(self.template_name, context, request=request)

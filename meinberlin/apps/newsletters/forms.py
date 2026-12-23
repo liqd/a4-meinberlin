@@ -21,6 +21,14 @@ BODY_HELP_TEXT = _(
 )
 
 
+def _project_queryset_for_user(user, organisation):
+    project_qs = Project.objects.filter(organisation=organisation.id)
+    if user and not user.is_superuser and not organisation.has_initiator(user):
+        shared_groups = user.groups.all() & organisation.groups.all()
+        project_qs = project_qs.filter(group__in=shared_groups)
+    return project_qs
+
+
 class NewsletterForm(forms.ModelForm):
     class Meta:
         model = models.Newsletter
@@ -58,7 +66,7 @@ class NewsletterForm(forms.ModelForm):
 
         project_qs = Project.objects
         if organisation:
-            project_qs = Project.objects.filter(organisation=organisation.id)
+            project_qs = _project_queryset_for_user(user, organisation)
 
         self.fields["project"] = forms.ModelChoiceField(
             label=_("Project"), queryset=project_qs, required=False, empty_label=None
@@ -110,12 +118,7 @@ class RestrictedNewsletterForm(forms.ModelForm):
 
         project_qs = Project.objects
         if organisation:
-            project_qs = Project.objects.filter(organisation=organisation.id)
-            if user and not user.is_superuser:
-                user_groups = user.groups.all()
-                org_groups = organisation.groups.all()
-                shared_groups = user_groups & org_groups
-                project_qs = project_qs.filter(group__in=shared_groups)
+            project_qs = _project_queryset_for_user(user, organisation)
 
         self.fields["project"] = forms.ModelChoiceField(
             label=_("Project"), queryset=project_qs, required=False, empty_label=None

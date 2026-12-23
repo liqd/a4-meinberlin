@@ -52,6 +52,8 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
   keep the selected content type when switching tabs, submit the project
   overview sorting on change, and fix the expand/collapse behaviour of long
   texts.
+- Moderation: restore the "Add feedback" action label on idea cards and only
+  show the expand toggle when it actually reveals more text.
 
 ### Security
 

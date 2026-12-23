@@ -78,8 +78,8 @@ required-version = ">=0.14,<0.15"
 conflicts = [[{ group = "dev" }, { extra = "prod" }]]
 
 [tool.uv.sources]
-# Pin adhocracy4 to the mandatory questions editor branch.
-adhocracy4 = { git = "https://github.com/liqd/adhocracy4.git", rev = "gg_26_12_poll_mandatory_editor" }
+# Pin adhocracy4 to the Likert scale PR commit.
+adhocracy4 = { git = "https://github.com/liqd/adhocracy4.git", rev = "4240ff063fde41b2ef2db5b6d364e74dcd396ebe" }
 django-cloudflare-push = { git = "https://github.com/skorokithakis/django-cloudflare-push.git", rev = "fcfcfc57826ecb87b9f138fd882cfb361047d850" }
 django-guest-user = { git = "https://github.com/liqd/django-guest-user.git", rev = "00e250018ccd4ee848e01eaa0f6b2c6882ebc22c" }
 django-ckeditor-5 = { url = "https://github.com/liqd/django-ckeditor-5/raw/refs/heads/main/dist/django_ckeditor_5-0.2.15-py3-none-any.whl" }

@@ -1,3 +1,5 @@
+import itertools
+
 import factory
 import pytest
 from celery import Celery
@@ -19,6 +21,17 @@ from meinberlin.test.factories.likes import LikeFactory
 from meinberlin.test.factories.notifications import NotificationSettingsFactory
 from meinberlin.test.factories.organisations import OrganisationFactory
 from meinberlin.test.factories.plans import PlanFactory
+
+_group_name_counter = itertools.count(1)
+_original_group_create = a4_factories.GroupFactory._create.__func__
+
+
+def _create_unique_group(cls, model_class, *args, **kwargs):
+    kwargs["name"] = f"Test Group {next(_group_name_counter)}"
+    return _original_group_create(cls, model_class, *args, **kwargs)
+
+
+a4_factories.GroupFactory._create = classmethod(_create_unique_group)
 
 
 def pytest_configure(config):

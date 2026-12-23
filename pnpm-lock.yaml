@@ -209,7 +209,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  adhocracy4: https://codeload.github.com/liqd/adhocracy4/tar.gz/95ae26dbeadc5c2a3e1d9279e074e203d1cbe542
+  adhocracy4: https://codeload.github.com/liqd/adhocracy4/tar.gz/4240ff063fde41b2ef2db5b6d364e74dcd396ebe
   brace-expansion@<2.0.0: '>=1.1.21 <2.0.0'
   colord: '>=2.9.4 <3.0.0'
   cross-spawn: '>=7.1.1 <8.0.0'
@@ -265,8 +265,8 @@ importers:
         specifier: 8.19.2
         version: 8.19.2
       adhocracy4:
-        specifier: https://codeload.github.com/liqd/adhocracy4/tar.gz/95ae26dbeadc5c2a3e1d9279e074e203d1cbe542
-        version: https://codeload.github.com/liqd/adhocracy4/tar.gz/95ae26dbeadc5c2a3e1d9279e074e203d1cbe542(@react-leaflet/core@3.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.2.17)(react-dom@19.3.1(react@19.3.1))(react-leaflet@5.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
+        specifier: https://codeload.github.com/liqd/adhocracy4/tar.gz/4240ff063fde41b2ef2db5b6d364e74dcd396ebe
+        version: https://codeload.github.com/liqd/adhocracy4/tar.gz/4240ff063fde41b2ef2db5b6d364e74dcd396ebe(@react-leaflet/core@3.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.2.17)(react-dom@19.3.1(react@19.3.1))(react-leaflet@5.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(supports-color@8.1.1)
       autoprefixer:
         specifier: 10.7.1
         version: 10.7.1(postcss@8.5.35)
@@ -2399,8 +2399,8 @@ packages:
     engines: {node: '>=0.4.0'}
     hasBin: true
 
-  adhocracy4@https://codeload.github.com/liqd/adhocracy4/tar.gz/95ae26dbeadc5c2a3e1d9279e074e203d1cbe542:
-    resolution: {gitHosted: true, integrity: sha512-M55KW7ByCOa8+kRJFTTMAKpMUKiY5JbOgPMl0ctiUdLBo6UK/ragXMDl1mSceWGg+HD9BM1WRFujXo3DFfbWVQ==, tarball: https://codeload.github.com/liqd/adhocracy4/tar.gz/95ae26dbeadc5c2a3e1d9279e074e203d1cbe542}
+  adhocracy4@https://codeload.github.com/liqd/adhocracy4/tar.gz/4240ff063fde41b2ef2db5b6d364e74dcd396ebe:
+    resolution: {gitHosted: true, integrity: sha512-6O87eYMGbPCWch/8v2nLxJpPc/Q8p5qLsMmwlnpDB+dZCyP1axMFXosE3q6b66rvN3F6OxU8MAtlCCDktj66Kw==, tarball: https://codeload.github.com/liqd/adhocracy4/tar.gz/4240ff063fde41b2ef2db5b6d364e74dcd396ebe}
     version: 1.0.0
     peerDependencies:
       '@react-leaflet/core': ^2.1.0 || ^3.0.0
@@ -8308,7 +8308,7 @@ snapshots:
 
   acorn@8.19.2: {}
 
-  adhocracy4@https://codeload.github.com/liqd/adhocracy4/tar.gz/95ae26dbeadc5c2a3e1d9279e074e203d1cbe542(@react-leaflet/core@3.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.2.17)(react-dom@19.3.1(react@19.3.1))(react-leaflet@5.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(supports-color@8.1.1):
+  adhocracy4@https://codeload.github.com/liqd/adhocracy4/tar.gz/4240ff063fde41b2ef2db5b6d364e74dcd396ebe(@react-leaflet/core@3.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@types/react@19.2.17)(react-dom@19.3.1(react@19.3.1))(react-leaflet@5.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(supports-color@8.1.1):
     dependencies:
       '@popperjs/core': 2.11.8
       '@react-leaflet/core': 3.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

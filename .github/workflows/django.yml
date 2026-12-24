@@ -70,6 +70,7 @@ jobs:
           echo "testmon cache hit: ${{ steps.cache-testmon.outputs.cache-hit }}"
           ls -la .testmondata || true
           ./scripts/a4-check.sh
+          scripts/check-ci-playwright-sync.sh
           uv lock --check
 
       - name: Install Python Dependencies
@@ -127,6 +128,12 @@ jobs:
           pnpm test
           pnpm run lint
 
+      - name: Build production assets
+        run: |
+          rm -rf meinberlin/static
+          pnpm run build:prod
+          pnpm run check:prod-assets
+
       - name: Deploy dev
         if: github.ref == 'refs/heads/dev'
         env:
@@ -142,3 +149,66 @@ jobs:
           TRAVIS_SSH_SECRET: ${{ secrets.DEPLOY }}
         run: |
           ./scripts/deploy.sh
+
+  e2e:
+    runs-on: ubuntu-26.04
+    # The official Playwright Python image bakes in Chromium and its OS deps;
+    # the playwright pin in pyproject.toml must match this tag (see
+    # scripts/check-ci-playwright-sync.sh).
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.62.0-noble
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install System Dependencies
+        run: |
+          apt-get update && apt-get install -y gdal-bin libsqlite3-mod-spatialite libmagic1
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: '0.14.0'
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12.30.1
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/share/pnpm/store
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+      - name: Install Python Dependencies
+        run: |
+          uv sync --frozen
+      - name: Install Frontend Dependencies
+        run: |
+          pnpm install --frozen-lockfile
+      - name: Build production assets
+        run: |
+          rm -rf meinberlin/static
+          pnpm run build:prod
+          pnpm run check:prod-assets
+      - name: Run End-to-End Smoke Tests
+        env:
+          DJANGO_ALLOW_ASYNC_UNSAFE: "1"
+        run: |
+          uv run python manage.py collectstatic --noinput > /dev/null
+          uv run py.test -m e2e -n auto --ds=meinberlin.config.settings.e2e \
+            --tracing retain-on-failure --screenshot only-on-failure
+      - name: Upload Playwright Artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          if-no-files-found: ignore

@@ -49,7 +49,6 @@ opencode.json
 .env.playwright.example
 .playwright-mcp/
 .testmondata
-e2e/
 test-results/
 
 # Django databases

@@ -103,6 +103,24 @@ make run 127.0.0.1:8004
 
 Changing the port changes the cookie name, so you have to log in again once.
 
+### Run browser smoke tests
+
+Browser smoke tests use [pytest-playwright](https://pytest-playwright.readthedocs.io/) against the Django live server. Install Chromium once, build the production frontend, then run the smoke suite:
+
+```
+make e2e-install
+pnpm run build:prod
+make e2e
+```
+
+To run a single smoke test file, use pytest directly (it requires `DJANGO_ALLOW_ASYNC_UNSAFE`):
+
+```
+DJANGO_ALLOW_ASYNC_UNSAFE=1 .venv/bin/py.test -m e2e --ds=meinberlin.config.settings.e2e tests/e2e/test_frontend_smoke.py
+```
+
+The e2e job in CI runs the same tests against `pnpm run build:prod` and an enforced production-shaped CSP policy. CI also verifies that the pinned Playwright package matches the Playwright Docker image tag via `scripts/check-ci-playwright-sync.sh`.
+
 ### Start virtual environment
 
 ```

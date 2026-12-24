@@ -375,6 +375,7 @@ module.exports = {
     extensions: ['*', '.js', '.jsx', '.scss', '.css'],
     alias: {
       bootstrap$: 'bootstrap/dist/js/bootstrap.bundle.min.js',
+      jquery$: path.resolve('./node_modules/jquery/dist/jquery.min.js'),
       select2$: 'select2/dist/js/select2.min.js',
       // maplibre-gl v6 is ESM only, has no require export condition and needs
       // its worker url to be registered. Route all imports through a small

@@ -79,6 +79,8 @@ help:
 	@echo "  make jstest-nocov				-- run js tests without coverage"
 	@echo "  make jstest-debug				-- run changed tests only, no coverage"
 	@echo "  make jstest-updateSnapshots	-- update jest snapshots"
+	@echo "  make e2e					-- run browser smoke tests (pytest-playwright)"
+	@echo "  make e2e-install			-- install the playwright chromium browser"
 	@echo "  make coverage					-- write coverage report to dir htmlcov"
 	@echo "  make lint						-- lint all project files"
 	@echo "  make lint-quick				-- lint all files staged in git"
@@ -226,6 +228,14 @@ jstest-debug:
 jstest-updateSnapshots:
 	pnpm run updateSnapshots
 
+.PHONY: e2e
+e2e:
+	DJANGO_ALLOW_ASYNC_UNSAFE=1 "$(ENV_BIN)/py.test" -n auto -m e2e --ds=meinberlin.config.settings.e2e
+
+.PHONY: e2e-install
+e2e-install:
+	"$(ENV_BIN)/python" -m playwright install chromium
+
 .PHONY: coverage
 coverage:
 	"$(ENV_BIN)/py.test" --reuse-db --cov --cov-report=html
@@ -235,6 +245,7 @@ lint:
 	EXIT_STATUS=0; \
 	"$(ENV_BIN)/isort" --diff -c $(SOURCE_DIRS) ||  EXIT_STATUS=$$?; \
 	"$(ENV_BIN)/flake8" $(SOURCE_DIRS) --exclude migrations,settings ||  EXIT_STATUS=$$?; \
+	scripts/check-ci-playwright-sync.sh ||  EXIT_STATUS=$$?; \
 	pnpm run lint ||  EXIT_STATUS=$$?; \
 	"$(ENV_BIN)/python" manage.py makemigrations --dry-run --check --noinput || EXIT_STATUS=$$?; \
 	exit $${EXIT_STATUS}
@@ -243,6 +254,7 @@ lint:
 lint-quick:
 	EXIT_STATUS=0; \
 	pnpm run lint-staged ||  EXIT_STATUS=$$?; \
+	scripts/check-ci-playwright-sync.sh ||  EXIT_STATUS=$$?; \
 	"$(ENV_BIN)/python" manage.py makemigrations --dry-run --check --noinput || EXIT_STATUS=$$?; \
 	exit $${EXIT_STATUS}
 

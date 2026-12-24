@@ -431,6 +431,70 @@ def test_limit_initiators_organisation_projects(client, project_factory):
 
 
 @pytest.mark.django_db
+def test_group_member_can_send_project_newsletter(
+    client, organisation, project_factory, user_factory, group_factory
+):
+    group = group_factory()
+    organisation.groups.add(group)
+    group_member = user_factory.create(groups=(group,))
+    project = project_factory(organisation=organisation)
+    project.group = group
+    project.save()
+
+    data = {
+        "sender_name": "Tester",
+        "sender": "test@test.de",
+        "subject": "Testsubject",
+        "body": "Testbody",
+        "receivers": newsletter_models.PROJECT,
+        "organisation": organisation.pk,
+        "project": project.pk,
+        "send": "Send",
+    }
+    url = reverse(
+        "a4dashboard:newsletter-create", kwargs={"organisation_slug": organisation.slug}
+    )
+    client.login(username=group_member.email, password="password")
+    response = client.post(url, data)
+
+    assert redirect_target(response) == "newsletter-create"
+    assert newsletter_models.Newsletter.objects.count() == 1
+
+
+@pytest.mark.django_db
+def test_group_member_cannot_send_newsletter_for_other_group_project(
+    client, organisation, project_factory, user_factory, group_factory
+):
+    group = group_factory()
+    other_group = group_factory()
+    organisation.groups.add(group, other_group)
+    group_member = user_factory.create(groups=(group,))
+    other_project = project_factory(organisation=organisation)
+    other_project.group = other_group
+    other_project.save()
+
+    data = {
+        "sender_name": "Tester",
+        "sender": "test@test.de",
+        "subject": "Testsubject",
+        "body": "Testbody",
+        "receivers": newsletter_models.PROJECT,
+        "organisation": organisation.pk,
+        "project": other_project.pk,
+        "send": "Send",
+    }
+    url = reverse(
+        "a4dashboard:newsletter-create", kwargs={"organisation_slug": organisation.slug}
+    )
+    client.login(username=group_member.email, password="password")
+    response = client.post(url, data)
+
+    assert response.status_code == 200
+    assert not response.context["form"].is_valid()
+    assert newsletter_models.Newsletter.objects.count() == 0
+
+
+@pytest.mark.django_db
 def test_send_organisation_missing_alt_text(admin, client, project):
     organisation = project.organisation
 

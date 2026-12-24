@@ -264,6 +264,24 @@ class ModuleDeleteView(PermissionRequiredMixin, generic.DeleteView):
         )
 
 
+class DashboardProjectUpdateView(
+    PermissionRequiredMixin, a4dashboard_views.ProjectUpdateView
+):
+    """Redirect to the project dashboard only for users allowed to change it.
+
+    The upstream ProjectUpdateView is a plain RedirectView and performs no
+    permission check. Group members must not be able to probe other groups'
+    projects via this entry point.
+    """
+
+    permission_required = "a4projects.change_project"
+
+    def get_permission_object(self):
+        return get_object_or_404(
+            project_models.Project, slug=self.kwargs["project_slug"]
+        )
+
+
 class DashboardProjectListView(
     DashboardProjectListGroupMixin, a4dashboard_views.ProjectListView
 ):
@@ -273,8 +291,11 @@ class DashboardProjectListView(
     def post(self, request, *args, **kwargs):
         source_project = None
         if "duplicate" in request.POST:
+            # Restrict the source to the projects visible in this dashboard.
+            # Otherwise a group member could duplicate another group's project
+            # or a regular initiator's project by submitting its pk directly.
             source_project = get_object_or_404(
-                project_models.Project, pk=request.POST.get("project_pk")
+                self.get_queryset(), pk=request.POST.get("project_pk")
             )
 
         response = super().post(request, *args, **kwargs)

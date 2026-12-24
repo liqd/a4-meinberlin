@@ -34,11 +34,15 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Comments: adapt the compact comment layout and hide the textarea placeholders
 - ESLint upgrade to v10
 - React Router upgrade to v8
+- Dashboard project duplication is restricted to projects the user may moderate
+- Dashboard plan selection is restricted to plans in the user's groups
 
 ### Fixed
 
 - Project create: remove the non-functional image upload field
 - Image upload: restore the platform upload row while keeping the a4 Uppy behaviour
+- Newsletter: project selection, preview and recipient count are restricted to projects in the user's shared groups
+- Direct access to a project dashboard outside the user's group now returns an access-denied page instead of redirecting into the project
 - Moderation: list comment replies as own items, keep moderator feedback in the
   parent card, and show the Moderation entry only in the burger menu.
 - Moderation: show header images with placeholder fallback, add breadcrumbs and

@@ -2,6 +2,7 @@ import pytest
 from django.contrib.contenttypes.models import ContentType
 from django.core.paginator import Paginator
 from django.urls import reverse
+from django.utils import translation
 
 from adhocracy4.reports.models import Report
 from meinberlin.apps.contrib.templatetags.contrib_tags import get_design_page_range
@@ -178,6 +179,60 @@ def test_project_view_lists_ideas_and_comments(
     assert response.status_code == 200
     assert "My moderated comment" in response.content.decode()
     assert "moderation-card__menu" in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_project_view_shows_add_feedback_action_for_ideas(
+    client, user, moderated_project, module_factory
+):
+    module = module_factory(project=moderated_project)
+    IdeaFactory(module=module, name="An idea")
+    client.login(username=user.email, password="password")
+
+    with translation.override("en"):
+        response = client.get(
+            reverse(
+                "a4moderation:project", kwargs={"project_pk": moderated_project.pk}
+            ),
+            {"state": "all"},
+        )
+
+    assert response.status_code == 200
+    assert "Add feedback" in response.content.decode()
+
+
+@pytest.mark.django_db
+def test_project_view_only_shows_text_toggle_when_text_is_truncated(
+    client, user, moderated_project, module_factory
+):
+    module = module_factory(project=moderated_project)
+    IdeaFactory(
+        module=module,
+        name="Short idea",
+        description="<p>Hello&nbsp;world</p>",
+    )
+    client.login(username=user.email, password="password")
+
+    response = client.get(
+        reverse("a4moderation:project", kwargs={"project_pk": moderated_project.pk}),
+        {"state": "all"},
+    )
+
+    assert response.status_code == 200
+    assert b"data-moderation-text-toggle" not in response.content
+
+    IdeaFactory(
+        module=module,
+        name="Long idea",
+        description="<p>" + "word " * 200 + "</p>",
+    )
+    response = client.get(
+        reverse("a4moderation:project", kwargs={"project_pk": moderated_project.pk}),
+        {"state": "all"},
+    )
+
+    assert response.status_code == 200
+    assert b"data-moderation-text-toggle" in response.content
 
 
 @pytest.mark.django_db

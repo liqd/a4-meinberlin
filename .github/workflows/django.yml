@@ -127,6 +127,19 @@ jobs:
           pnpm test
           pnpm run lint
 
+  deploy:
+    needs: build
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    # One deploy per branch at a time; a newer push replaces any deploy still
+    # waiting. Not cancel-in-progress: cancelling only drops the SSH session,
+    # the server-side build would keep running and overlap the next one.
+    concurrency:
+      group: deploy-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+
       - name: Deploy dev
         if: github.ref == 'refs/heads/dev'
         env:

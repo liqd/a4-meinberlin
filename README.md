@@ -103,6 +103,58 @@ make run 127.0.0.1:8004
 
 Changing the port changes the cookie name, so you have to log in again once.
 
+### Run browser smoke tests
+
+Browser smoke tests use [pytest-playwright](https://pytest-playwright.readthedocs.io/) against the Django live server. Install Chromium once, build the production frontend, then run the smoke suite:
+
+```
+make e2e-install
+pnpm run build:prod
+make e2e
+```
+
+To run a single smoke test file, use pytest directly (it requires `DJANGO_ALLOW_ASYNC_UNSAFE`):
+
+```
+DJANGO_ALLOW_ASYNC_UNSAFE=1 .venv/bin/py.test -m e2e --ds=meinberlin.config.settings.e2e tests/e2e/test_frontend_smoke.py
+```
+
+The e2e job in CI runs the same tests against `pnpm run build:prod` and an enforced production-shaped CSP policy. CI also verifies that the pinned Playwright package matches the Playwright Docker image tag via `scripts/check-ci-playwright-sync.sh`.
+
+To reproduce the CI e2e container locally (requires Docker), run:
+
+```
+make e2e-docker
+```
+
+### Run the CI checks locally
+
+`make pytest` uses the local SpatiaLite/development settings, which differ from
+CI (PostgreSQL, Redis, `meinberlin.config.settings.travis`). To run the Django
+test suite the way CI does against your local PostgreSQL and Redis:
+
+```
+make postgres-start
+redis-server --daemonize yes # or: brew services start redis
+make pytest-ci
+```
+
+`make pytest-ci` defaults to `PGHOST=127.0.0.1`, `PGPORT=5555`,
+`PGUSER=django`, `PGDATABASE=django` and `CACHE_URL=redis://127.0.0.1:6379`
+(matching `make postgres-create`). Override them via the `PG*` and `CACHE_URL`
+environment variables if your local setup differs.
+
+To run the complete CI pipeline locally (checks, frozen installs, build,
+collectstatic, linters, PostgreSQL tests, frontend tests, production assets and
+the e2e tests in the Playwright image):
+
+```
+make ci
+```
+
+`make ci` requires local PostgreSQL and Redis as above and a running Docker
+daemon for `make e2e-docker`.
+
 ### Start virtual environment
 
 ```

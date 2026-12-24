@@ -199,6 +199,45 @@ def test_preview_shows_recipient_count(
 
 
 @pytest.mark.django_db
+def test_preview_limits_projects_to_group_members(
+    client,
+    organisation,
+    project_factory,
+    user_factory,
+    group_factory,
+    follow_factory,
+    email_address_factory,
+):
+    group = group_factory()
+    other_group = group_factory()
+    organisation.groups.add(group, other_group)
+    group_member = user_factory.create(groups=(group,))
+
+    own_project = project_factory(organisation=organisation)
+    own_project.group = group
+    own_project.save()
+    other_project = project_factory(organisation=organisation)
+    other_project.group = other_group
+    other_project.save()
+
+    follower = user_factory(get_newsletters=True)
+    email_address_factory(
+        user=follower, email=follower.email, primary=True, verified=True
+    )
+    follow_models.Follow.objects.all().delete()
+    follow_factory(creator=follower, project=own_project)
+    follow_factory(creator=follower, project=other_project)
+
+    client.login(username=group_member.email, password="password")
+
+    response = client.post(preview_url(organisation), newsletter_data(own_project))
+    assert 'newsletter-preview__recipient-count">1<' in response.content.decode()
+
+    response = client.post(preview_url(organisation), newsletter_data(other_project))
+    assert 'newsletter-preview__recipient-count">0<' in response.content.decode()
+
+
+@pytest.mark.django_db
 def test_preview_rejects_platform_receivers_for_non_superuser(
     client, project, user_factory, follow_factory, email_address_factory
 ):

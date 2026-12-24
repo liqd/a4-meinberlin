@@ -14,7 +14,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Maps: "Show my location" button with a location marker on the project, map idea and Kiezradar maps
 - Newsletter: preview the fully rendered email in a modal before sending, with
   desktop and mobile views, recipient count and a confirmation step. Includes a
-  "Send test email to me" action using a `[TEST]` subject prefix. The preview
+  "Send test email to me" action using a ``[TEST]`` subject prefix. The preview
   uses the same email template as the actual send and includes the current,
   unsaved form values.
 - Kiez: notifications for custom Kieze can be enabled with a toggle; a matching saved search is created automatically and kept in sync
@@ -35,12 +35,14 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - ESLint upgrade to v10
 - React Router upgrade to v8
 - Dashboard project duplication is restricted to projects the user may moderate
-- Moderation notifications for group projects now only go to project moderators who are also members of the project's group
+- Dashboard plan selection is restricted to plans in the user's groups
 
 ### Fixed
 
 - Project create: remove the non-functional image upload field
 - Image upload: restore the platform upload row while keeping the a4 Uppy behaviour
+- Newsletter: project selection, preview and recipient count are restricted to projects in the user's shared groups
+- Direct access to a project dashboard outside the user's group now returns an access-denied page instead of redirecting into the project
 - Moderation: list comment replies as own items, keep moderator feedback in the
   parent card, and show the Moderation entry only in the burger menu.
 - Moderation: show header images with placeholder fallback, add breadcrumbs and
@@ -50,7 +52,6 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
   keep the selected content type when switching tabs, submit the project
   overview sorting on change, and fix the expand/collapse behaviour of long
   texts.
-- Direct access to a project dashboard outside the user's group now returns an access-denied page instead of redirecting into the project
 
 ### Security
 
@@ -59,6 +60,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 ## v2611.2
 
 - Moderation dashboard for project moderators: review comments and ideas, mark as read or resolved, filter and sort, edit inline and delete comments
+
 
 ### Changed
 
@@ -119,6 +121,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 - Refactor inline js for back button blocked by CSP
 
+
 ## v2606.1
 
 ### Added
@@ -164,6 +167,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 ## mB-v2604.1
 
+
 ### Fixed
 
 - HTML errors
@@ -189,7 +193,9 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Notifications page: links to saved searches and followed projects
 - Email footer: updated links and legal text
 
+
 ## mB-v2602.3
+
 
 ### Fixed
 
@@ -288,6 +294,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - custom management command for clearing projects and plans cache
 - Scroll to top of list when changing page in item lists
 
+
 ### Changed
 
 - how to set the request inside the context for the breadcrumbs
@@ -323,14 +330,13 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - notifications newer than 180 days being deleted instead of older than 180 days
 - disable previous/next buttons on item lists in paginations when there is no page
 
+
 ## v2504.3
 
 ### Added
-
 - dispatch mixin to display statement form instead of project detail page
 
 ### Fixed
-
 - translation typos
 
 ## v2504.2
@@ -366,12 +372,14 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 
 - project admin model to GIS admin model to render the map in the django-admin dashboard
 
+
 ## v2503.1.2
 
 ### Changed
 
 - notifications signal calling the task for search profiles. Task is now wrapped in a transaction commit, to trigger the task ony after the object that gets passed as parameter is saved in the db.
 - project-search: add bplan identifer to search field
+
 
 ## v2503.1.1
 
@@ -404,6 +412,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 ### Removed
 
 - get_num_entries template tag
+
 
 ## v2502.1
 
@@ -477,7 +486,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - use delay_on_commit() to call celery tasks to prevent race conditions, adjust
   tests
 - replace old django ckeditor fields with TextField in migrations to allow the
-  removal of the django-ckeditor package
+removal of the django-ckeditor package
 - refactored ListItemBadges.jsx to remove the moderator_status from the list
 - create reusable `moderator_form.html` snippet and update moderator form templates
 - add two new helper/utility classes `.mt-1` `.mb-2`
@@ -535,7 +544,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Use the new `PointSerializerMixin` in Bplan, ExtProject and Plan Serializers
 - refactor (scss/components_user_facing/_details.scss) to update global element selector to class `.details`- made title for module detail page h1 instead of h2
 - make `name` field on SearchProfile optional as users can only change it after
-  creation and it makes accommodating the auto-naming scheme easier
+creation and it makes accommodating the auto-naming scheme easier
 - changed unused `project_thumbnail` thumbnail alias to reflect the new teaser
 - moved `/components/_alert.scss` to components_dashboard folder
 - New design for platform mail form
@@ -553,9 +562,9 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
     can be removed once the transition to diplan is completed
   - update the bplan api documentation
   - add a `bplan_id` field which will replace the `identifier` field once the
-    switch to diplan is done
+  switch to diplan is done
   - remove char limit for name and description field, instead truncate text if
-    too long
+  too long
 - renamed `/components_user_facing/_account.scss` to `/components_user_facing/_narrow-wrapper.scss`
 - adapted `templates/account/signup.html`, `templates/account/login.html` and `templates/account/password_change.html` respectively- allowed certain attributes for iframes to make fullscreen possible
 - styled ck iframe embeds with aspect ratio
@@ -564,8 +573,8 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - removed HTML from mailings when using a text-only client
 - update module tiles to resemble the new design
 - refactor status bar to show a projects time status (or a module time status, its flexible!)
-- changed `question_present_list.html` according to new design
-- simplified `PresentBox.jsx` and `QuestionPresent.jsx` and changed from class component to component
+- changed ``question_present_list.html`` according to new design
+- simplified ``PresentBox.jsx`` and ``QuestionPresent.jsx`` and changed from class component to component
 - Offline Event get absoulute url now points to that new detail page
 - ckeditor accordion template to Berlin Online markup with small a11y additions ref: https://www.w3.org/WAI/ARIA/apg/patterns/accordion/examples/accordion/ [7274]
 - make the captcha js listen to both DOMContentLoaded and a4.embed.ready
@@ -583,13 +592,13 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 ### Added
 
 - Added new `LikeCard` component
-  – Added `LikeCard` component to `QuestionModerator` and `QuestionUser` components
+– Added `LikeCard` component to `QuestionModerator` and `QuestionUser` components
 - Style shortlist pill
-  – Style moderator buttons
-  – Change moderator buttons text
-  – Allow moderators to like
-  – Add questions count
-  – Added categories conditional
+– Style moderator buttons
+– Change moderator buttons text
+– Allow moderators to like
+– Add questions count
+– Added categories conditional
 - Added Berlin polygon boundary to `KiezradarMap`.
 - Add `page_size_query_param` to APIPagination to allow fetching all items (e.g.
   required for the map)
@@ -604,7 +613,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Added map and radius slider when editing kiezradars.
 - Radius and point (latitude and longitude) now saved to kiezradar.
 - added details to project detail like organisation, status, topics and district
-- added a4 alert to `QuestionForm.jsx`
+- added a4 alert to ``QuestionForm.jsx``
 - new notifications settings model to allow for a fine grained control over notifications per user
 - endpoints to read and update notification settings
 - new proposal style button, used for CTA in budgeting ideas (support, vote)
@@ -613,7 +622,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Added teaser block
 - Grid view for module tiles
 - template tag for sorting modules into: running, upcoming, ended
-  convert ideas list to react component:
+convert ideas list to react component:
 - added /ideas to /react folder: new files IdeaList.jsx, IdeaList.jest.jsx
 - initialized in templatetags/react_ideas.py
 - Introduced a reusable snippet `form_submit_actions.html` to enhance consistency and maintainability across forms.- github workflows for dev
@@ -621,7 +630,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Added `DeleteModal` to `SearchProfile` component.
 - Added `MultiSelect` moderator filters
 - Added info-bar-block
-  convert mapideas list to react component:
+convert mapideas list to react component:
 - added /mapideas to /react folder: new files MapIdeaList.jsx, react_mapideas_init.jsx,
 - initialized in mapideas/templatetags/react_mapideas.py and webpack.common.js
 - testing MapIdeaList.jest.jsx
@@ -665,7 +674,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - added generic form elements (input, select) to react/contrib/forms
 - new css component _a4-control-bar-search
 - a new IdeaViewSet, a serializer and filters for ideas to be able to fetch
-  comments via js (#7833)
+ comments via js (#7833)
 - meaningful labels where context was provided by placeholders before
 - ID for the main label of a RadioSelectWithTextInputWidget
 - Introduced new CSS file assets/scss/components_user_facing/_phase_info.scss for specific styles
@@ -724,7 +733,7 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - project teaser block in wagtail
 - introduced a reusable snippet `alerts.html` to enhance consistency and maintainability across alerts and prevent code duplication.
 - added snippet to `project_detail.html`, `module_detail.html`, `base.html`, `idea_create_form.html`, `idea_update_form.html`, `image_upload_widget.html`, `topic_create_form.html`, `topic_update_form.html`, `proposal_create_form.html`, `proposal_update_form.html`, `mapidea_create_form.html` ,`mapidea_update_form.html`
-- added alert__headline, .alert__content and alert__text to `/components_user_facing/_alert.scss`
+- added alert__headline, .alert__content  and alert__text to `/components_user_facing/_alert.scss`
 - Added `SearchProfiles` component for kiezradar search profile list view
 - new footer snippet to enable headings and BO content footer template, replacing old footer (story !7627)
 - a4 prefix to follow styling after a4 refactor (story !7618/7701)
@@ -735,8 +744,8 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Style for new account setting forms
 - added a new scss component `actionable-list` where we have a list of items that the user can take an (or multiple) actions on
 - added mein berlin logo in white
-- added classes to `_live_questions.scss`
-- added variables to `styles_user_facing/_variables.scss`
+- added classes to ``_live_questions.scss``
+- added variables to ``styles_user_facing/_variables.scss``
 - Event detail page
 - list for events on project detail page
 - Added the plans (Vorhaben) checkbox to the plans filter.
@@ -751,9 +760,9 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - ProjectsMapSearch component to allow for searching by address on the map
 - kiezradar app
 - SearchProfile model with fields:
-  - name, description, disabled, status
-  - m2m relations for districts, project-types, topics, organisations
-  - FK relation to user, query
+	- name, description, disabled, status
+	- m2m relations for districts, project-types, topics, organisations
+	- FK relation to user, query
 - KiezRadarQuery model, same instance can be added to many search profiles
 - serialiser with custom create() and update() methods for the m2m relations
 - api view for searchprofile
@@ -763,11 +772,9 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 - Added $text-inverted variable for white text color on dark background
 - colored panels block in wagtail
 - Introduced a reusable snippet `form_submit_flex_end.html` to enhance consistency and maintainability across forms.
-
 ### Removed
 
 – Removed `InfoBox` component from live questions area
-
 - removed CallToActionBlock
 - Removed react_questions_statistics.jsx
 - old notification and newsletter flag fields from user
@@ -806,7 +813,6 @@ This project (not yet) adheres to [Semantic Versioning](https://semver.org/spec/
 ### Modified
 
 apps/ideas/templates/idea_list.html to render new idea list react componentapps/mapideas/templates/mapidea_list.html to render new idea list react component- react/contrib/ControlBar.jsx to include new styling and layout
-
 - switched webpack devtool to generate sourcemaps for dev mode
 
 ### Fixed
@@ -825,6 +831,7 @@ apps/ideas/templates/idea_list.html to render new idea list react componentapps/
 ### Updated
 
 - a4 tag for follow refactor (story !7618/7701)
+
 
 ## v2404.1.2
 

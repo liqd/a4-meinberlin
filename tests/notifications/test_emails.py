@@ -21,7 +21,7 @@ START = Verbs.START.value
 
 
 @pytest.mark.django_db
-def test_notify_moderators_only_for_group_moderators(
+def test_notify_moderators_for_group_project_notifies_all_moderators(
     idea_factory, user_factory, group_factory
 ):
     idea = idea_factory()
@@ -36,6 +36,9 @@ def test_notify_moderators_only_for_group_moderators(
     actor = user_factory.create(groups=(group,))
     other_group_member = user_factory.create(groups=(group_factory(),))
     moderator = project.moderators.first()
+
+    moderator_outside_group = user_factory()
+    project.moderators.add(moderator_outside_group)
 
     initiator_moderator = user_factory()
     project.organisation.initiators.add(initiator_moderator)
@@ -52,8 +55,9 @@ def test_notify_moderators_only_for_group_moderators(
     receivers = set(email.get_receivers())
 
     assert group_moderator in receivers
-    assert moderator not in receivers
-    assert initiator_moderator not in receivers
+    assert moderator in receivers
+    assert moderator_outside_group in receivers
+    assert initiator_moderator in receivers
     assert group_member not in receivers
     assert group_member_initiator not in receivers
     assert actor not in receivers

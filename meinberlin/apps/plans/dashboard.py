@@ -17,6 +17,9 @@ class PlanComponent(ProjectFormComponent):
     form_template_name = "meinberlin_plans/project_plans_form.html"
 
     def get_urls(self):
+        # Upstream ProjectFormComponent hardcodes ProjectComponentFormView and
+        # has no hook for passing the request user to the form. Keep this
+        # override in sync with adhocracy4.dashboard.components.forms.
         view = views.ProjectPlansComponentView.as_view(
             component=self,
             title=self.form_title,

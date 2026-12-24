@@ -3,9 +3,8 @@ from django.apps import apps
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
-from adhocracy4.projects.models import Project
-
 from . import models
+from .scoping import projects_for_user
 
 Organisation = apps.get_model(settings.A4_ORGANISATIONS_MODEL)
 
@@ -19,14 +18,6 @@ BODY_HELP_TEXT = _(
     "screen readers. Describe the image in approx. 80 characters. "
     "Example: A busy square with people in summer."
 )
-
-
-def _project_queryset_for_user(user, organisation):
-    project_qs = Project.objects.filter(organisation=organisation.id)
-    if user and not user.is_superuser and not organisation.has_initiator(user):
-        shared_groups = user.groups.all() & organisation.groups.all()
-        project_qs = project_qs.filter(group__in=shared_groups)
-    return project_qs
 
 
 class NewsletterForm(forms.ModelForm):
@@ -64,9 +55,7 @@ class NewsletterForm(forms.ModelForm):
             widget=forms.RadioSelect(),
         )
 
-        project_qs = Project.objects
-        if organisation:
-            project_qs = _project_queryset_for_user(user, organisation)
+        project_qs = projects_for_user(user, organisation)
 
         self.fields["project"] = forms.ModelChoiceField(
             label=_("Project"), queryset=project_qs, required=False, empty_label=None
@@ -116,9 +105,7 @@ class RestrictedNewsletterForm(forms.ModelForm):
 
         self.fields["receivers"].widget = forms.HiddenInput()
 
-        project_qs = Project.objects
-        if organisation:
-            project_qs = _project_queryset_for_user(user, organisation)
+        project_qs = projects_for_user(user, organisation)
 
         self.fields["project"] = forms.ModelChoiceField(
             label=_("Project"), queryset=project_qs, required=False, empty_label=None

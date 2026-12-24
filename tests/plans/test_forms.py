@@ -102,6 +102,32 @@ def test_project_plans_dashboard_form_limits_plans_for_group_members(
 
 
 @pytest.mark.django_db
+def test_project_plans_dashboard_form_limits_to_user_groups_and_fails_closed(
+    organisation, project_factory, plan_factory, user_factory, group_factory
+):
+    group = group_factory()
+    other_group = group_factory()
+    organisation.groups.add(group, other_group)
+    group_member = user_factory.create(groups=(group,))
+    project = project_factory(organisation=organisation)
+    project.group = group
+    project.save()
+    own_plan = plan_factory(organisation=organisation, group=group)
+    other_plan = plan_factory(organisation=organisation, group=other_group)
+
+    form = ProjectPlansDashboardForm(instance=project, user=group_member)
+    assert set(form.fields["plans"].queryset) == {own_plan}
+    assert other_plan not in form.fields["plans"].queryset
+
+    form = ProjectPlansDashboardForm(instance=project, user=None)
+    assert set(form.fields["plans"].queryset) == set()
+
+    user_without_groups = user_factory.create()
+    form = ProjectPlansDashboardForm(instance=project, user=user_without_groups)
+    assert set(form.fields["plans"].queryset) == set()
+
+
+@pytest.mark.django_db
 def test_plan_form_with_point_as_str_and_alt_text(
     organisation, plan_factory, geojson_point_str, administrative_district_factory
 ):

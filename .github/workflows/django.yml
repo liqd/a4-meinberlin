@@ -168,10 +168,11 @@ jobs:
           version: '0.14.0'
           enable-cache: true
           cache-dependency-glob: uv.lock
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: "3.15"
+      # Do not use actions/setup-python here: its Python 3.15 build links
+      # against OpenSSL 3.3, which is not available in this Noble image.
+      # uv's standalone Python build is self-contained and works here.
+      - name: Install Python
+        run: uv python install 3.15
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
@@ -189,7 +190,7 @@ jobs:
             ${{ runner.os }}-pnpm-store-
       - name: Install Python Dependencies
         run: |
-          uv sync --frozen
+          uv sync --frozen --python 3.15
       - name: Install Frontend Dependencies
         run: |
           pnpm install --frozen-lockfile

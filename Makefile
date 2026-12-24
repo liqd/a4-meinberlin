@@ -73,6 +73,7 @@ help:
 	@echo "  make background				-- start background processes"
 	@echo "  make test						-- run all test cases"
 	@echo "  make pytest					-- run all test cases with pytest"
+	@echo "  make pytest-ci				-- run all test cases against PostgreSQL and Redis like CI"
 	@echo "  make pytest-lastfailed			-- run test that failed last"
 	@echo "  make pytest-clean				-- test on new database"
 	@echo "  make jstest					-- run js tests with coverage"
@@ -81,6 +82,8 @@ help:
 	@echo "  make jstest-updateSnapshots	-- update jest snapshots"
 	@echo "  make e2e					-- run browser smoke tests (pytest-playwright)"
 	@echo "  make e2e-install			-- install the playwright chromium browser"
+	@echo "  make e2e-docker				-- run e2e tests in the exact CI Playwright image"
+	@echo "  make ci					-- run all CI build checks and e2e tests locally"
 	@echo "  make coverage					-- write coverage report to dir htmlcov"
 	@echo "  make lint						-- lint all project files"
 	@echo "  make lint-quick				-- lint all files staged in git"
@@ -203,6 +206,16 @@ test:
 pytest:
 	"$(ENV_BIN)/py.test" --reuse-db
 
+.PHONY: pytest-ci
+pytest-ci:
+	PGHOST="$${PGHOST:-127.0.0.1}" \
+	PGPORT="$${PGPORT:-5555}" \
+	PGUSER="$${PGUSER:-django}" \
+	PGPASSWORD="$${PGPASSWORD-}" \
+	PGDATABASE="$${PGDATABASE:-django}" \
+	CACHE_URL="$${CACHE_URL:-redis://127.0.0.1:6379}" \
+	"$(ENV_BIN)/py.test" --ds=meinberlin.config.settings.travis -n auto
+
 .PHONY: pytest-lastfailed
 pytest-lastfailed:
 	"$(ENV_BIN)/py.test" --reuse-db --last-failed
@@ -235,6 +248,32 @@ e2e:
 .PHONY: e2e-install
 e2e-install:
 	"$(ENV_BIN)/python" -m playwright install chromium
+
+.PHONY: e2e-docker
+e2e-docker:
+	scripts/run-e2e-docker.sh
+
+.PHONY: ci
+ci:
+	./scripts/a4-check.sh
+	scripts/check-ci-playwright-sync.sh
+	uv lock --check
+	uv sync --frozen
+	pnpm install --frozen-lockfile
+	pnpm run build
+	"$(ENV_BIN)/python" manage.py collectstatic --noinput
+	mkdir -p media
+	"$(ENV_BIN)/isort" --diff -c meinberlin tests
+	"$(ENV_BIN)/python" manage.py makemigrations --dry-run --check --noinput
+	"$(ENV_BIN)/python" manage.py clear_cache
+	"$(ENV_BIN)/flake8" meinberlin tests --exclude migrations,settings
+	$(MAKE) pytest-ci
+	pnpm test
+	pnpm run lint
+	rm -rf meinberlin/static
+	pnpm run build:prod
+	pnpm run check:prod-assets
+	$(MAKE) e2e-docker
 
 .PHONY: coverage
 coverage:

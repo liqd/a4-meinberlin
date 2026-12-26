@@ -6,200 +6,173 @@ importers:
   .:
     configDependencies: {}
     packageManagerDependencies:
-      '@pnpm/exe':
-        specifier: 12.30.1
-        version: 12.30.1
       pnpm:
-        specifier: 12.30.1
-        version: 12.30.1
+        specifier: 12.31.0
+        version: 12.31.0
 
 packages:
 
-  '@pnpm/exe.android-arm64@12.30.1':
-    resolution: {integrity: sha512-vP//qLNR13NEMyt2k7IugSKuo0J8txrborD8n81V5TToAIprkJl59xlsgTVwWHAop5sF9PjnqPa2+Gzkrzl8/A==}
+  '@pnpm/exe.android-arm64@12.31.0':
+    resolution: {integrity: sha512-myc3sYU2sGtWKwjdAGNvrC0WnKivnc7DQATat9uV09EhvHV42u5hzbD6E261g51cTYsLBLlWPi0c6Tk9iRmjfw==}
     cpu: [arm64]
     os: [android]
 
-  '@pnpm/exe.android-x64@12.30.1':
-    resolution: {integrity: sha512-h25bPUH/RcVOcL4btwGCSmoVqlh39zMemquDYoV6qvlg7G8JPywgr4BDwZO4mbOrrbUtjQ3huRaxXFgbJhYeFg==}
+  '@pnpm/exe.android-x64@12.31.0':
+    resolution: {integrity: sha512-wa9e51sHh04Ug2HlLRJLVIPHeVoq0NyLQuti7/9PZGTrVlxZSfMh/z1+x1QXUWuxV44bgPnyvmYL3PL7T+QYpw==}
     cpu: [x64]
     os: [android]
 
-  '@pnpm/exe.darwin-arm64@12.30.1':
-    resolution: {integrity: sha512-rnNTOxN6qZ+RfaJ6Dzz9DYBJ+RAL5vsnpOQMhUMZEreDoi1HRQrGKTQkPSFh9heSIOpsDEULIe0pejVuWx1kBA==}
+  '@pnpm/exe.darwin-arm64@12.31.0':
+    resolution: {integrity: sha512-3lh5EZ3/x7mqcmhMcPeQNesUEP7cshw/xi2hiC7Agsv0MtFXaDuEYXSBafADmVjh04zKNQSbDoM3sLvnujHSiw==}
     cpu: [arm64]
     os: [darwin]
 
-  '@pnpm/exe.darwin-x64@12.30.1':
-    resolution: {integrity: sha512-Fo0assAvE6GwhIs1T5G85y66SEpJnZlSxKMvE1FhF7HZK8SI+jP17iZZ1iBSJerhrG3sRbmXAdxPADRWVfXDzg==}
+  '@pnpm/exe.darwin-x64@12.31.0':
+    resolution: {integrity: sha512-n42JtIdYRR2a+hjSscRH18q0igZPhr5mX8DOyRpRBX48pRwgRftlarqQwZZQ4etadE17+NHJX3rlS77940fWCQ==}
     cpu: [x64]
     os: [darwin]
 
-  '@pnpm/exe.freebsd-x64@12.30.1':
-    resolution: {integrity: sha512-xX1uIi8cOgrqXD+FG7se+7L/cXh2rQxRxnfOEZWe1T6FF0bS46q5lfzK846UoQVsKIHtBn02hpWX8X263hulLQ==}
+  '@pnpm/exe.freebsd-x64@12.31.0':
+    resolution: {integrity: sha512-7j5KJQBz5rlB4lmHP4IKdd598kUDSzyETEW7pUHMcqHTO5Ofwt461b4S8D0H4p2BNqL9k8PyYGJffl7elb+hZQ==}
     cpu: [x64]
     os: [freebsd]
 
-  '@pnpm/exe.linux-arm64-musl@12.30.1':
-    resolution: {integrity: sha512-ekXoLYK9QA8SNjtjGbO88qP5o8foZOVIM/EvgaZZ2UwEKA83Ww9HWlJ4CP7fQgJnh77KoXD6T+z7xESlzmvbaQ==}
+  '@pnpm/exe.linux-arm64-musl@12.31.0':
+    resolution: {integrity: sha512-LNjpKM5x3Nu2LqIHfn1QBD6CssAPcpUeOlnwPW8+hTEl9SXm+X0GIm749YiI4e8ZEKCvUgnkJCtNjA3CRCMAlg==}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@pnpm/exe.linux-arm64@12.30.1':
-    resolution: {integrity: sha512-3SiAKy6D4+Fs7jy3xNIdL1bt1Ag9DD8K5FGBhEV5ouMZXJ8XBcBEdqZrdypwoU3r58m/nd9qy9pRkaMwnapeRg==}
+  '@pnpm/exe.linux-arm64@12.31.0':
+    resolution: {integrity: sha512-zsHXvsTqMDcydOY6DGD4JeNqWJD74IGPk+UodofXCAqBQza1BKnatmJJgoryqP6Mspnc4+cIdGXSlykB4mwbHg==}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-loong64@12.30.1':
-    resolution: {integrity: sha512-l3gd+nA85+MrVu/2xKQ86vUhDNQiBUhWv8oSpUAoBopdub1+W3DxQnCkmqmHLcoH8RH9qWdCxKeNFI5VOGlELw==}
+  '@pnpm/exe.linux-loong64@12.31.0':
+    resolution: {integrity: sha512-3t6Kf8E0i2BGAfuZrlDhW+ss66MhtCMvS0wN8F50FD/Mj6v/TjoVVnC0NW2XOYvjDDPIGnAcE18nYeHQQqo80w==}
     cpu: [loong64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-ppc64@12.30.1':
-    resolution: {integrity: sha512-xU0tWYGWKV6StXo4dnbXpfkz16Pa0XFnt2FoN25TNUSEXJE81GtOIfypy0B9rM0uYHCG+h0M0pHZhSm/5AFeTw==}
+  '@pnpm/exe.linux-ppc64@12.31.0':
+    resolution: {integrity: sha512-vThFJ1mSUaT0XpBKDk4/TPLU2pKI0KBH1psQx755ulvv5kQKBrzHbibSEV9+2FBIsAse/ZUELb5/Hf7sfvdNLQ==}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-riscv64@12.30.1':
-    resolution: {integrity: sha512-V7OxFl3FBtXDrpNtPTltfBDRDqmhZyWOavQ5N8egcJPKeFSp4KFan1cXHDIG9yTJVviL1YttlX2joJPL1ZEfIw==}
+  '@pnpm/exe.linux-riscv64@12.31.0':
+    resolution: {integrity: sha512-hbwxUdpoAvwvS4hGAXgKeaTZobHvE5UpuaMkuEN58x7hwAN/WgG0vm5kATtvfm0YCP+0lS0xn0u9QHrsyCFYzQ==}
     cpu: [riscv64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-s390x@12.30.1':
-    resolution: {integrity: sha512-CXyJcKULCOWckdJGFV2zukres45JigcZo6eCY2pNNRfDqO9nvUGKCFxdigLinkINAXtfZJyvO+Zb9AEZaE4Vmw==}
+  '@pnpm/exe.linux-s390x@12.31.0':
+    resolution: {integrity: sha512-El49fqB5a4pHQXIf4eX+OzWb7+3ehVbiWBAkLp2eZVr3NDPbacR+2L8sC01nk+iljtypSTzOQcIxapMZuzV2Aw==}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.linux-x64-musl@12.30.1':
-    resolution: {integrity: sha512-LscuMHK2bXLBdDZFRmuNz6oNxFXtbdCxRZ4A5r0gEkhAhRa289H0addQWcWS55QrRA/scZ4sa/iFFfxqLmjwjw==}
+  '@pnpm/exe.linux-x64-musl@12.31.0':
+    resolution: {integrity: sha512-50WiKd0HLE2qx21OzK+l1WBGOxJJlyE7d/Cg++UH6WLxIxptK7RNbHbF7pgz0qXtOtZP5pUKLf/W1CpK3iRlMg==}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@pnpm/exe.linux-x64@12.30.1':
-    resolution: {integrity: sha512-WMPwIwsKex7d1yHcJt+cbaDV3cgqG26kVf3+0D4lk0UbjdPwi2OpTh2lj7XaeC9yLvcY4ymwwDaK6P+TLrP5aQ==}
+  '@pnpm/exe.linux-x64@12.31.0':
+    resolution: {integrity: sha512-FbXjzFxWxRxmNgeD6M6/YIHQuA+z3/hyvlPqCvrfe8aN0vekv+QUp7FrutIwqd2iqhOSuZWQHCTulRdCV/Qz6g==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@pnpm/exe.netbsd-x64@12.30.1':
-    resolution: {integrity: sha512-YAT0Yzlg6zDy11sbHtIcsgWU7NX8kkLfldk2P8s7wKoD9StrTh6QKJ4Rhzobcb83T2takEBNaw5GdnmzlqsA+g==}
+  '@pnpm/exe.netbsd-x64@12.31.0':
+    resolution: {integrity: sha512-9ZUyCb9MhLbHXiug3cxupBccda4n8OBFzOEfEe50tC2DUmS6lrfpeznHsi0k5DrNMpW9zuQs46/dGoRnUdl1oQ==}
     cpu: [x64]
     os: [netbsd]
 
-  '@pnpm/exe.win32-arm64@12.30.1':
-    resolution: {integrity: sha512-1/3NrPc+MHdlyX3G4O5bwLEduGW70XL60bEO3MROFg6mfbPoL68MewkRKFpgTQHvAjWdDhQB0Q+meGgTlee3Qg==}
+  '@pnpm/exe.win32-arm64@12.31.0':
+    resolution: {integrity: sha512-wb17+z33doGg4urel6mlxqF+DeA7nuD05fgtRrXt+zDZeXDkyReEh5t16S4SiKt9bPcixhRO2CcxXkSlvpSkHA==}
     cpu: [arm64]
     os: [win32]
 
-  '@pnpm/exe.win32-x64@12.30.1':
-    resolution: {integrity: sha512-Hbt0eh8yhs+cVO++47lpDbIa37CzlNEWWl+eS9UZh1BNpwdxtF33S0A905EoIbDGq+h773UYqAHBjdiHm2RE1Q==}
+  '@pnpm/exe.win32-x64@12.31.0':
+    resolution: {integrity: sha512-Nhj88NukbtfxL4tkH7S050ALVyNWASRIUnWaWccd4QRcDEansWbirYajrm/FeZt+VLz4gmi9lUGNi78wl0vT6Q==}
     cpu: [x64]
     os: [win32]
 
-  '@pnpm/exe@12.30.1':
-    resolution: {integrity: sha512-gg9TBmg64n7eoOKleUX1Rp2O9DahPYCuS7gSsWy5EYuhCvKBrXm4gjt4GY3MacRzsIoKosIBP/FGC1kOMN4f2g==}
-    engines: {node: '>=18'}
-    hasBin: true
-
-  pnpm@12.30.1:
-    resolution: {integrity: sha512-0JdxXTt7A5M0KP4GdNvOvY/rpz0IoF2eAoATiEa0rv7PVti/gJ/KDNfnNi8o4Wy1/dX82e/9W0QmnamJXUrHqQ==}
+  pnpm@12.31.0:
+    resolution: {integrity: sha512-kM3+6MZe+YIIFSUmk7DKFNFrsVKD+1cp2Cs33DPEb2mg3CU5wMyop/c3paHiCjUdYwYRzggJUE+CTap+NvS50A==}
     engines: {node: '>=18'}
     hasBin: true
 
 snapshots:
 
-  '@pnpm/exe.android-arm64@12.30.1':
+  '@pnpm/exe.android-arm64@12.31.0':
     optional: true
 
-  '@pnpm/exe.android-x64@12.30.1':
+  '@pnpm/exe.android-x64@12.31.0':
     optional: true
 
-  '@pnpm/exe.darwin-arm64@12.30.1':
+  '@pnpm/exe.darwin-arm64@12.31.0':
     optional: true
 
-  '@pnpm/exe.darwin-x64@12.30.1':
+  '@pnpm/exe.darwin-x64@12.31.0':
     optional: true
 
-  '@pnpm/exe.freebsd-x64@12.30.1':
+  '@pnpm/exe.freebsd-x64@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-arm64-musl@12.30.1':
+  '@pnpm/exe.linux-arm64-musl@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-arm64@12.30.1':
+  '@pnpm/exe.linux-arm64@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-loong64@12.30.1':
+  '@pnpm/exe.linux-loong64@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-ppc64@12.30.1':
+  '@pnpm/exe.linux-ppc64@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-riscv64@12.30.1':
+  '@pnpm/exe.linux-riscv64@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-s390x@12.30.1':
+  '@pnpm/exe.linux-s390x@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-x64-musl@12.30.1':
+  '@pnpm/exe.linux-x64-musl@12.31.0':
     optional: true
 
-  '@pnpm/exe.linux-x64@12.30.1':
+  '@pnpm/exe.linux-x64@12.31.0':
     optional: true
 
-  '@pnpm/exe.netbsd-x64@12.30.1':
+  '@pnpm/exe.netbsd-x64@12.31.0':
     optional: true
 
-  '@pnpm/exe.win32-arm64@12.30.1':
+  '@pnpm/exe.win32-arm64@12.31.0':
     optional: true
 
-  '@pnpm/exe.win32-x64@12.30.1':
+  '@pnpm/exe.win32-x64@12.31.0':
     optional: true
 
-  '@pnpm/exe@12.30.1':
+  pnpm@12.31.0:
     optionalDependencies:
-      '@pnpm/exe.android-arm64': 12.30.1
-      '@pnpm/exe.android-x64': 12.30.1
-      '@pnpm/exe.darwin-arm64': 12.30.1
-      '@pnpm/exe.darwin-x64': 12.30.1
-      '@pnpm/exe.freebsd-x64': 12.30.1
-      '@pnpm/exe.linux-arm64': 12.30.1
-      '@pnpm/exe.linux-arm64-musl': 12.30.1
-      '@pnpm/exe.linux-loong64': 12.30.1
-      '@pnpm/exe.linux-ppc64': 12.30.1
-      '@pnpm/exe.linux-riscv64': 12.30.1
-      '@pnpm/exe.linux-s390x': 12.30.1
-      '@pnpm/exe.linux-x64': 12.30.1
-      '@pnpm/exe.linux-x64-musl': 12.30.1
-      '@pnpm/exe.netbsd-x64': 12.30.1
-      '@pnpm/exe.win32-arm64': 12.30.1
-      '@pnpm/exe.win32-x64': 12.30.1
-
-  pnpm@12.30.1:
-    optionalDependencies:
-      '@pnpm/exe.android-arm64': 12.30.1
-      '@pnpm/exe.android-x64': 12.30.1
-      '@pnpm/exe.darwin-arm64': 12.30.1
-      '@pnpm/exe.darwin-x64': 12.30.1
-      '@pnpm/exe.freebsd-x64': 12.30.1
-      '@pnpm/exe.linux-arm64': 12.30.1
-      '@pnpm/exe.linux-arm64-musl': 12.30.1
-      '@pnpm/exe.linux-loong64': 12.30.1
-      '@pnpm/exe.linux-ppc64': 12.30.1
-      '@pnpm/exe.linux-riscv64': 12.30.1
-      '@pnpm/exe.linux-s390x': 12.30.1
-      '@pnpm/exe.linux-x64': 12.30.1
-      '@pnpm/exe.linux-x64-musl': 12.30.1
-      '@pnpm/exe.netbsd-x64': 12.30.1
-      '@pnpm/exe.win32-arm64': 12.30.1
-      '@pnpm/exe.win32-x64': 12.30.1
+      '@pnpm/exe.android-arm64': 12.31.0
+      '@pnpm/exe.android-x64': 12.31.0
+      '@pnpm/exe.darwin-arm64': 12.31.0
+      '@pnpm/exe.darwin-x64': 12.31.0
+      '@pnpm/exe.freebsd-x64': 12.31.0
+      '@pnpm/exe.linux-arm64': 12.31.0
+      '@pnpm/exe.linux-arm64-musl': 12.31.0
+      '@pnpm/exe.linux-loong64': 12.31.0
+      '@pnpm/exe.linux-ppc64': 12.31.0
+      '@pnpm/exe.linux-riscv64': 12.31.0
+      '@pnpm/exe.linux-s390x': 12.31.0
+      '@pnpm/exe.linux-x64': 12.31.0
+      '@pnpm/exe.linux-x64-musl': 12.31.0
+      '@pnpm/exe.netbsd-x64': 12.31.0
+      '@pnpm/exe.win32-arm64': 12.31.0
+      '@pnpm/exe.win32-x64': 12.31.0
 
 ---
 lockfileVersion: '9.0'
@@ -239,7 +212,7 @@ importers:
         version: 7.3.1
       '@maplibre/maplibre-gl-leaflet':
         specifier: 0.1.4
-        version: 0.1.4(@types/leaflet@1.9.21)(leaflet@1.9.4)(maplibre-gl@6.23.0(@types/react@19.2.17)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))
+        version: 0.1.4(@types/leaflet@1.9.21)(leaflet@1.9.4)(maplibre-gl@6.23.1(@types/react@19.2.17)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))
       '@react-leaflet/core':
         specifier: ^3.0.0
         version: 3.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -248,19 +221,19 @@ importers:
         version: 7.5.1
       '@uppy/compressor':
         specifier: ^4.0.0
-        version: 4.0.1(@uppy/core@6.4.0)
+        version: 4.0.2(@uppy/core@6.5.0)
       '@uppy/core':
         specifier: ^6.0.0
-        version: 6.4.0
+        version: 6.5.0
       '@uppy/dashboard':
         specifier: ^6.0.0
-        version: 6.0.4(@uppy/core@6.4.0)
+        version: 6.0.5(@uppy/core@6.5.0)
       '@uppy/image-editor':
         specifier: ^5.0.0
-        version: 5.0.2(@uppy/core@6.4.0)
+        version: 5.0.3(@uppy/core@6.5.0)
       '@uppy/locales':
         specifier: ^5.1.1
-        version: 5.3.3
+        version: 5.3.4
       acorn:
         specifier: 8.19.2
         version: 8.19.2
@@ -275,10 +248,10 @@ importers:
         version: 5.2.3(@popperjs/core@2.11.8)
       copy-webpack-plugin:
         specifier: 14.0.0
-        version: 14.0.0(webpack@5.114.1)
+        version: 14.0.0(webpack@5.114.4)
       css-loader:
         specifier: 7.1.5
-        version: 7.1.5(webpack@5.114.1)
+        version: 7.1.5(webpack@5.114.4)
       datepicker:
         specifier: git+https://github.com/liqd/datePicker.git
         version: https://codeload.github.com/liqd/datePicker/tar.gz/88316e26cf0ebc59a8959dd11e58630820ff8387
@@ -298,8 +271,8 @@ importers:
         specifier: ^2.0.11
         version: 2.0.11
       immutability-helper:
-        specifier: 3.1.1
-        version: 3.1.1
+        specifier: 3.1.3
+        version: 3.1.3
       jquery:
         specifier: 4.1.0
         version: 4.1.0
@@ -322,20 +295,20 @@ importers:
         specifier: ^4.0.8
         version: 4.0.8
       maplibre-gl:
-        specifier: 6.23.0
-        version: 6.23.0(@types/react@19.2.17)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+        specifier: 6.23.1
+        version: 6.23.1(@types/react@19.2.17)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       maplibregl-mapbox-request-transformer:
         specifier: 0.0.3
         version: 0.0.3
       mini-css-extract-plugin:
         specifier: 2.10.2
-        version: 2.10.2(webpack@5.114.1)
+        version: 2.10.2(webpack@5.114.4)
       path-browserify:
         specifier: 1.0.1
         version: 1.0.1
       postcss-loader:
         specifier: 8.2.2
-        version: 8.2.2(postcss@8.5.35)(typescript@6.0.3)(webpack@5.114.1)
+        version: 8.2.2(postcss@8.5.35)(typescript@6.0.3)(webpack@5.114.4)
       react:
         specifier: 19.3.1
         version: 19.3.1
@@ -365,7 +338,7 @@ importers:
         version: 1.109.0
       sass-loader:
         specifier: 17.2.0
-        version: 17.2.0(sass@1.109.0)(webpack@5.114.1)
+        version: 17.2.0(sass@1.109.0)(webpack@5.114.4)
       select2:
         specifier: 4.2.0
         version: 4.2.0
@@ -405,7 +378,7 @@ importers:
         version: 16.3.3(@testing-library/dom@10.4.1)(@types/react@19.2.17)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       babel-loader:
         specifier: 10.1.1
-        version: 10.1.1(@babel/core@8.1.9)(webpack@5.114.1)
+        version: 10.1.1(@babel/core@8.1.9)(webpack@5.114.4)
       eslint:
         specifier: 10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@8.1.1)
@@ -434,23 +407,23 @@ importers:
         specifier: 8.5.35
         version: 8.5.35
       stylelint:
-        specifier: 18.2.0
-        version: 18.2.0
+        specifier: 18.3.0
+        version: 18.3.0
       stylelint-config-standard-scss:
         specifier: 18.0.0
-        version: 18.0.0(postcss@8.5.35)(stylelint@18.2.0)
+        version: 18.0.0(postcss@8.5.35)(stylelint@18.3.0)
       stylelint-declaration-strict-value:
         specifier: 1.13.0
-        version: 1.13.0(stylelint@18.2.0)
+        version: 1.13.0(stylelint@18.3.0)
       terser-webpack-plugin:
         specifier: 5.6.1
-        version: 5.6.1(postcss@8.5.35)(webpack@5.114.1)
+        version: 5.6.1(postcss@8.5.35)(webpack@5.114.4)
       webpack:
-        specifier: 5.114.1
-        version: 5.114.1(postcss@8.5.35)(webpack-cli@7.3.3)
+        specifier: 5.114.4
+        version: 5.114.4(postcss@8.5.35)(webpack-cli@7.3.4)
       webpack-cli:
-        specifier: 7.3.3
-        version: 7.3.3(js-yaml@4.3.3)(json5@2.2.3)(webpack@5.114.1)
+        specifier: 7.3.4
+        version: 7.3.4(js-yaml@4.3.3)(json5@2.2.3)(webpack@5.114.4)
       webpack-merge:
         specifier: 6.0.1
         version: 6.0.1
@@ -2312,31 +2285,31 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@uppy/compressor@4.0.1':
-    resolution: {integrity: sha512-gGRPGgqeEK/pN22AgKSJpdj783eBAEjMJvxo9SCoY/9vjrDJURAn5AYDXHfhkKarwwQ86NtsaCnhc6zJ1gChFw==}
+  '@uppy/compressor@4.0.2':
+    resolution: {integrity: sha512-0MgrEBGAEXzI992qLMH1Iy/6QOy+ViSU45537vdg/QPd4vcWSDeKs9v4eZvx/IIQVahsd5poDIrVIIlB2hUitw==}
     peerDependencies:
-      '@uppy/core': ^6.3.0
+      '@uppy/core': ^6.5.0
 
-  '@uppy/core@6.4.0':
-    resolution: {integrity: sha512-ciXJoStThdZYm27uzSwLZJGtgIYu0UOQtWIheWrEB4wqtPW2mvbI5LjFCCKLInaaWJS3zZl0tD6d9ilewu+w5Q==}
+  '@uppy/core@6.5.0':
+    resolution: {integrity: sha512-4uQ9kIQ/tqnBB0Zi8V2Hw8n+mPF0WZo691RfFN2jmsvD9aRnWpaF71DpAp34H+kpQrEMfvUAgb7HJkXRb2Tkkg==}
 
-  '@uppy/dashboard@6.0.4':
-    resolution: {integrity: sha512-bUQUYtoVsfTb7KV68iLhq+ERfs4AjaoUKYZ67zHl04aGkoVQc2g/sF3kI4jLtyOlYgesZD4JqgANobUH3i1JbQ==}
+  '@uppy/dashboard@6.0.5':
+    resolution: {integrity: sha512-0ucRKmQLrHd2DQbHHPhG65grrcAnMgLzdphlTfwFkK9bKR5/oZTEeLVHfFB15QzUVqo/P7drRgdhkiJUdRo99A==}
     peerDependencies:
-      '@uppy/core': ^6.4.0
+      '@uppy/core': ^6.5.0
 
-  '@uppy/image-editor@5.0.2':
-    resolution: {integrity: sha512-Np8jpmM04m8IPfNsOqoPjyEKKZLsh3ENN7CZwWedC9j5zW3Awip8yqckb/Aiz41ZZtlSEXYC5tn8x8ToVHqbvg==}
+  '@uppy/image-editor@5.0.3':
+    resolution: {integrity: sha512-HdzUSBF6cNvEWfGTJzmQgaJgWAtRlWG4pENBmpmYUmPZSQ/MGksylKth8o7oYte0W0hfyI71dPJt2r1jmn0OOQ==}
     peerDependencies:
-      '@uppy/core': ^6.4.0
+      '@uppy/core': ^6.5.0
 
-  '@uppy/locales@5.3.3':
-    resolution: {integrity: sha512-Lo63PwJye5tcHxmVv+Mx3COY8+knp1NbOSTxuUn7s0qRdED6+/nqZFyYFxrL2RdfAVgUBcIRt+wJSOsqPs3dIA==}
+  '@uppy/locales@5.3.4':
+    resolution: {integrity: sha512-Zl2m6UzI5eyyUFOUwkUhFwSIC9UxZmi1YgFaY5DwU9sbsjsxqWjgFaStUHwrbi8DuGtNN1mafJbdun1LNs040w==}
 
-  '@uppy/thumbnail-generator@6.0.3':
-    resolution: {integrity: sha512-MPb0b+GLxTSSeTT30og4YACrv+w7nosBFW8jREIuNpgIyuPSlUiHwuWwo9z8K9J/cpKbluwREGSD7Rh9VsyfZA==}
+  '@uppy/thumbnail-generator@6.0.4':
+    resolution: {integrity: sha512-3ahpu/aGLpBqXsaiuuhlzpWSzuio4dfnhIO+wDV0r6quhoPZauWxUq3yoXPQXy8P5bybaXURx5MCxYqwnU79rw==}
     peerDependencies:
-      '@uppy/core': ^6.4.0
+      '@uppy/core': ^6.5.0
 
   '@webassemblyjs/ast@1.14.1':
     resolution: {integrity: sha512-nuBEDgQfm1ccRp/8bCQrx1frohyufl4JlbMMZ4P1wpeOfDhF6FQkxZJ1b/e+PLwr6X1Nhw6OLme5usuBWYBvuQ==}
@@ -2909,8 +2882,8 @@ packages:
   earcut@2.2.4:
     resolution: {integrity: sha512-/pjZsA1b4RPHbeWZQn66SWS8nZZWLQQ23oE3Eam7aroEFGEvwKAsJfZ9ytiEMycfzXWpca4FA9QIOehf7PocBQ==}
 
-  earcut@3.2.4:
-    resolution: {integrity: sha512-FHc6yNpnTORB0tM5kmZ03iD2mDuNakDE2lvf4Hw1XkfxtEHIGVi01B/GqUSwx+NcC1WGjidAfpTXzeALtPtfpg==}
+  earcut@3.3.0:
+    resolution: {integrity: sha512-hgZvDTH+v/vKMPC83r0x7UiIl/FJeX0+OG16INfInE9Ch7oytO5wrYq3oVwPLZ2+4Cwnjo3DbAdFVYWW3VKBaQ==}
 
   electron-to-chromium@1.5.504:
     resolution: {integrity: sha512-O0cyU+BBK9YG23S9lMVw0fshIhB/RKuQCs8pgeefj7YltmFlSrqLMDyiQHBP8xWlg+mhdE3lZsmwTrQm9CtTWA==}
@@ -3391,8 +3364,16 @@ packages:
     resolution: {integrity: sha512-0c3zcBRlWmcKhcIQWckzkYncJRv5HHB8O32wO/FcWL8DDXWDJgiEF6SX9ThbTv5h/eZ+xJK+VvDjjQ+cQJhp3Q==}
     engines: {node: '>= 4'}
 
+  ignore@7.0.18:
+    resolution: {integrity: sha512-bI/oTzsM5+A0ZoAToYlhqkGAsbmxf8P2umUxhZXW12h2OzBYmy5BqRITFzd7FIzbS7fK15X4t6JmyzXgzdel+g==}
+    engines: {node: '>= 4'}
+
   immutability-helper@3.1.1:
     resolution: {integrity: sha512-Q0QaXjPjwIju/28TsugCHNEASwoCcJSyJV3uO1sOIQGI0jKgm9f41Lvz0DZj3n46cNCyAZTsEYoY4C2bVRUzyQ==}
+
+  immutability-helper@3.1.3:
+    resolution: {integrity: sha512-8wAVYPWVP2aoclBJlUkI92DNFFjVthmVJU+tBm1EwUQbewuuh194x6S2camBBI/WXqpv4OD3vQWGYAfkguA1Mg==}
+    engines: {node: '>=8'}
 
   immutable@5.1.9:
     resolution: {integrity: sha512-m8nVez3rwrgmWxtLMt1ZYXB2Lv7OKYn/disyxAlSDYAlKSlFoPPfIAmAM/M5xqL4m4C/wAPw7S2/CNaUii1Hxg==}
@@ -3906,8 +3887,8 @@ packages:
     resolution: {integrity: sha512-hXdUTZYIVOt1Ex//jAQi+wTZZpUpwBj/0QsOzqegb3rGMMeJiSEu5xLHnYfBrRV4RH2+OCSOO95Is/7x1WJ4bw==}
     engines: {node: '>=10'}
 
-  maplibre-gl@6.23.0:
-    resolution: {integrity: sha512-/kOeMwJjW2AcxMjN6N2ygvE2XtsesllucSF+SdWKwX6s4eqVKYWCvin4auSTckbzcUuJ4EqJjv/194duoxFtLw==}
+  maplibre-gl@6.23.1:
+    resolution: {integrity: sha512-9vAWeyIugeEHxp64//YDmnQmM7jEBzpxrw6iZVqwYrDo8BSz1/9H5Dy3OzlaizwDVaZEXP5pf3BvNHZOlkMm9Q==}
     engines: {node: '>=16.14.0', npm: '>=8.1.0'}
 
   maplibregl-mapbox-request-transformer@0.0.3:
@@ -4896,8 +4877,8 @@ packages:
     peerDependencies:
       stylelint: ^16.8.2 || ^17.0.0 || ^18.0.0
 
-  stylelint@18.2.0:
-    resolution: {integrity: sha512-QTXlfi4m+jnei3ZgWOk4NqtLdCXEGNaM8MYAu9mCx+f+WrXJXL6qZiM9mA/GU8ZFZLZry/8vxFwPJTBVcy5MfQ==}
+  stylelint@18.3.0:
+    resolution: {integrity: sha512-fcsBqord5OCCGr++dbfhKoa2UIwSnxJOqzRAb6IREBJJRKs3h7kS5JzhgnYOJxh0wXvS2wh1LXIdumdSPsktbw==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
     hasBin: true
 
@@ -5182,12 +5163,12 @@ packages:
     resolution: {integrity: sha512-VwddBukDzu71offAQR975unBIGqfKZpM+8ZX6ySk8nYhVoo5CYaZyzt3YBvYtRtO+aoGlqxPg/B87NGVZ/fu6g==}
     engines: {node: '>=12'}
 
-  webpack-cli@7.3.3:
-    resolution: {integrity: sha512-oAceugsrptqM8+nPAfIh0MNBAbdm16PnH/+cOoLn1i9LZZU7jztYiqpcQm+ixlM/8lNCNtUPRdg9hYgLdwklsw==}
+  webpack-cli@7.3.4:
+    resolution: {integrity: sha512-YiCy3FxHtJVDLkEWNuwrmHH+vtGc+XDEpNcZc2jjvYhu6t6npj/tG73/o2dyYIODIbED3XabfIzsW49UzkJa2A==}
     engines: {node: '>=20.9.0'}
     hasBin: true
     peerDependencies:
-      '@bomb.sh/tab': ^0.0.22 || ^0.0.23
+      '@bomb.sh/tab': ~0.0.22
       js-yaml: '>=4.3.2 <5.0.0'
       json5: ^2.2.3
       toml: ^3.0.0 || ^4.0.0 || ^5.0.0
@@ -5216,8 +5197,8 @@ packages:
     resolution: {integrity: sha512-OjcooOB+EABwfODAWGMN+SU8RLET9q1maeasrRq1gHprkMwRV0N6xwEOrZsHyZPuNFBaY6StBn9TZUIOgXPHig==}
     engines: {node: '>=10.13.0'}
 
-  webpack@5.114.1:
-    resolution: {integrity: sha512-4Qn2TjFK4qojchebykPuxbCMuivN1Ohzr7TtjfsnAsILgHoLBEhEXySI5TaHItJwJMpeyzXcMr889+tRVl5TSg==}
+  webpack@5.114.4:
+    resolution: {integrity: sha512-GxrIRtYblZdYnP29h0N/WMG10+2E4vqrsEJV60VPKFitXF4xfUlFF4I9KZviOe1YzNHrIME4Q2N8tIfcCAWw4g==}
     engines: {node: '>=10.13.0'}
     hasBin: true
     peerDependencies:
@@ -6576,11 +6557,11 @@ snapshots:
       '@mapbox/point-geometry': 1.1.0
       kdbush: 4.1.0
 
-  '@maplibre/maplibre-gl-leaflet@0.1.4(@types/leaflet@1.9.21)(leaflet@1.9.4)(maplibre-gl@6.23.0(@types/react@19.2.17)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))':
+  '@maplibre/maplibre-gl-leaflet@0.1.4(@types/leaflet@1.9.21)(leaflet@1.9.4)(maplibre-gl@6.23.1(@types/react@19.2.17)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))':
     dependencies:
       '@types/leaflet': 1.9.21
       leaflet: 1.9.4
-      maplibre-gl: 6.23.0(@types/react@19.2.17)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
+      maplibre-gl: 6.23.1(@types/react@19.2.17)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
 
   '@maplibre/maplibre-gl-style-spec@27.6.0':
     dependencies:
@@ -8171,13 +8152,13 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.13.0':
     optional: true
 
-  '@uppy/compressor@4.0.1(@uppy/core@6.4.0)':
+  '@uppy/compressor@4.0.2(@uppy/core@6.5.0)':
     dependencies:
       '@transloadit/prettier-bytes': 2.0.0
-      '@uppy/core': 6.4.0
+      '@uppy/core': 6.5.0
       compressorjs: 1.4.0
 
-  '@uppy/core@6.4.0':
+  '@uppy/core@6.5.0':
     dependencies:
       '@transloadit/prettier-bytes': 2.0.0
       classnames: 2.5.1
@@ -8191,11 +8172,11 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@uppy/dashboard@6.0.4(@uppy/core@6.4.0)':
+  '@uppy/dashboard@6.0.5(@uppy/core@6.5.0)':
     dependencies:
       '@transloadit/prettier-bytes': 2.0.0
-      '@uppy/core': 6.4.0
-      '@uppy/thumbnail-generator': 6.0.3(@uppy/core@6.4.0)
+      '@uppy/core': 6.5.0
+      '@uppy/thumbnail-generator': 6.0.4(@uppy/core@6.5.0)
       classnames: 2.5.1
       lodash: 4.18.1
       nanoid: 6.0.2
@@ -8204,23 +8185,23 @@ snapshots:
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@uppy/image-editor@5.0.2(@uppy/core@6.4.0)':
+  '@uppy/image-editor@5.0.3(@uppy/core@6.5.0)':
     dependencies:
-      '@uppy/core': 6.4.0
+      '@uppy/core': 6.5.0
       cropperjs: 1.6.3
       preact: 10.29.8
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@uppy/locales@5.3.3':
+  '@uppy/locales@5.3.4':
     dependencies:
-      '@uppy/core': 6.4.0
+      '@uppy/core': 6.5.0
     transitivePeerDependencies:
       - preact-render-to-string
 
-  '@uppy/thumbnail-generator@6.0.3(@uppy/core@6.4.0)':
+  '@uppy/thumbnail-generator@6.0.4(@uppy/core@6.5.0)':
     dependencies:
-      '@uppy/core': 6.4.0
+      '@uppy/core': 6.5.0
 
   '@webassemblyjs/ast@1.14.1':
     dependencies:
@@ -8313,11 +8294,11 @@ snapshots:
       '@popperjs/core': 2.11.8
       '@react-leaflet/core': 3.0.0(leaflet@1.9.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@turf/turf': 7.5.1
-      '@uppy/compressor': 4.0.1(@uppy/core@6.4.0)
-      '@uppy/core': 6.4.0
-      '@uppy/dashboard': 6.0.4(@uppy/core@6.4.0)
-      '@uppy/image-editor': 5.0.2(@uppy/core@6.4.0)
-      '@uppy/locales': 5.3.3
+      '@uppy/compressor': 4.0.2(@uppy/core@6.5.0)
+      '@uppy/core': 6.5.0
+      '@uppy/dashboard': 6.0.5(@uppy/core@6.5.0)
+      '@uppy/image-editor': 5.0.3(@uppy/core@6.5.0)
+      '@uppy/locales': 5.3.4
       file-saver: 2.0.5
       immutability-helper: 3.1.1
       jquery: 4.1.0
@@ -8477,12 +8458,12 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  babel-loader@10.1.1(@babel/core@8.1.9)(webpack@5.114.1):
+  babel-loader@10.1.1(@babel/core@8.1.9)(webpack@5.114.4):
     dependencies:
       '@babel/core': 8.1.9
       find-up: 5.0.0
     optionalDependencies:
-      webpack: 5.114.1(postcss@8.5.35)(webpack-cli@7.3.3)
+      webpack: 5.114.4(postcss@8.5.35)(webpack-cli@7.3.4)
 
   babel-plugin-istanbul@8.0.0(supports-color@8.1.1):
     dependencies:
@@ -8684,14 +8665,14 @@ snapshots:
 
   cookie-es@3.1.1: {}
 
-  copy-webpack-plugin@14.0.0(webpack@5.114.1):
+  copy-webpack-plugin@14.0.0(webpack@5.114.4):
     dependencies:
       glob-parent: 6.0.2
       normalize-path: 3.0.0
       schema-utils: 4.3.3
       serialize-javascript: 7.1.5
       tinyglobby: 0.2.17
-      webpack: 5.114.1(postcss@8.5.35)(webpack-cli@7.3.3)
+      webpack: 5.114.4(postcss@8.5.35)(webpack-cli@7.3.4)
 
   cosmiconfig@10.0.1:
     dependencies:
@@ -8715,7 +8696,7 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
-  css-loader@7.1.5(webpack@5.114.1):
+  css-loader@7.1.5(webpack@5.114.4):
     dependencies:
       icss-utils: 5.1.0(postcss@8.5.35)
       postcss: 8.5.35
@@ -8726,7 +8707,7 @@ snapshots:
       postcss-value-parser: 4.2.0
       semver: 7.8.5
     optionalDependencies:
-      webpack: 5.114.1(postcss@8.5.35)(webpack-cli@7.3.3)
+      webpack: 5.114.4(postcss@8.5.35)(webpack-cli@7.3.4)
 
   css-mediaquery@0.1.2: {}
 
@@ -8842,7 +8823,7 @@ snapshots:
 
   earcut@2.2.4: {}
 
-  earcut@3.2.4: {}
+  earcut@3.3.0: {}
 
   electron-to-chromium@1.5.504: {}
 
@@ -9403,7 +9384,11 @@ snapshots:
 
   ignore@7.0.17: {}
 
+  ignore@7.0.18: {}
+
   immutability-helper@3.1.1: {}
+
+  immutability-helper@3.1.3: {}
 
   immutable@5.1.9: {}
 
@@ -10092,7 +10077,7 @@ snapshots:
     dependencies:
       semver: 7.8.6
 
-  maplibre-gl@6.23.0(@types/react@19.2.17)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
+  maplibre-gl@6.23.1(@types/react@19.2.17)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)):
     dependencies:
       '@mapbox/point-geometry': 1.1.0
       '@mapbox/tiny-sdf': 2.3.0
@@ -10104,7 +10089,7 @@ snapshots:
       '@maplibre/vt-pbf': 4.3.5
       '@types/geojson': 7946.0.16
       bidi-js: 1.1.0
-      earcut: 3.2.4
+      earcut: 3.3.0
       gl-matrix: 3.4.4
       kdbush: 4.1.0
       murmurhash-js: 1.0.0
@@ -10364,11 +10349,11 @@ snapshots:
 
   min-indent@1.0.1: {}
 
-  mini-css-extract-plugin@2.10.2(webpack@5.114.1):
+  mini-css-extract-plugin@2.10.2(webpack@5.114.4):
     dependencies:
       schema-utils: 4.3.3
       tapable: 2.3.3
-      webpack: 5.114.1(postcss@8.5.35)(webpack-cli@7.3.3)
+      webpack: 5.114.4(postcss@8.5.35)(webpack-cli@7.3.4)
 
   minimatch@11.0.13:
     dependencies:
@@ -10381,12 +10366,12 @@ snapshots:
 
   minimist@1.2.8: {}
 
-  minimizer-webpack-plugin@5.16.2(postcss@8.5.35)(webpack@5.114.1):
+  minimizer-webpack-plugin@5.16.2(postcss@8.5.35)(webpack@5.114.4):
     dependencies:
       jest-worker: 27.5.1
-      schema-utils: 4.8.7(webpack@5.114.1)
+      schema-utils: 4.8.7(webpack@5.114.4)
       terser: 5.51.4
-      webpack: 5.114.1(postcss@8.5.35)(webpack-cli@7.3.3)
+      webpack: 5.114.4(postcss@8.5.35)(webpack-cli@7.3.4)
     optionalDependencies:
       postcss: 8.5.35
 
@@ -10594,14 +10579,14 @@ snapshots:
 
   possible-typed-array-names@1.1.0: {}
 
-  postcss-loader@8.2.2(postcss@8.5.35)(typescript@6.0.3)(webpack@5.114.1):
+  postcss-loader@8.2.2(postcss@8.5.35)(typescript@6.0.3)(webpack@5.114.4):
     dependencies:
       cosmiconfig: 9.0.2(typescript@6.0.3)
       jiti: 2.7.0
       postcss: 8.5.35
       semver: 7.8.6
     optionalDependencies:
-      webpack: 5.114.1(postcss@8.5.35)(webpack-cli@7.3.3)
+      webpack: 5.114.4(postcss@8.5.35)(webpack-cli@7.3.4)
     transitivePeerDependencies:
       - typescript
 
@@ -10937,10 +10922,10 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sass-loader@17.2.0(sass@1.109.0)(webpack@5.114.1):
+  sass-loader@17.2.0(sass@1.109.0)(webpack@5.114.4):
     optionalDependencies:
       sass: 1.109.0
-      webpack: 5.114.1(postcss@8.5.35)(webpack-cli@7.3.3)
+      webpack: 5.114.4(postcss@8.5.35)(webpack-cli@7.3.4)
 
   sass@1.109.0:
     dependencies:
@@ -10963,14 +10948,14 @@ snapshots:
       ajv-formats: 2.1.1
       ajv-keywords: 5.1.0(ajv@8.20.0)
 
-  schema-utils@4.8.7(webpack@5.114.1):
+  schema-utils@4.8.7(webpack@5.114.4):
     dependencies:
       '@types/json-schema': 7.0.15
       ajv: 8.20.0
       ajv-formats: 3.0.1
       ajv-keywords: 5.1.0(ajv@8.20.0)
     optionalDependencies:
-      webpack: 5.114.1(postcss@8.5.35)(webpack-cli@7.3.3)
+      webpack: 5.114.4(postcss@8.5.35)(webpack-cli@7.3.4)
 
   scroll-into-view-if-needed@3.1.0:
     dependencies:
@@ -11162,38 +11147,38 @@ snapshots:
     dependencies:
       inline-style-parser: 0.2.7
 
-  stylelint-config-recommended-scss@18.0.0(postcss@8.5.35)(stylelint@18.2.0):
+  stylelint-config-recommended-scss@18.0.0(postcss@8.5.35)(stylelint@18.3.0):
     dependencies:
       postcss-scss: 4.0.9(postcss@8.5.35)
-      stylelint: 18.2.0
-      stylelint-config-recommended: 19.1.0(stylelint@18.2.0)
-      stylelint-scss: 7.5.0(stylelint@18.2.0)
+      stylelint: 18.3.0
+      stylelint-config-recommended: 19.1.0(stylelint@18.3.0)
+      stylelint-scss: 7.5.0(stylelint@18.3.0)
     optionalDependencies:
       postcss: 8.5.35
 
-  stylelint-config-recommended@19.1.0(stylelint@18.2.0):
+  stylelint-config-recommended@19.1.0(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-config-standard-scss@18.0.0(postcss@8.5.35)(stylelint@18.2.0):
+  stylelint-config-standard-scss@18.0.0(postcss@8.5.35)(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.2.0
-      stylelint-config-recommended-scss: 18.0.0(postcss@8.5.35)(stylelint@18.2.0)
-      stylelint-config-standard: 41.1.0(stylelint@18.2.0)
+      stylelint: 18.3.0
+      stylelint-config-recommended-scss: 18.0.0(postcss@8.5.35)(stylelint@18.3.0)
+      stylelint-config-standard: 41.1.0(stylelint@18.3.0)
     optionalDependencies:
       postcss: 8.5.35
 
-  stylelint-config-standard@41.1.0(stylelint@18.2.0):
+  stylelint-config-standard@41.1.0(stylelint@18.3.0):
     dependencies:
-      stylelint: 18.2.0
-      stylelint-config-recommended: 19.1.0(stylelint@18.2.0)
+      stylelint: 18.3.0
+      stylelint-config-recommended: 19.1.0(stylelint@18.3.0)
 
-  stylelint-declaration-strict-value@1.13.0(stylelint@18.2.0):
+  stylelint-declaration-strict-value@1.13.0(stylelint@18.3.0):
     dependencies:
       regexp.escape: 2.0.1
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint-scss@7.5.0(stylelint@18.2.0):
+  stylelint-scss@7.5.0(stylelint@18.3.0):
     dependencies:
       '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
@@ -11206,9 +11191,9 @@ snapshots:
       postcss-resolve-nested-selector: 0.1.7
       postcss-selector-parser: 7.2.1
       postcss-value-parser: 4.2.0
-      stylelint: 18.2.0
+      stylelint: 18.3.0
 
-  stylelint@18.2.0:
+  stylelint@18.3.0:
     dependencies:
       '@csstools/css-calc': 3.4.4(@csstools/css-parser-algorithms@4.0.3(@csstools/css-tokenizer@4.0.3))(@csstools/css-tokenizer@4.0.3)
       '@csstools/css-parser-algorithms': 4.0.3(@csstools/css-tokenizer@4.0.3)
@@ -11220,7 +11205,7 @@ snapshots:
       colord: 2.14.1
       cosmiconfig: 10.0.1
       css-tree: 3.2.1
-      ignore: 7.0.17
+      ignore: 7.0.18
       import-meta-resolve: 4.2.0
       picomatch: 4.0.7
       postcss: 8.5.35
@@ -11252,13 +11237,13 @@ snapshots:
 
   tapable@2.3.6: {}
 
-  terser-webpack-plugin@5.6.1(postcss@8.5.35)(webpack@5.114.1):
+  terser-webpack-plugin@5.6.1(postcss@8.5.35)(webpack@5.114.4):
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
       jest-worker: 27.5.1
       schema-utils: 4.3.3
       terser: 5.51.4
-      webpack: 5.114.1(postcss@8.5.35)(webpack-cli@7.3.3)
+      webpack: 5.114.4(postcss@8.5.35)(webpack-cli@7.3.4)
     optionalDependencies:
       postcss: 8.5.35
 
@@ -11512,14 +11497,14 @@ snapshots:
 
   webidl-conversions@7.0.0: {}
 
-  webpack-cli@7.3.3(js-yaml@4.3.3)(json5@2.2.3)(webpack@5.114.1):
+  webpack-cli@7.3.4(js-yaml@4.3.3)(json5@2.2.3)(webpack@5.114.4):
     dependencies:
       '@discoveryjs/json-ext': 1.1.0
       commander: 14.0.3
       envinfo: 7.21.0
       interpret: 3.1.1
       rechoir: 1.0.0
-      webpack: 5.114.1(postcss@8.5.35)(webpack-cli@7.3.3)
+      webpack: 5.114.4(postcss@8.5.35)(webpack-cli@7.3.4)
       webpack-merge: 6.0.1
     optionalDependencies:
       js-yaml: 4.3.3
@@ -11533,7 +11518,7 @@ snapshots:
 
   webpack-sources@3.8.1: {}
 
-  webpack@5.114.1(postcss@8.5.35)(webpack-cli@7.3.3):
+  webpack@5.114.4(postcss@8.5.35)(webpack-cli@7.3.4):
     dependencies:
       '@types/estree': 1.0.9
       '@types/json-schema': 7.0.15
@@ -11546,13 +11531,13 @@ snapshots:
       events: 3.3.0
       graceful-fs: 4.2.11
       mime-db: 1.54.0
-      minimizer-webpack-plugin: 5.16.2(postcss@8.5.35)(webpack@5.114.1)
-      schema-utils: 4.8.7(webpack@5.114.1)
+      minimizer-webpack-plugin: 5.16.2(postcss@8.5.35)(webpack@5.114.4)
+      schema-utils: 4.8.7(webpack@5.114.4)
       tapable: 2.3.6
       watchpack: 2.8.1
       webpack-sources: 3.8.1
     optionalDependencies:
-      webpack-cli: 7.3.3(js-yaml@4.3.3)(json5@2.2.3)(webpack@5.114.1)
+      webpack-cli: 7.3.4(js-yaml@4.3.3)(json5@2.2.3)(webpack@5.114.4)
     transitivePeerDependencies:
       - '@minify-html/node'
       - '@napi-rs/image'

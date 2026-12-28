@@ -8,10 +8,10 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 12:27+0100\n"
-"PO-Revision-Date: 2026-11-12 13:45+0000\n"
+"PO-Revision-Date: 2026-12-28 12:55+0000\n"
 "Last-Translator: Tietje Khieu <t.khieu@liqd.net>\n"
-"Language-Team: German <https://weblate.liqd.net/projects/meinberlin/js-"
-"design-dev/de/>\n"
+"Language-Team: German <https://weblate.liqd.net/projects/meinberlin/"
+"js-design-dev/de/>\n"
 "Language: de_DE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -509,12 +509,12 @@ msgstr "Abbrechen"
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:22
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:22
 msgid "Share your thoughts"
-msgstr ""
+msgstr "Teilen Sie Ihre Gedanken"
 
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:23
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:23
 msgid "Reply to the comment"
-msgstr ""
+msgstr "Auf Kommentar antworten"
 
 #: adhocracy4/comments_async/static/comments_async/filter_category.jsx:5
 #: adhocracy4/comments_async/static/comments_async/filter_category.jsx:5
@@ -930,10 +930,12 @@ msgid ""
 "This question already has answers. Saving this change will delete existing "
 "answers."
 msgstr ""
+"Auf diese Frage wurde bereits geantwortet. Wenn Sie speichern, werden die "
+"exisitierenden Antworten gelöscht."
 
 #: adhocracy4/polls/static/PollDashboard/PollManagement.jsx:43
 msgid "Reset answers and save"
-msgstr ""
+msgstr "Antworten zurücksetzen und speichern"
 
 #: adhocracy4/polls/static/PollDashboard/PollManagement.jsx:46
 msgid ""
@@ -1053,10 +1055,12 @@ msgstr "Item %(number)s · höchste Zustimmung"
 #: adhocracy4/polls/static/PollDashboard/QuestionEditor.jsx:38
 msgid "Removing this answer option will delete existing answers."
 msgstr ""
+"Wenn Sie diese Antwortoption entfernen, werden die eingegangen Antworten "
+"gelöscht."
 
 #: adhocracy4/polls/static/PollDashboard/QuestionEditor.jsx:40
 msgid "Remove answer option"
-msgstr ""
+msgstr "Antwortoption entfernen"
 
 #: adhocracy4/polls/static/PollDashboard/QuestionEditor.jsx:41
 msgid "Clear text"
@@ -1496,12 +1500,14 @@ msgstr ""
 #: adhocracy4/polls/static/PollDetail/utils/alerts.js:15
 #: adhocracy4/polls/static/PollDetail/utils/alerts.js:15
 msgid "Please answer the question before proceeding."
-msgstr ""
+msgstr "Sie müssen diese Frage beantworten, bevor Sie fortfahren können."
 
 #: adhocracy4/polls/static/PollDetail/utils/alerts.js:20
 #: adhocracy4/polls/static/PollDetail/utils/alerts.js:20
 msgid "Please answer all questions before submitting."
 msgstr ""
+"Bevor die Antworten gespeichert werden können, müssen Sie alle Fragen "
+"beantworten."
 
 #: adhocracy4/polls/static/PollDetail/utils/alerts.js:23
 #: adhocracy4/polls/static/PollDetail/utils/alerts.js:23
@@ -1512,6 +1518,7 @@ msgstr "Bitte beantworten Sie diese Frage, um fortzufahren."
 #: adhocracy4/polls/static/PollDetail/utils/alerts.js:27
 msgid "Please complete the captcha before submitting."
 msgstr ""
+"Sie müssen das Captcha klicken, bevor Ihre Antworten gespeichert werden."
 
 #: adhocracy4/ratings/static/ratings/RatingBox.jsx:10
 #: adhocracy4/ratings/static/ratings/RatingBox.jsx:9
@@ -1668,19 +1675,21 @@ msgstr ""
 
 #: meinberlin/apps/newsletters/assets/init_newsletter_preview_modal.js:84
 msgid "Send this newsletter to the selected recipients?"
-msgstr ""
+msgstr "Den Newsletter an die ausgewählten Empfänger*innen verschicken?"
 
 #: meinberlin/apps/newsletters/assets/init_newsletter_preview_modal.js:91
 msgid "This cannot be undone."
-msgstr ""
+msgstr "Das kann nicht rückgängig gemacht werden."
 
 #: meinberlin/apps/newsletters/assets/init_newsletter_preview_modal.js:158
 msgid "The preview could not be loaded. Please try again."
 msgstr ""
+"Die Vorschau konnte nicht geladen werden. Bitte versuchen Sie es erneut."
 
 #: meinberlin/apps/newsletters/assets/init_newsletter_preview_modal.js:168
 msgid "The test email could not be sent. Please try again."
 msgstr ""
+"Die Test-E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
 
 #: meinberlin/apps/votes/assets/token_download_button.js:14
 msgid "Encrypted"
@@ -3353,7 +3362,7 @@ msgstr ""
 
 #: /Users/josh/projects/a4-meinberlin/node_modules/dsgvo-video-embed/dist/dsgvo-video-embed.min.js:1
 msgid "Link to Video: "
-msgstr ""
+msgstr "Link zum Video: · "
 
 #: /Users/josh/projects/a4-meinberlin/node_modules/dsgvo-video-embed/dist/dsgvo-video-embed.min.js:1
 #: dsgvo-video-embed/js/dsgvo-video-embed.js:15
@@ -3362,7 +3371,7 @@ msgstr "Video abspielen"
 
 #: /Users/josh/projects/a4-meinberlin/node_modules/dsgvo-video-embed/dist/dsgvo-video-embed.min.js:1
 msgid "external video"
-msgstr ""
+msgstr "Externes Video"
 
 #: /Users/josh/projects/a4-meinberlin/node_modules/dsgvo-video-embed/dist/dsgvo-video-embed.min.js:1
 msgid ""
@@ -3370,14 +3379,19 @@ msgid ""
 "only be loaded after you give your consent. only then will vimeo set cookies "
 "that collect information on user behaviour."
 msgstr ""
+"Hier finden Sie ein Video von Vimeo. Zum Schutz Ihrer Daten wird der Inhalt "
+"erst geladen, nachdem Sie Ihre Zustimmung erteilt haben. Erst dann setzt "
+"Vimeo Cookies, die Informationen über das Nutzer*innenverhalten erfassen."
 
 #: /Users/josh/projects/a4-meinberlin/node_modules/dsgvo-video-embed/dist/dsgvo-video-embed.min.js:1
 msgid "more information can be found in the privacy policy of vimeo under: "
 msgstr ""
+"Weitere Informationen finden Sie in der Datenschutzerklärung von Vimeo unter:"
+" · "
 
 #: /Users/josh/projects/a4-meinberlin/node_modules/dsgvo-video-embed/dist/dsgvo-video-embed.min.js:1
 msgid "link to video: "
-msgstr ""
+msgstr "Link zum Video: · "
 
 #: /Users/josh/projects/a4-meinberlin/node_modules/dsgvo-video-embed/dist/dsgvo-video-embed.min.js:1
 #: dsgvo-video-embed/js/dsgvo-video-embed.js:20

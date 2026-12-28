@@ -8,10 +8,10 @@ msgstr ""
 "Project-Id-Version: a4-meinberlin\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-28 12:27+0100\n"
-"PO-Revision-Date: 2026-11-12 13:45+0000\n"
+"PO-Revision-Date: 2026-12-28 12:55+0000\n"
 "Last-Translator: Tietje Khieu <t.khieu@liqd.net>\n"
-"Language-Team: German <https://weblate.liqd.net/projects/meinberlin/main-"
-"design-dev/de/>\n"
+"Language-Team: German <https://weblate.liqd.net/projects/meinberlin/"
+"main-design-dev/de/>\n"
 "Language: de_DE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -561,32 +561,32 @@ msgstr "Schließen"
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:8
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:8
 msgid "posted a"
-msgstr ""
+msgstr "veröffentlichte ein"
 
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:9
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:9
 msgid "comment"
-msgstr ""
+msgstr "Kommentar"
 
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:13
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:13
 msgid "submitted"
-msgstr ""
+msgstr "abgesendet"
 
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:19
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:19
 msgid "Last edited on"
-msgstr ""
+msgstr "Zuletzt bearbeitet am"
 
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:21
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:21
 msgid "Created on"
-msgstr ""
+msgstr "Erstellt am"
 
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:32
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:32
 msgid "Notification menu"
-msgstr ""
+msgstr "Benachrichtigungsmenü"
 
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:49
 #: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:49
@@ -737,7 +737,7 @@ msgstr ""
 #: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:20
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:18
 msgid "By "
-msgstr ""
+msgstr "Von· "
 
 #: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:33
 #: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:33
@@ -755,19 +755,19 @@ msgstr "Zurück"
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:13
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:13
 msgid "Moderation project"
-msgstr ""
+msgstr "Moderationsprojekt"
 
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:23
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:23
 msgid "Notification filters and sorting"
-msgstr ""
+msgstr "Filtern und sortieren von Benachrichtigungen"
 
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:33
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:42
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:33
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:42
 msgid "Filter"
-msgstr ""
+msgstr "Filter"
 
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:33
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:33
@@ -777,7 +777,7 @@ msgstr "Lesestatus"
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:36
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:36
 msgid "View all"
-msgstr ""
+msgstr "Alle ansehen"
 
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:38
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:38
@@ -792,17 +792,17 @@ msgstr "Inhaltstyp"
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:45
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:45
 msgid "All comments"
-msgstr ""
+msgstr "Alle Kommentare"
 
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:46
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:46
 msgid "All items"
-msgstr ""
+msgstr "Alle Beiträge"
 
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:50
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:50
 msgid "Sorting"
-msgstr ""
+msgstr "Sortieren"
 
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:52
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:52
@@ -832,7 +832,7 @@ msgstr "Anwenden"
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:65
 #: adhocracy4/moderation/templates/a4moderation/moderation_project.html:65
 msgid "Notifications of comments and ideas from project"
-msgstr ""
+msgstr "Benachrichtigungen zu Kommentaren und Ideen des Projekts"
 
 #: adhocracy4/polls/templates/a4polls/poll_404.html:8
 #: adhocracy4/polls/templates/a4polls/poll_404.html:8
@@ -1543,17 +1543,19 @@ msgstr "Einwilligung zur Kontaktaufnahme der Ersteller*in"
 
 #: adhocracy4/moderation/checks.py:22
 msgid "Fix the model name or remove the entry from A4_MODERATION_ITEMABLES."
-msgstr ""
+msgstr "Fix the model name or remove the entry from A4_MODERATION_ITEMABLES."
 
 #: adhocracy4/moderation/checks.py:53
 msgid "Add the field or remove the model from A4_MODERATION_ITEMABLES."
-msgstr ""
+msgstr "Add the field or remove the model from A4_MODERATION_ITEMABLES."
 
 #: adhocracy4/moderation/checks.py:75
 msgid ""
 "Add a nullable DateTimeField 'resolved_at' or remove the model from "
 "A4_MODERATION_ITEMABLES."
 msgstr ""
+"Add a nullable DateTimeField 'resolved_at' or remove the model from "
+"A4_MODERATION_ITEMABLES."
 
 #: adhocracy4/moderation/forms.py:20
 #: adhocracy4/moderation/forms.py:51
@@ -1599,19 +1601,19 @@ msgstr "Feedback gespeichert"
 
 #: adhocracy4/moderation/views.py:431
 msgid "Marked as resolved"
-msgstr ""
+msgstr "Als erledigt markieren"
 
 #: adhocracy4/moderation/views.py:431
 msgid "Reopened"
-msgstr ""
+msgstr "Erneut geöffnet"
 
 #: adhocracy4/moderation/views.py:470
 msgid "Deleted"
-msgstr ""
+msgstr "Gelöscht"
 
 #: adhocracy4/moderation/views.py:541
 msgid "Saved"
-msgstr ""
+msgstr "Gespeichert"
 
 #: adhocracy4/modules/models.py:75
 msgid "Title of the module"
@@ -1755,7 +1757,7 @@ msgstr "Bitte geben Sie Ihre Antworten an."
 #: adhocracy4/polls/api.py:276
 #, python-format
 msgid "Answer must be at most %(max_length)d characters long."
-msgstr ""
+msgstr "Antworten dürfen maximal %(max_length)d Zeichen lang sein."
 
 #: adhocracy4/polls/api.py:312
 msgid "Please specify your answer."
@@ -3847,7 +3849,7 @@ msgstr "Visualisieren Sie Ihre Idee."
 
 #: meinberlin/apps/ideas/models.py:191 meinberlin/apps/mapideas/models.py:37
 msgid "Reviewed"
-msgstr ""
+msgstr "Überprüft"
 
 #: meinberlin/apps/ideas/phases.py:15 meinberlin/apps/mapideas/phases.py:15
 msgid "Issue phase"
@@ -4681,22 +4683,22 @@ msgstr "Newsletter erstellen"
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/newsletter_dashboard_form.html:55
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/restricted_newsletter_dashboard_form.html:53
 msgid "Send test email to me"
-msgstr ""
+msgstr "Test-E-Mail an mich senden"
 
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/newsletter_dashboard_form.html:80
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/restricted_newsletter_dashboard_form.html:78
 msgid "Newsletter preview"
-msgstr ""
+msgstr "Newsletter-Vorschau"
 
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/newsletter_dashboard_form.html:85
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/restricted_newsletter_dashboard_form.html:83
 msgid "Loading preview"
-msgstr ""
+msgstr "Lädt Vorschau"
 
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:6
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:7
 msgid "Back to editing"
-msgstr ""
+msgstr "Zurück zum Bearbeiten"
 
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:9
 #: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:12
@@ -4715,28 +4717,28 @@ msgstr "Mobil"
 
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:37
 msgid "Send test email"
-msgstr ""
+msgstr "Test-E-Mail senden"
 
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:43
 msgid "Send newsletter"
-msgstr ""
+msgstr "Newsletter verschicken"
 
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:50
 msgid "From"
-msgstr ""
+msgstr "Von"
 
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:55
 msgid "Reply-To"
-msgstr ""
+msgstr "Antworten an"
 
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:64
 msgid "Recipients"
-msgstr ""
+msgstr "Empfänger*innen"
 
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_test_status.html:4
 #, python-format
 msgid "Test email sent to %(email)s."
-msgstr ""
+msgstr "Test-E-Mail an %(email)s gesendet."
 
 #: meinberlin/apps/newsletters/views.py:76
 #, python-format
@@ -4761,14 +4763,16 @@ msgstr ""
 #: meinberlin/apps/newsletters/views.py:330
 msgid "Please add a subject before sending a test email."
 msgstr ""
+"Bitte geben Sie einen Betreff an, bevor Sie eine Test-E-Mail verschicken."
 
 #: meinberlin/apps/newsletters/views.py:332
 msgid "Your account has no email address."
-msgstr ""
+msgstr "Ihrem Account ist keine E-Mailadresse hinterlegt."
 
 #: meinberlin/apps/newsletters/views.py:344
 msgid "The test email could not be sent. Please try again."
 msgstr ""
+"Die Test-E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
 
 #: meinberlin/apps/offlineevents/dashboard.py:60
 msgid "Date And Time"
@@ -6108,6 +6112,9 @@ msgid ""
 "Last time the save-search banner was shown to this user. Used to limit the "
 "banner to once every 30 days."
 msgstr ""
+"Das Banner zum Speichern von Suchanfragen wurde diesem Nutzer zuletzt "
+"angezeigt. Dies dient dazu, die Anzeige des Banners auf einmal alle 30 Tage "
+"zu beschränken."
 
 #: meinberlin/apps/users/templates/meinberlin_users/guest_create.html:5
 #: meinberlin/apps/users/templates/meinberlin_users/guest_create.html:10
@@ -6611,7 +6618,7 @@ msgstr "Projekt noch nicht bereit zur Veröffentlichung"
 #: meinberlin/templates/a4dashboard/includes/project_list_item.html:51
 #: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:39
 msgid "View Live"
-msgstr ""
+msgstr "Live ansehen"
 
 #: meinberlin/templates/a4dashboard/includes/progress.html:40
 msgid "Are you sure you want to publish your project?"
@@ -6737,7 +6744,7 @@ msgstr ""
 
 #: meinberlin/templates/a4moderation/includes/moderation_item.html:8
 msgid "Reply to"
-msgstr ""
+msgstr "Antworten an"
 
 #: meinberlin/templates/a4moderation/includes/moderation_item.html:21
 msgid "View More"

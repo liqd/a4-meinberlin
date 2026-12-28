@@ -6,7 +6,7 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("meinberlin_users", "0010_user_last_save_search_banner_shown_at"),
+        ("meinberlin_users", "0009_remove_user_get_newsletters_and_more"),
     ]
 
     operations = [

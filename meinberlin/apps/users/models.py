@@ -52,6 +52,12 @@ class User(auth_models.AbstractBaseUser, auth_models.PermissionsMixin):
 
     date_joined = models.DateTimeField(editable=False, default=timezone.now)
 
+    follow_suggestion_shown_at = models.DateTimeField(
+        _("follow suggestion last shown at"),
+        null=True,
+        blank=True,
+    )
+
     last_save_search_banner_shown_at = models.DateTimeField(
         blank=True,
         null=True,

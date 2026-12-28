@@ -1,5 +1,30 @@
 import django from 'django'
 
+const HTML_ESCAPE_MAP = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;'
+}
+
+export const escapeHtml = (value) =>
+  String(value == null ? '' : value).replace(
+    /[&<>"']/g,
+    (char) => HTML_ESCAPE_MAP[char]
+  )
+
+// The translated message templates intentionally contain markup (e.g. links).
+// Only the interpolated values are untrusted, so escape those and leave the
+// template HTML untouched.
+const interpolateEscaped = (template, values) => {
+  const escapedValues = {}
+  Object.keys(values).forEach((key) => {
+    escapedValues[key] = escapeHtml(values[key])
+  })
+  return django.interpolate(template, escapedValues, true)
+}
+
 export const messages = {
   phaseStarted: {
     full: django.gettext('<a href="%(url)s">%(title)s</a> is now open for participation. You can participate until %(date)s'),
@@ -19,14 +44,14 @@ export const messages = {
 const getDateAwareMessage = (fullMessage, fallbackMessage, data) => {
   try {
     if (data.date && !isNaN(new Date(data.date).getTime())) {
-      return django.interpolate(fullMessage, data, true)
+      return interpolateEscaped(fullMessage, data, true)
     }
   } catch (e) {
     // Fall through to fallback message
   }
 
   const { date, ...fallbackData } = data
-  return django.interpolate(fallbackMessage, fallbackData, true)
+  return interpolateEscaped(fallbackMessage, fallbackData, true)
 }
 
 export const notificationsData = {
@@ -39,67 +64,67 @@ export const notificationsData = {
       'No reactions to your posts yet. Get involved to get reactions.'
     ),
     buttonText: django.gettext('Find participation projects'),
-    userSupportedProposal: (title, url) => django.interpolate(
+    userSupportedProposal: (title, url) => interpolateEscaped(
       django.gettext('A user supported your proposal in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
     ),
-    moderatorRemarkedIdeaText: (title, url) => django.interpolate(
+    moderatorRemarkedIdeaText: (title, url) => interpolateEscaped(
       django.gettext('A moderator has remarked on your idea in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
     ),
-    moderatorRemarkedProposalText: (title, url) => django.interpolate(
+    moderatorRemarkedProposalText: (title, url) => interpolateEscaped(
       django.gettext('A moderator has remarked on your proposal in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
     ),
-    moderatorReplieIdeaText: (title, url) => django.interpolate(
+    moderatorReplieIdeaText: (title, url) => interpolateEscaped(
       django.gettext('A moderator has responded to your idea in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
     ),
-    userRepliedIdeaText: (title, url) => django.interpolate(
+    userRepliedIdeaText: (title, url) => interpolateEscaped(
       django.gettext('A user has replied to your idea in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
     ),
-    userRepliedProposalText: (title, url) => django.interpolate(
+    userRepliedProposalText: (title, url) => interpolateEscaped(
       django.gettext('A user has replied to your proposal in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
     ),
-    userRepliedPollText: (title, url) => django.interpolate(
+    userRepliedPollText: (title, url) => interpolateEscaped(
       django.gettext('A user has replied to your poll in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
     ),
-    moderatorRepliedCommentText: (title, url) => django.interpolate(
+    moderatorRepliedCommentText: (title, url) => interpolateEscaped(
       django.gettext('A moderator has responded to your comment in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
     ),
-    userRepliedCommentText: (title, url) => django.interpolate(
+    userRepliedCommentText: (title, url) => interpolateEscaped(
       django.gettext('A user has replied to your comment in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
     ),
-    usersRatedIdeaText: (title, url) => django.interpolate(
+    usersRatedIdeaText: (title, url) => interpolateEscaped(
       django.gettext('Users have rated your idea in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
     ),
-    userRatedIdeaText: (title, url) => django.interpolate(
+    userRatedIdeaText: (title, url) => interpolateEscaped(
       django.gettext('A user has rated your idea in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
     ),
-    usersRatedCommentText: (title, url) => django.interpolate(
+    usersRatedCommentText: (title, url) => interpolateEscaped(
       django.gettext('Users have rated your comment in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
     ),
-    userRatedCommentText: (title, url) => django.interpolate(
+    userRatedCommentText: (title, url) => interpolateEscaped(
       django.gettext('A user has rated your comment in <a href="%(url)s">%(title)s</a>'),
       { title, url },
       true
@@ -114,7 +139,7 @@ export const notificationsData = {
       'No results from your saved searches yet. Add new saved searches and wait for a matching project to be published.'
     ),
     buttonText: django.gettext('Save a search'),
-    projectMatchesSearchProfileText: (title, url, name, isProject) => django.interpolate(
+    projectMatchesSearchProfileText: (title, url, name, isProject) => interpolateEscaped(
       django.gettext('A new %(obj)s, <a href="%(url)s">%(title)s</a>, matches your search profile %(name)s'),
       {
         title,

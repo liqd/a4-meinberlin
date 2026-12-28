@@ -415,6 +415,7 @@ BLEACH_LIST = {
     "collapsible-image-editor": {
         "tags": [
             "a",
+            "br",
             "div",
             "em",
             "figcaption",
@@ -442,6 +443,7 @@ BLEACH_LIST = {
         "styles": [
             "aspect-ratio",
             "float",
+            "font-size",
             "height",
             "margin",
             "margin-bottom",
@@ -576,6 +578,7 @@ A4_MAPBOX_TOKEN = ""
 A4_MAP_ATTRIBUTION = "&copy; 2024 basemap.de / BKG | Datenquellen: &copy; GeoBasis-DE"
 A4_PROJECT_TOPICS = "meinberlin.apps.contrib.enums.TopicEnum"
 A4_POLL_QUESTION_IMAGES = True
+A4_POLL_ENABLE_LIKERT = True
 
 A4_BLUEPRINT_TYPES = [
     ("BS", "brainstorming"),
@@ -613,6 +616,12 @@ CAPTCHA_URL = ""
 def add_csp_nonce_to_policies(settings_globals):
     """Add django-csp's per-request nonce to the effective CSP directives."""
     from csp.constants import NONCE
+    from csp.constants import UNSAFE_INLINE
+
+    directive_fallbacks = {
+        "script-src-elem": ("script-src", "default-src"),
+        "style-src-elem": ("style-src", "default-src"),
+    }
 
     for setting_name in (
         "CONTENT_SECURITY_POLICY",
@@ -622,10 +631,19 @@ def add_csp_nonce_to_policies(settings_globals):
         if not policy:
             continue
         directives = policy.setdefault("DIRECTIVES", {})
-        for directive in ("script-src-elem", "style-src-elem"):
+        for directive, fallbacks in directive_fallbacks.items():
             values = directives.get(directive)
             if values is None:
-                values = ["'self'"]
+                inherited = next(
+                    (directives[name] for name in fallbacks if name in directives),
+                    None,
+                )
+                if inherited is None:
+                    values = ["'self'"]
+                elif isinstance(inherited, str):
+                    values = [inherited]
+                else:
+                    values = list(inherited)
                 directives[directive] = values
             elif isinstance(values, str):
                 values = [values]
@@ -633,8 +651,11 @@ def add_csp_nonce_to_policies(settings_globals):
             elif not isinstance(values, list):
                 values = list(values)
                 directives[directive] = values
-            if NONCE not in values:
-                values.append(NONCE)
+            # Browsers ignore 'unsafe-inline' when a nonce is present, which
+            # would block inline scripts or styles on pages that rely on it.
+            if NONCE in values or UNSAFE_INLINE in values:
+                continue
+            values.append(NONCE)
 
 
 # Celery configuration

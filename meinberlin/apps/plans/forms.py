@@ -188,7 +188,8 @@ class ProjectPlansDashboardForm(ProjectDashboardForm):
         plans = self.cleaned_data["plans"]
         self.instance.plans.set(plans)
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, user, **kwargs):
+        self.user = user
         super().__init__(*args, **kwargs)
         Organisation = apps.get_model(settings.A4_ORGANISATIONS_MODEL)
 
@@ -215,13 +216,22 @@ class ProjectPlansDashboardForm(ProjectDashboardForm):
                 organisation_id = self.data.get("organisation")
                 if organisation_id:
                     selected_organisation = Organisation.objects.get(id=organisation_id)
-                    plans_queryset = selected_organisation.plan_set.all()
                     self.initial["organisation"] = selected_organisation
                 else:
-                    plans_queryset = default_organisation.plan_set.all()
-            except (Organisation.DoesNotExist, ValueError):
-                plans_queryset = default_organisation.plan_set.all()
+                    selected_organisation = default_organisation
+            except Organisation.DoesNotExist:
+                selected_organisation = default_organisation
+            except ValueError:
+                selected_organisation = default_organisation
         else:
-            plans_queryset = default_organisation.plan_set.all()
+            selected_organisation = default_organisation
+
+        plans_queryset = selected_organisation.plan_set.all()
+        if not self.user or not self.user.is_authenticated:
+            plans_queryset = plans_queryset.none()
+        elif not self.user.is_superuser and not selected_organisation.has_initiator(
+            self.user
+        ):
+            plans_queryset = plans_queryset.filter(group__in=self.user.groups.all())
 
         self.fields["plans"].queryset = plans_queryset.distinct()

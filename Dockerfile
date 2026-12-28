@@ -14,11 +14,11 @@
 # Both Python stages must use the same image: the venv is built in one stage
 # and copied into the other, and it references the interpreter and bytecode of
 # that exact Python build.
-ARG PYTHON_IMAGE=python:3.12-slim-bookworm
+ARG PYTHON_IMAGE=python:3.15-slim-bookworm
 
 # --- 1. Frontend assets ------------------------------------------------------
 
-FROM node:22-bookworm-slim AS assets
+FROM node:26-bookworm-slim AS assets
 
 WORKDIR /app
 
@@ -30,7 +30,8 @@ RUN apt-get update \
 ENV HUSKY=0
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
-RUN corepack enable && pnpm install --frozen-lockfile
+RUN npm install --global pnpm@12.30.1 \
+    && pnpm install --frozen-lockfile
 
 COPY . .
 RUN pnpm run build:prod
@@ -58,7 +59,7 @@ RUN apt-get update \
 
 WORKDIR /app
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.15 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
 COPY pyproject.toml uv.lock ./
 # The prod extra instead of the dev group: the image only needs to run the

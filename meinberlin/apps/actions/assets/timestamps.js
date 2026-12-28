@@ -1,4 +1,4 @@
-const timeago = require('timeago.js/dist/timeago.min.js')
+const timeago = require('timeago.js')
 const $ = require('jquery')
 
 $(function () {

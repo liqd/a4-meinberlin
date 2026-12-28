@@ -11,6 +11,7 @@ import './event_calendar.js'
 import './navigation_primary.js'
 import './auth_modal.js'
 import './password_criteria.js'
+import './sticky_cta.js'
 
 // Shared multi step form wizard (idea and map idea submission).
 import 'adhocracy4/adhocracy4/static/step_wizard'

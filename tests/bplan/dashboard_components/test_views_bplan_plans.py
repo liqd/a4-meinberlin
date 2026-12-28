@@ -45,7 +45,7 @@ def test_edit_view_group_member(
         bplan, group_factory, user_factory
     )
     organisation = bplan.organisation
-    plan = plan_factory(organisation=organisation)
+    plan = plan_factory(organisation=organisation, group=bplan.group)
     url = component.get_base_url(bplan)
     client.login(username=group_member_in_pro.email, password="password")
     response = client.get(url)

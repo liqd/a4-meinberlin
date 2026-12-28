@@ -3,6 +3,7 @@ from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django_ckeditor_5.fields import CKEditor5Field
 
+from adhocracy4 import transforms
 from adhocracy4.images.validators import ImageAltTextValidator
 from adhocracy4.modules import models as module_models
 
@@ -29,8 +30,14 @@ class OfflineEventItem(module_models.Item):
         """Return the URL for this offline event."""
         return reverse("module-detail", kwargs={"module_slug": self.module.slug})
 
-    def save(self, *args, **kwargs):
-        super().save(*args, **kwargs)
+    def save(self, ignore_modified=False, update_fields=None, *args, **kwargs):
+        if self.description is not None:
+            self.description = transforms.clean_html_field(
+                self.description, "collapsible-image-editor"
+            )
+            if update_fields:
+                update_fields = {"description"}.union(update_fields)
+        super().save(ignore_modified, update_fields, *args, **kwargs)
         if not self.event_date or not self.module_id:
             return
         phase = self.module.phase_set.order_by("weight").first()

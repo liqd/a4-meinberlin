@@ -1,7 +1,8 @@
 @import "../styles_dashboard/variables";
 
 // Global anchor :hover/:focus use $primary; keep btn--light text color.
-a.btn.btn--light.js-project-preview-trigger {
+a.btn.btn--light.js-project-preview-trigger,
+a.btn.btn--light.preview-modal__view-live {
   &:hover,
   &:focus,
   &:active,

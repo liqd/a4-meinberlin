@@ -1,4 +1,4 @@
-{% load i18n easy_thumbnails_tags %}
+{% load i18n easy_thumbnails_tags moderation_ui_tags %}
 <li class="moderation-item moderation-card{% if not item.is_reviewed %} moderation-card--unread{% endif %}{% if item.is_resolved %} moderation-card--resolved{% endif %}{% if item.is_deleted %} moderation-card--deleted{% endif %}"
     id="moderation-item-{{ item.key }}">
     {% include "a4moderation/includes/moderation_item_header.html" %}
@@ -11,7 +11,7 @@
             </p>
         {% endif %}
         {% if item.title %}<h2 class="moderation-card__title">{{ item.title }}</h2>{% endif %}
-        {% if item.is_truncated %}
+        {% if item|has_more_text %}
             <div class="moderation-card__text-short">{{ item.short_text|safe }}</div>
             <div class="moderation-card__text-full" hidden>{{ item.text|safe }}</div>
             <button type="button"
@@ -97,7 +97,7 @@
                         {% if item.is_comment %}
                             {% translate "Edit" %}
                         {% else %}
-                            {{ edit_action_label }}
+                            {% translate "Add feedback" %}
                         {% endif %}
                     </span>
                 </a>

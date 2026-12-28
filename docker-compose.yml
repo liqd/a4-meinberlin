@@ -1,6 +1,6 @@
 services:
   db-mb:
-    image: postgis/postgis:16-3.4
+    image: postgis/postgis:17-3.4
     # Dev/preview DBs never write enough to need PostgreSQL's default 1 GB WAL
     # recycle pool; capping it at 256 MB keeps up to ~0.75 GB less WAL on the volume.
     command: ["postgres", "-c", "max_wal_size=256MB"]
@@ -22,7 +22,7 @@ services:
       start_period: 10s
 
   redis-mb:
-    image: redis:7-alpine
+    image: redis:8-alpine
     mem_limit: "${REDIS_MEM_LIMIT:-256m}"
     memswap_limit: "${REDIS_MEM_LIMIT:-256m}"
     cpu_shares: ${REDIS_CPU_SHARES:-256}

@@ -61,7 +61,7 @@ export UV_PYTHON="$(pyenv prefix 3.12)/bin/python3"
 ### Steps to Install and Run Development Server
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first
-(`curl -LsSf https://astral.sh/uv/0.13.9/install.sh | sh`; 0.13.x satisfies the
+(`curl -LsSf https://astral.sh/uv/0.14.0/install.sh | sh`; 0.14.x satisfies the
 `required-version` in `pyproject.toml`). Dependencies live in `pyproject.toml`
 and are locked in `uv.lock`. `make install` installs into `.venv`. Unset any
 inherited override first — `deactivate` if another environment is active and

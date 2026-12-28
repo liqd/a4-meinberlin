@@ -1,9 +1,4 @@
 {% load i18n easy_thumbnails_tags %}
-{% if item.is_comment %}
-    {% translate "Edit" as edit_action_label %}
-{% else %}
-    {% translate "Add feedback" as edit_action_label %}
-{% endif %}
 <div class="moderation-card__header">
     <span class="moderation-card__avatar" aria-hidden="true">
         {% if item.is_comment %}

@@ -1,5 +1,5 @@
 # ci-base/Dockerfile
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 # Install the OS dependencies
 RUN apt update && \
@@ -9,7 +9,7 @@ RUN apt update && \
         postgresql-client \
         postgresql \
         postgresql-contrib \
-        postgresql-16-postgis-3 \
+        postgresql-18-postgis-3 \
         curl \
         unzip \
         sudo \
@@ -25,7 +25,7 @@ RUN apt update && \
     rm -rf /var/lib/apt/lists/*
 
 # Install uv system-wide
-RUN curl -LsSf https://astral.sh/uv/install.sh | sh && \
+RUN curl -LsSf https://astral.sh/uv/0.14.0/install.sh | sh && \
     cp /root/.local/bin/uv /usr/local/bin/uv
 
 # Configure PostgreSQL

@@ -74,6 +74,28 @@ def test_recipient_count_requires_permission(client, project, user):
 
 
 @pytest.mark.django_db
+def test_recipient_count_limits_projects_to_group_members(
+    client, organisation, project_factory, user_factory, group_factory
+):
+    group = group_factory()
+    other_group = group_factory()
+    organisation.groups.add(group, other_group)
+    group_member = user_factory.create(groups=(group,))
+
+    own_project = project_factory(organisation=organisation)
+    own_project.group = group
+    own_project.save()
+    other_project = project_factory(organisation=organisation)
+    other_project.group = other_group
+    other_project.save()
+
+    client.login(username=group_member.email, password="password")
+
+    assert request_count(client, own_project).json()["visible"] is True
+    assert request_count(client, other_project).json() == {"visible": False}
+
+
+@pytest.mark.django_db
 def test_recipient_count_counts_only_actual_receivers(
     client, admin, project, user_factory, follow_factory, email_address_factory
 ):

@@ -61,6 +61,7 @@ def test_project_preview_modal_shows_view_live_for_published_project(
     assert "View Live" in content
     assert "preview-modal--desktop" in content
     assert 'href="{}"'.format(project.get_absolute_url()) in content
+    assert 'target="_blank"' in content
     assert content.index("View Live") < content.index("preview-modal__close")
 
     live_response = client.get(project.get_absolute_url())
@@ -188,6 +189,7 @@ def test_preview_sidebar_shows_view_live_for_published_project(
     )
     assert "View Live" in content
     assert 'href="{}'.format(project.get_absolute_url()) in content
+    assert 'target="_blank"' in content
     assert content.index("js-project-preview-trigger") < content.index("View Live")
 
 

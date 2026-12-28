@@ -32,9 +32,10 @@
             <div class="preview-modal__actions">
                 {% if not project.is_draft %}
                 <a href="{{ project|project_url }}"
-                   target="_self"
+                   target="_blank"
+                   rel="noopener noreferrer"
                    class="btn btn--light preview-modal__view-live">
-                    <i class="fa fa-eye" aria-hidden="true"></i>
+                    <i class="fa fa-external-link-alt" aria-hidden="true"></i>
                     {% translate 'View Live' %}
                 </a>
                 {% endif %}

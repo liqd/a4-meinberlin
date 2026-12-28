@@ -50,10 +50,10 @@ class DashboardPlanExportView(
                 org_groups = self.organisation.groups.all()
                 user_groups = self.request.user.groups.all()
                 shared_groups = org_groups & user_groups
-                group = shared_groups.distinct().first()
                 return models.Plan.objects.filter(
-                    organisation=self.organisation, group=group
+                    organisation=self.organisation, group__in=shared_groups
                 )
+            return models.Plan.objects.none()
 
     def get_permission_object(self):
         return self.organisation

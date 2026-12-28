@@ -23,7 +23,6 @@ from django.views import generic
 from adhocracy4 import transforms
 from adhocracy4.dashboard import mixins as a4dashboard_mixins
 from adhocracy4.follows.models import Follow
-from adhocracy4.projects.models import Project
 from adhocracy4.rules import mixins as rules_mixins
 from meinberlin.apps.contrib import email_transforms
 
@@ -32,6 +31,7 @@ from . import models
 from . import recipients
 from .forms import NewsletterForm
 from .forms import RestrictedNewsletterForm
+from .scoping import projects_for_user
 
 Organisation = apps.get_model(settings.A4_ORGANISATIONS_MODEL)
 
@@ -60,9 +60,11 @@ class DashboardNewsletterRecipientCountView(
             and int(receivers) == models.PROJECT
             and project_id.isdigit()
         ):
-            project = Project.objects.filter(
-                pk=project_id, organisation=self.organisation
-            ).first()
+            project = (
+                projects_for_user(self.request.user, self.organisation)
+                .filter(pk=project_id)
+                .first()
+            )
 
         if project is None:
             return JsonResponse({"visible": False})
@@ -153,6 +155,15 @@ class DashboardNewsletterCreateView(
         if not self._check_permission(organisation, self.request.user):
             raise PermissionDenied
 
+        project = form.cleaned_data.get("project")
+        if (
+            project
+            and not projects_for_user(self.request.user, organisation)
+            .filter(pk=project.pk)
+            .exists()
+        ):
+            raise PermissionDenied
+
         instance = form.save(commit=False)
         instance.creator = self.request.user
         instance.sent = timezone.now()
@@ -231,9 +242,11 @@ class NewsletterPreviewMixin(a4dashboard_mixins.DashboardBaseMixin, generic.View
 
         project_id = self.request.POST.get("project", "")
         if project_id.isdigit():
-            newsletter.project = Project.objects.filter(
-                pk=project_id, organisation=self.organisation
-            ).first()
+            newsletter.project = (
+                projects_for_user(self.request.user, self.organisation)
+                .filter(pk=project_id)
+                .first()
+            )
 
         newsletter.body = transforms.clean_html_field(
             email_transforms.normalise_body(newsletter.body), "email-editor"
@@ -289,7 +302,11 @@ class DashboardNewsletterPreviewView(NewsletterPreviewMixin):
     def _decode_header(value):
         try:
             return str(make_header(decode_header(value)))
-        except (HeaderParseError, UnicodeError, ValueError):
+        except HeaderParseError:
+            return value
+        except UnicodeError:
+            return value
+        except ValueError:
             return value
 
     @staticmethod

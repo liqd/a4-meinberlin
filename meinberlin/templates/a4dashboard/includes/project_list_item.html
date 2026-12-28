@@ -41,12 +41,13 @@
                 <div class="btn-group">
                 {% spaceless %}
                     <a href="{{ project|project_url }}"
-                       target="{{ project|is_external|yesno:"_blank,_self" }}"
+                       target="{% if project.is_draft %}{{ project|is_external|yesno:"_blank,_self" }}{% else %}_blank{% endif %}"
                        class="btn btn--light btn--small">
-                        <i class="fa fa-eye" aria-hidden="true"></i>
                         {% if project.is_draft %}
+                        <i class="fa fa-eye" aria-hidden="true"></i>
                         {% translate 'Preview' %}
                         {% else %}
+                        <i class="fa fa-external-link-alt" aria-hidden="true"></i>
                         {% translate 'View Live' %}
                         {% endif %}
                     </a>

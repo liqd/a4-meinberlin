@@ -130,6 +130,31 @@ def get_proper_elided_page_range(p, number, on_each_side=1, on_ends=1):
 
 
 @register.simple_tag
+def get_design_page_range(paginator, number, edge=5):
+    """Return a page range matching the Berlin pagination design.
+
+    ``edge`` pages are shown at the start and end, while the middle shows one
+    page before and after the current page.
+    """
+    last = paginator.num_pages
+    if last <= edge * 2 + 1:
+        return list(paginator.page_range)
+    if number < edge:
+        return [*range(1, edge + 1), paginator.ELLIPSIS, last]
+    if number >= last - edge + 1:
+        return [1, paginator.ELLIPSIS, *range(last - edge + 1, last + 1)]
+    return [
+        1,
+        paginator.ELLIPSIS,
+        number - 1,
+        number,
+        number + 1,
+        paginator.ELLIPSIS,
+        last,
+    ]
+
+
+@register.simple_tag
 def get_external_footer() -> Optional[str]:
     """The BO footer needs to be included here as we can't include external
     html in the browser.

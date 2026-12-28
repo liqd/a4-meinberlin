@@ -60,6 +60,7 @@ def test_admin_can_create_maptopic(
         response = client.post(url, maptopic)
         assert response.status_code == 302
         assert redirect_target(response) == "maptopic-list"
+        assert not response.url.endswith("?created=1")
         count = models.MapTopic.objects.all().count()
         assert count == 1
 

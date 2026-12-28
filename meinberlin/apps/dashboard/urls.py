@@ -20,9 +20,24 @@ urlpatterns = [
         name="organisation-edit",
     ),
     re_path(
+        r"^newsletters/(?P<organisation_slug>[-\w_]+)/recipients/count/$",
+        newsletter_views.DashboardNewsletterRecipientCountView.as_view(),
+        name="newsletter-recipient-count",
+    ),
+    re_path(
         r"^newsletters/(?P<organisation_slug>[-\w_]+)/create/$",
         newsletter_views.DashboardNewsletterCreateView.as_view(),
         name="newsletter-create",
+    ),
+    re_path(
+        r"^newsletters/(?P<organisation_slug>[-\w_]+)/preview/$",
+        newsletter_views.DashboardNewsletterPreviewView.as_view(),
+        name="newsletter-preview",
+    ),
+    re_path(
+        r"^newsletters/(?P<organisation_slug>[-\w_]+)/preview/send/$",
+        newsletter_views.DashboardNewsletterPreviewSendView.as_view(),
+        name="newsletter-preview-send",
     ),
     re_path(
         r"^organisations/(?P<organisation_slug>[-\w_]+)/bplans/$",
@@ -136,5 +151,12 @@ urlpatterns = [
         r"^organisations/(?P<organisation_slug>[-\w_]+)/projects/create$",
         views.ProjectCreateView.as_view(),
         name="project-create",
+    ),
+    # Shadow the upstream unprotected redirect so direct access to a project
+    # outside the user's scope is denied before any redirect happens.
+    re_path(
+        r"^projects/(?P<project_slug>[-\w_]+)/$",
+        views.DashboardProjectUpdateView.as_view(),
+        name="project-edit",
     ),
 ] + a4dashboard_urlpatterns

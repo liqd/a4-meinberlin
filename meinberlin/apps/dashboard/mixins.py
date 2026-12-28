@@ -12,5 +12,5 @@ class DashboardProjectListGroupMixin:
             return qs
         else:
             return qs.filter(
-                group__id__in=[self.request.user.groups.values_list("id", flat=True)]
+                group__id__in=self.request.user.groups.values_list("id", flat=True)
             )

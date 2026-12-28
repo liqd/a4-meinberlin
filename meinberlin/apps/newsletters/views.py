@@ -1,23 +1,86 @@
+import logging
+import re
+from email.errors import HeaderParseError
+from email.header import decode_header
+from email.header import make_header
+
+from bs4 import BeautifulSoup
 from django.apps import apps
 from django.conf import settings
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.http import JsonResponse
 from django.http.response import HttpResponseRedirect
+from django.shortcuts import render
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import ngettext
 from django.views import generic
 
+from adhocracy4 import transforms
 from adhocracy4.dashboard import mixins as a4dashboard_mixins
 from adhocracy4.follows.models import Follow
 from adhocracy4.rules import mixins as rules_mixins
+from meinberlin.apps.contrib import email_transforms
 
 from . import emails
 from . import models
+from . import recipients
 from .forms import NewsletterForm
 from .forms import RestrictedNewsletterForm
+from .scoping import projects_for_user
 
 Organisation = apps.get_model(settings.A4_ORGANISATIONS_MODEL)
+
+logger = logging.getLogger(__name__)
+
+
+class DashboardNewsletterRecipientCountView(
+    a4dashboard_mixins.DashboardBaseMixin,
+    generic.View,
+):
+    """Return the live number of followers of a selected project."""
+
+    http_method_names = ["post"]
+    permission_required = "a4projects.add_project"
+
+    def get_permission_object(self):
+        return self.organisation
+
+    def post(self, request, *args, **kwargs):
+        receivers = request.POST.get("receivers", "")
+        project_id = request.POST.get("project", "")
+
+        project = None
+        if (
+            receivers.isdigit()
+            and int(receivers) == models.PROJECT
+            and project_id.isdigit()
+        ):
+            project = (
+                projects_for_user(self.request.user, self.organisation)
+                .filter(pk=project_id)
+                .first()
+            )
+
+        if project is None:
+            return JsonResponse({"visible": False})
+
+        count = recipients.get_newsletter_receivers(
+            models.PROJECT, self.organisation, project
+        ).count()
+        text = ngettext(
+            "This project has %(count)s follower who has opted to receive "
+            "newsletters. Your newsletter will be sent to this person.",
+            "This project has %(count)s followers who have opted to receive "
+            "newsletters. Your newsletter will be sent to these people.",
+            count,
+        ) % {"count": count}
+
+        return JsonResponse({"visible": True, "count": count, "text": text})
 
 
 class DashboardNewsletterCreateView(
@@ -92,6 +155,15 @@ class DashboardNewsletterCreateView(
         if not self._check_permission(organisation, self.request.user):
             raise PermissionDenied
 
+        project = form.cleaned_data.get("project")
+        if (
+            project
+            and not projects_for_user(self.request.user, organisation)
+            .filter(pk=project.pk)
+            .exists()
+        ):
+            raise PermissionDenied
+
         instance = form.save(commit=False)
         instance.creator = self.request.user
         instance.sent = timezone.now()
@@ -130,7 +202,7 @@ class DashboardNewsletterCreateView(
             emails.NewsletterEmail.send(
                 instance,
                 participant_ids=list(participant_ids),
-                **self.get_email_kwargs()
+                **self.get_email_kwargs(),
             )
         messages.success(
             self.request,
@@ -138,3 +210,145 @@ class DashboardNewsletterCreateView(
         )
 
         return HttpResponseRedirect(self.get_success_url())
+
+
+class NewsletterPreviewMixin(a4dashboard_mixins.DashboardBaseMixin, generic.View):
+    http_method_names = ["post"]
+    permission_required = "a4projects.add_project"
+
+    def get_permission_object(self):
+        return self.organisation
+
+    def get_newsletter(self):
+        receivers = self.request.POST.get("receivers", "")
+        valid_receivers = dict(models.RECEIVER_CHOICES)
+        can_send_to_platform = self.request.user.is_superuser
+        if (
+            not receivers.isdigit()
+            or int(receivers) not in valid_receivers
+            or (int(receivers) == models.PLATFORM and not can_send_to_platform)
+        ):
+            receivers = models.PROJECT
+
+        newsletter = models.Newsletter(
+            creator=self.request.user,
+            sender_name=self._clean_header(self.request.POST.get("sender_name", "")),
+            sender=self._clean_sender(self.request.POST.get("sender", "")),
+            subject=self._clean_header(self.request.POST.get("subject", "")),
+            body=self.request.POST.get("body", ""),
+            receivers=int(receivers),
+            organisation=self.organisation,
+        )
+
+        project_id = self.request.POST.get("project", "")
+        if project_id.isdigit():
+            newsletter.project = (
+                projects_for_user(self.request.user, self.organisation)
+                .filter(pk=project_id)
+                .first()
+            )
+
+        newsletter.body = transforms.clean_html_field(
+            email_transforms.normalise_body(newsletter.body), "email-editor"
+        )
+        return newsletter
+
+    @staticmethod
+    def _clean_header(value):
+        return re.sub(r"[\r\n]+", " ", value).strip()
+
+    @staticmethod
+    def _clean_sender(value):
+        value = value.strip()
+        if not value:
+            return ""
+        try:
+            validate_email(value)
+        except ValidationError:
+            return ""
+        return value
+
+
+class DashboardNewsletterPreviewView(NewsletterPreviewMixin):
+    def post(self, request, *args, **kwargs):
+        newsletter = self.get_newsletter()
+        email = emails.NewsletterEmail()
+        subject, _, email_html = email.render_for_receiver(newsletter, request.user)
+        reply_to = email.get_reply_to()
+
+        context = {
+            "subject": subject,
+            "email_html": self._prepare_email_html(email_html),
+            "recipient_count": self._get_recipient_count(newsletter),
+            "from_email": self._decode_header(email.get_from_email()),
+            "reply_to": self._decode_header(reply_to[0]) if reply_to else "",
+            "preview_send_url": reverse(
+                "a4dashboard:newsletter-preview-send",
+                kwargs={"organisation_slug": self.organisation.slug},
+            ),
+        }
+        return render(
+            request,
+            "meinberlin_newsletters/partials/newsletter_preview_modal.html",
+            context,
+        )
+
+    def _get_recipient_count(self, newsletter):
+        return recipients.get_newsletter_receivers(
+            newsletter.receivers, self.organisation, newsletter.project
+        ).count()
+
+    @staticmethod
+    def _decode_header(value):
+        try:
+            return str(make_header(decode_header(value)))
+        except HeaderParseError:
+            return value
+        except UnicodeError:
+            return value
+        except ValueError:
+            return value
+
+    @staticmethod
+    def _prepare_email_html(email_html):
+        soup = BeautifulSoup(email_html, "html.parser")
+        body = soup.body or soup
+
+        for link in body.find_all("a", href=True):
+            link["target"] = "_blank"
+            link["rel"] = "noopener noreferrer"
+
+        return body.decode_contents()
+
+
+class DashboardNewsletterPreviewSendView(NewsletterPreviewMixin):
+    def post(self, request, *args, **kwargs):
+        newsletter = self.get_newsletter()
+        context = {}
+
+        if not newsletter.subject.strip():
+            context["error"] = _("Please add a subject before sending a test email.")
+        elif not request.user.email:
+            context["error"] = _("Your account has no email address.")
+        else:
+            email = emails.NewsletterPreviewEmail(request.user)
+            try:
+                email.dispatch(
+                    newsletter,
+                    organisation_pk=self.organisation.pk,
+                    participant_ids=[],
+                )
+            except Exception:
+                logger.exception("Failed to send newsletter test email")
+                context["error"] = _(
+                    "The test email could not be sent. Please try again."
+                )
+            else:
+                context["success"] = True
+                context["receiver_email"] = request.user.email
+
+        return render(
+            request,
+            "meinberlin_newsletters/partials/newsletter_test_status.html",
+            context,
+        )

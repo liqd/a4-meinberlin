@@ -1,4 +1,5 @@
 import json
+from datetime import timedelta
 
 from django.conf import settings
 from django.contrib import messages
@@ -16,6 +17,7 @@ from rest_framework.renderers import JSONRenderer
 
 from adhocracy4.administrative_districts.models import AdministrativeDistrict
 from adhocracy4.dashboard import mixins as a4dashboard_mixins
+from adhocracy4.dashboard.components.forms.views import ProjectComponentFormView
 from adhocracy4.filters import views as filter_views
 from adhocracy4.filters import widgets as filter_widgets
 from adhocracy4.filters.filters import DefaultsFilterSet
@@ -189,6 +191,20 @@ class PlanListView(rules_mixins.PermissionRequiredMixin, generic.ListView):
         else:
             return 0
 
+    def show_save_search_banner(self):
+        user = self.request.user
+        if not user.is_authenticated or is_guest_user(user):
+            return False
+
+        if SearchProfile.objects.filter(creator=user).exists():
+            return False
+
+        last_shown = user.last_save_search_banner_shown_at
+        if last_shown is None:
+            return True
+
+        return last_shown <= timezone.now() - timedelta(days=30)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
@@ -229,6 +245,11 @@ class PlanListView(rules_mixins.PermissionRequiredMixin, generic.ListView):
         context["search_profiles_api_url"] = reverse("searchprofiles-list")
         context["search_profiles_url"] = reverse("search_profiles")
         context["search_profiles_count"] = self.get_search_profiles_count()
+        context["show_save_search_banner"] = json.dumps(self.show_save_search_banner())
+        context["save_search_banner_mark_url"] = reverse(
+            "save-search-banner-mark-shown"
+        )
+        context["notification_settings_url"] = reverse("notification_settings")
         context["is_authenticated"] = json.dumps(self.request.user.is_authenticated)
         context["is_guest_user"] = json.dumps(is_guest_user(self.request.user))
         context["project_status"] = self.get_project_status()
@@ -372,6 +393,13 @@ class PlanPublishView(
         messages.success(self.request, _("The plan is unpublished."))
 
 
+class ProjectPlansComponentView(ProjectComponentFormView):
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs["user"] = self.request.user
+        return kwargs
+
+
 class PlansDropdownView(
     ProjectMixin,
     a4dashboard_mixins.DashboardBaseMixin,
@@ -387,35 +415,20 @@ class PlansDropdownView(
         return self.project
 
     def get(self, request, *args, **kwargs):
-        from django.apps import apps
         from django.template.loader import render_to_string
 
         organisation_id = request.GET.get("organisation")
         project = self.project
 
-        # Create form instance with project and organisation data
         form_data = {}
         if organisation_id:
             form_data["organisation"] = organisation_id
 
         form = ProjectPlansDashboardForm(
-            instance=project, data=form_data if form_data else None
+            instance=project,
+            data=form_data if form_data else None,
+            user=request.user,
         )
-
-        # Update plans queryset based on selected organisation or default to project's organisation
-        Organisation = apps.get_model(settings.A4_ORGANISATIONS_MODEL)
-        selected_organisation = (
-            project.organisation
-        )  # Default to project's organisation
-
-        if organisation_id:
-            try:
-                selected_organisation = Organisation.objects.get(id=organisation_id)
-                form.initial["organisation"] = selected_organisation
-            except (Organisation.DoesNotExist, ValueError):
-                pass
-
-        form.fields["plans"].queryset = selected_organisation.plan_set.all()
 
         context = {"form": form}
         rendered = render_to_string(self.template_name, context, request=request)

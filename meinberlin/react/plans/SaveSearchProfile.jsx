@@ -3,7 +3,7 @@ import django from 'django'
 import { useCreateSearchProfile } from '../kiezradar/use-create-search-profile'
 import Modal from '../contrib/Modal'
 import { alert as Alert } from 'adhocracy4'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router'
 
 const modalTitleText = django.gettext('Login or register to save a search profile')
 const modalMessageText = django.gettext('To save your search profile and access it later, please log in or create an account.')

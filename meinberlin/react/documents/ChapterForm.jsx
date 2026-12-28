@@ -1,5 +1,5 @@
 const React = require('react')
-const FlipMove = require('react-flip-move').default
+const { useAutoAnimate } = require('@formkit/auto-animate/react')
 const django = require('django')
 const FormFieldError = require('adhocracy4/adhocracy4/static/FormFieldError')
 const ParagraphForm = require('./ParagraphForm')
@@ -10,6 +10,7 @@ const translated = {
 }
 
 const ChapterForm = (props) => {
+  const [paragraphsRef] = useAutoAnimate({ easing: 'cubic-bezier(0.25, 0.5, 0.75, 1)' })
   return (
     <section className="u-spacer-bottom-double">
       <div className="row">
@@ -30,7 +31,7 @@ const ChapterForm = (props) => {
         </div>
       </div>
 
-      <FlipMove easing="cubic-bezier(0.25, 0.5, 0.75, 1)">
+      <div ref={paragraphsRef}>
         {
           props.chapter.paragraphs.map(function (paragraph, index, arr) {
             const key = paragraph.id || paragraph.key
@@ -57,7 +58,7 @@ const ChapterForm = (props) => {
             )
           })
         }
-      </FlipMove>
+      </div>
 
       <button
         className="u-spacer-top btn btn--light btn--small"

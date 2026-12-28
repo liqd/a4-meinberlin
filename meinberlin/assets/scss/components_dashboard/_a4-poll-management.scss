@@ -14,17 +14,47 @@
         justify-content: space-between;
         gap: $spacer;
         flex-wrap: wrap;
+
+        .btn {
+            white-space: nowrap;
+        }
     }
 
-    &__questions-header &__section-title {
-        margin-bottom: $spacer;
+    &__clear-mandatory {
+        display: inline-flex;
+        align-items: center;
+        flex: 0 0 auto;
+        min-height: 44px;
+        padding: 10px 0;
+        border: 0;
+        background: transparent;
+        color: $black;
+        font-size: 1rem;
+        line-height: 24px;
+        text-align: left;
+        text-decoration: none;
+        white-space: nowrap;
+        cursor: pointer;
+
+        &:hover,
+        &:focus {
+            text-decoration: underline;
+        }
+
+        &:disabled {
+            color: $text-color-gray;
+            cursor: default;
+            text-decoration: none;
+        }
     }
 
     &__option {
         display: flex;
         align-items: center;
+        min-height: 44px;
         margin-left: 0;
         padding-left: 0;
+        cursor: pointer;
 
         input {
             width: auto;
@@ -33,7 +63,11 @@
         }
 
         label {
+            display: flex;
+            align-items: center;
+            min-height: 44px;
             margin: 0;
+            cursor: pointer;
         }
 
         & + & {
@@ -56,7 +90,7 @@
         display: flex;
         align-items: center;
         gap: 0.5 * $spacer;
-        padding: 0.75 * $spacer 1.5 * $spacer;
+        padding: 0.75 * $spacer $spacer;
         border: 1px solid $border-color;
         background-color: $white;
         cursor: pointer;
@@ -96,7 +130,61 @@
     }
 
     &__required {
-        margin-left: 0.15em;
+        margin-left: 0.25em;
+    }
+
+    &__confidential,
+    &__mandatory {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5 * $spacer;
+        margin: 0;
+        padding: 2px 0;
+
+        label {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5 * $spacer;
+            min-height: 20px;
+            padding: 0;
+            margin: 0;
+            font-size: 1rem;
+            line-height: 19.2px;
+            cursor: pointer;
+
+            input {
+                flex: 0 0 auto;
+                width: auto;
+                margin: 0;
+            }
+
+            // keep the checkbox row a comfortable tap target without
+            // adding vertical height to the layout
+            &:after {
+                content: "";
+                position: absolute;
+                inset: 0 0 -24px;
+            }
+        }
+    }
+
+    &__help-text {
+        margin: 0;
+        color: $gray;
+        font-size: 0.875rem;
+        line-height: 22px;
+    }
+
+    &__flag {
+        flex: 0 0 auto;
+        padding: 2px 8px;
+        border-radius: 0;
+        background-color: $info-bg;
+        color: $text-color;
+        font-size: 0.8em;
+        white-space: nowrap;
     }
 
     &__summary {
@@ -178,9 +266,45 @@
     }
 
     &__editor {
-        padding: 1.5 * $spacer;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5 * $spacer;
+        padding: 0 $spacer 1.5 * $spacer;
         border: 1px solid $primary;
         background-color: $white;
+
+        > * {
+            margin: 0;
+        }
+    }
+
+    &__question-block {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5 * $spacer;
+
+        > .form-group {
+            margin: 0;
+        }
+    }
+
+    &__editor .question-image-upload {
+        display: flex;
+        flex-direction: column;
+        gap: 0.375rem;
+        margin: 0;
+
+        .form-hint {
+            margin: 0;
+            color: $text-color-gray;
+            font-size: 0.875rem;
+            font-style: normal;
+            line-height: 22px;
+        }
+
+        .form-group {
+            margin: 0;
+        }
     }
 
     &__item--active + .poll-management__editor {
@@ -190,9 +314,9 @@
 
     &__editor-header {
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         gap: $spacer;
-        margin-bottom: 1.5 * $spacer;
+        min-height: 38px;
     }
 
     &__editor-title {
@@ -203,6 +327,11 @@
     &__editor .editpoll__help-text {
         color: $gray-lighter;
         font-size: 0.85em;
+    }
+
+    &__editor textarea,
+    &__editor input[type="text"] {
+        border-radius: 0;
     }
 
     &__nav-button {
@@ -219,13 +348,13 @@
     &__answer-type {
         border: none;
         padding-left: 0;
-        margin-bottom: $spacer;
+        margin: 0;
 
         legend {
             display: block;
             float: none;
             width: auto;
-            margin: 0 0 0.5 * $spacer;
+            margin: 0 0 6px;
             padding: 0;
         }
     }
@@ -261,7 +390,7 @@
     }
 
     &__answers-title {
-        margin-top: 1.5 * $spacer;
+        margin: 0 0 0.5 * $spacer;
         font-size: 1.1em;
     }
 
@@ -272,8 +401,25 @@
         margin-top: 0.5 * $spacer;
     }
 
+    &__editor > &__buttons {
+        margin-top: 0;
+    }
+
     &__btn {
         @extend .btn--light;
+    }
+
+    &__editor &__btn {
+        border: 1px solid $black;
+        border-radius: 0;
+        color: $black;
+
+        &:hover,
+        &:focus,
+        &:active {
+            border-color: $black;
+            color: $black;
+        }
     }
 
     &__btn--active {
@@ -283,6 +429,18 @@
     &__choice-delete {
         @extend .btn--light;
         min-width: 40px;
+    }
+
+    &__explanation {
+        margin: 0;
+
+        label {
+            display: block;
+        }
+
+        textarea {
+            margin-top: 6px;
+        }
     }
 
     &__footer {
@@ -299,8 +457,31 @@
             display: none;
         }
 
+        &__summary {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-items: center;
+            gap: 0.25 * $spacer 0.5 * $spacer;
+        }
+
+        &__number {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        &__label {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        &__flag {
+            grid-column: 2;
+            grid-row: 2;
+            justify-self: start;
+        }
+
         &__editor {
-            padding: $spacer;
+            padding: 0 $spacer 1.5 * $spacer;
         }
 
         &__editor-header {
@@ -314,9 +495,18 @@
 
         &__answer-type-group {
             display: flex;
+            flex-direction: column;
+            width: 100%;
 
             .poll-management__answer-type-btn {
-                flex: 1 1 0;
+                flex: none;
+                width: 100%;
+                min-height: 44px;
+                margin-left: 0;
+            }
+
+            .poll-management__answer-type-btn + .poll-management__answer-type-btn {
+                margin-top: -1px;
             }
         }
 
@@ -381,4 +571,183 @@
 
 .image-upload-hidden-input {
     display: none;
+}
+
+.poll-management__likert {
+    .poll-likert {
+        margin-bottom: 0;
+    }
+
+    .poll-likert__scale {
+        display: flex;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .poll-likert__option {
+        position: relative;
+        display: flex;
+        flex: 1 1 0;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-height: 64px;
+        padding: 8px;
+        background: $white;
+        border: 1px solid $border-color;
+        text-align: center;
+    }
+
+    .poll-likert__input {
+        position: relative;
+        flex: 0 0 auto;
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        background-color: transparent;
+        border: 1px solid $border-color;
+        border-radius: 50%;
+        appearance: none;
+
+        &:checked {
+            background-color: $secondary;
+            border-color: $secondary;
+
+            &:before {
+                content: "\f00c";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                color: $white;
+                font-family: "Font Awesome 6 Free", sans-serif;
+                font-size: 12px;
+                font-weight: 900;
+            }
+        }
+    }
+
+    .poll-likert__number {
+        color: $black;
+        font-size: 1.125rem;
+        font-weight: bold;
+        line-height: 1.1;
+        text-align: center;
+    }
+
+    .poll-likert__label {
+        margin: 0;
+        color: $gray;
+        font-size: 0.75rem;
+        line-height: 1.25;
+        text-align: center;
+    }
+
+    .poll-likert__no-answer {
+        margin-top: 12px;
+    }
+
+    .poll-likert__divider {
+        margin-bottom: 6px;
+        border-top: 1px solid $border-color;
+    }
+
+    .poll-likert__hint {
+        margin-bottom: 6px;
+        color: $gray;
+        font-size: 0.875rem;
+    }
+
+    .poll-likert__option--no-answer {
+        flex: 0 1 auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 8px;
+        width: auto;
+        min-height: 44px;
+        max-width: 100%;
+        padding: 6px 8px;
+        text-align: left;
+
+        .poll-likert__label {
+            flex: 1;
+            color: $black;
+            font-size: $font-size-base;
+            text-align: left;
+        }
+    }
+
+    .poll-management__choice .poll-management__likert-number {
+        display: flex;
+        flex: 0 0 2.5em;
+        align-items: center;
+        justify-content: center;
+        min-width: 2.5em;
+        padding: 0 0.5em;
+        background-color: $black;
+        border: 1px solid $black;
+        border-radius: 0;
+        color: $white;
+        font-weight: bold;
+    }
+
+    .poll-management__choice .input-group {
+        position: relative;
+    }
+
+    .poll-management__choice .input-group__input {
+        padding-right: 2.25em;
+        border-radius: 0;
+    }
+
+    .poll-management__choice .poll-management__likert-clear {
+        position: absolute;
+        top: 50%;
+        right: 0.5em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        background: none;
+        border: none;
+        color: $gray;
+        cursor: pointer;
+        transform: translateY(-50%);
+
+        &:disabled {
+            cursor: default;
+            opacity: 0.4;
+        }
+
+        &:hover:not(:disabled) {
+            color: $black;
+        }
+    }
+
+    .poll-management__buttons + .poll-management__confidential {
+        margin-top: $spacer;
+    }
+}
+
+.poll-management__type-warning {
+    margin: 1.5 * $spacer 0;
+    padding: $spacer;
+    background: $gray-lightest;
+    border: 1px solid $border-color;
+
+    p {
+        margin-bottom: $spacer;
+    }
+}
+
+@media (width <= 37.5em) {
+    .poll-management__likert .poll-likert__scale {
+        flex-direction: column;
+    }
+
+    .poll-management__likert .poll-likert__option {
+        flex: none;
+        width: 100%;
+    }
 }

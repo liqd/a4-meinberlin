@@ -35,7 +35,7 @@ def test_edit_view_group_member(
         external_project, group_factory, user_factory
     )
     organisation = external_project.organisation
-    plan = plan_factory(organisation=organisation)
+    plan = plan_factory(organisation=organisation, group=external_project.group)
     url = component.get_base_url(external_project)
     client.login(username=group_member_in_pro.email, password="password")
     response = client.get(url)

@@ -1,0 +1,116 @@
+{% load i18n widget_tweaks %}
+<div class="signup-step" data-step="{{ signup_step }}">
+    <div class="signup-step__top{% if signup_step == 1 %} signup-step__top--centered{% endif %}">
+        {% if signup_step > 1 %}
+            <a class="signup-wizard__back"
+               href="{% url 'account_signup' %}?step={{ signup_step|add:'-1' }}"
+               hx-get="{% url 'account_signup' %}?step={{ signup_step|add:'-1' }}"
+               hx-target="#signup-wizard"
+               hx-swap="innerHTML">
+                <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                <span>{% translate "Back" context "registration" %}</span>
+            </a>
+        {% endif %}
+
+        <span class="a4-sr-only">{% blocktranslate with current=signup_step total=3 %}Step {{ current }} of {{ total }}{% endblocktranslate %}</span>
+
+        <div class="step-wizard__progress" aria-hidden="true">
+            <span class="step-wizard__segment{% if signup_step == 1 %} is-active{% endif %}"></span>
+            <span class="step-wizard__segment{% if signup_step == 2 %} is-active{% endif %}"></span>
+            <span class="step-wizard__segment{% if signup_step == 3 %} is-active{% endif %}"></span>
+        </div>
+    </div>
+
+    <h1>{% translate "Register" %}</h1>
+
+    {% if step_form.non_field_errors %}
+        <ul class="errorlist" aria-live="assertive" aria-atomic="true">
+            {% for error in step_form.non_field_errors %}
+                <li>{{ error|escape }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <form method="post"
+          action="{% url 'account_signup' %}"
+          class="form--base signup-step__form"
+          hx-post="{% url 'account_signup' %}"
+          hx-target="#signup-wizard"
+          hx-swap="innerHTML"
+          novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="signup_step" value="{{ signup_step }}">
+        {% if signup_step == 3 %}
+            {{ step_form.email.as_hidden }}
+            {{ step_form.username.as_hidden }}
+            {{ step_form.password1.as_hidden }}
+            {{ step_form.password2.as_hidden }}
+        {% endif %}
+        {% if redirect_field_value %}
+            <input type="hidden" name="next" value="{{ redirect_field_value }}"/>
+        {% endif %}
+
+        {% if signup_step == 1 %}
+            {% include 'meinberlin_contrib/includes/form_field.html' with field=step_form.email %}
+            {% include 'meinberlin_contrib/includes/form_field.html' with field=step_form.username %}
+        {% elif signup_step == 2 %}
+            <input type="hidden" id="id_username" name="username" value="{{ step_form.initial.username }}">
+            {% include "meinberlin_contrib/includes/form_password_field.html" with field=step_form.password1 %}
+            {% include "meinberlin_contrib/includes/form_password_criteria.html" with field=step_form.password1 always_visible=True %}
+            {% include "meinberlin_contrib/includes/form_password_field.html" with field=step_form.password2 %}
+        {% else %}
+            {% include 'meinberlin_contrib/includes/form_checkbox_field.html' with field=step_form.get_notifications %}
+            {% include 'meinberlin_contrib/includes/form_checkbox_field.html' with field=step_form.get_newsletters %}
+
+            {% with field=step_form.terms_of_use %}
+            {% with field.id_for_label|add:"_helptext" as helptext_id %}
+            <div class="form-group mb-3">
+                <div class="form-check">
+                    {% with 'aria-describedby:'|add:helptext_id as describedby_attr %}
+                    {{ field|add_class:"form-check-input form-check-input__mb m-0"|add_error_attr:"aria-invalid:true"|attr:describedby_attr }}
+                    {% endwith %}
+
+                    <div class="form-check__content">
+                        <label class="a4-sr-only" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        <div class="form-hint" id="{{ helptext_id }}">
+                            {% blocktranslate with terms_of_use_url="/terms-of-use" privacy_policy="/datenschutz" %}I hereby expressly consent to the collection and processing (storage) of my data and expressly consent to the processing and publication of my ideas, comments and contributions as described in the privacy policy. I also confirm that I have read and accept the
+                            <a href="{{ terms_of_use_url }}" target="_blank">terms of use</a>
+                            and the
+                            <a href="{{ privacy_policy }}" target="_blank">privacy policy</a>.{% endblocktranslate %}
+                        </div>
+
+                        {% if field.errors %}
+                        {% if field.errors|length > 1 %}
+                        <ul class="errorlist" aria-live="assertive" aria-atomic="true">
+                            {% for error in field.errors %}
+                            <li>{{ error|escape }}</li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        {% include 'meinberlin_contrib/components/alert.html' with alert_message=field.errors.0|escape alert_type='danger' %}
+                        {% endif %}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endwith %}
+            {% endwith %}
+
+            {% if step_form.captcha %}
+                {% include 'meinberlin_contrib/includes/form_field.html' with field=step_form.captcha %}
+            {% endif %}
+        {% endif %}
+
+        <div class="signup-step__actions">
+            <button type="submit" class="button button--full-width">
+                {% if signup_step == 3 %}
+                    {% translate "Register" %}
+                {% else %}
+                    {% translate "Next" %}
+                {% endif %}
+            </button>
+        </div>
+    </form>
+
+    {% include "account/signup/_footer.html" %}
+</div>

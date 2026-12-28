@@ -1,9 +1,9 @@
 # syntax=docker/dockerfile:1
 
-# The image is built in three stages so that build-only tooling (Node/npm,
+# The image is built in three stages so that build-only tooling (Node/pnpm,
 # compilers, -dev headers, gettext) never ends up in the runtime layer:
 #
-#   assets       -> node + npm, only the compiled JS/CSS is copied over
+#   assets       -> node + pnpm, only the compiled JS/CSS is copied over
 #   python-deps  -> slim python + compilers/headers, only the venv is copied
 #   app          -> slim python + runtime libs + venv + source
 #
@@ -14,11 +14,11 @@
 # Both Python stages must use the same image: the venv is built in one stage
 # and copied into the other, and it references the interpreter and bytecode of
 # that exact Python build.
-ARG PYTHON_IMAGE=python:3.12-slim-bookworm
+ARG PYTHON_IMAGE=python:3.15-slim-bookworm
 
 # --- 1. Frontend assets ------------------------------------------------------
 
-FROM node:22-bookworm-slim AS assets
+FROM node:26-bookworm-slim AS assets
 
 WORKDIR /app
 
@@ -29,21 +29,25 @@ RUN apt-get update \
 # husky installs git hooks and would fail because the build context has no .git.
 ENV HUSKY=0
 
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN npm install --global pnpm@12.30.1 \
+    && pnpm install --frozen-lockfile
 
 COPY . .
-RUN npm run build:prod
+RUN pnpm run build:prod
 
 
 # --- 2. Python dependencies --------------------------------------------------
 
 FROM ${PYTHON_IMAGE} AS python-deps
 
-ENV PIP_DISABLE_PIP_VERSION_CHECK=1
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_NO_PROGRESS=1
 
 # Compilers and headers are only needed when a wheel has to be built from
-# source (psycopg[c] from requirements/prod.txt, any package without a wheel).
+# source (psycopg[c] from the prod extra, any package without a wheel).
 # This stage is discarded, so they never inflate the runtime image.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
@@ -55,14 +59,14 @@ RUN apt-get update \
 
 WORKDIR /app
 
-RUN python -m venv /app/.venv
-ENV PATH="/app/.venv/bin:$PATH"
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /bin/
 
-COPY requirements requirements
-# The prod requirements instead of the dev set: the image only needs to run
-# the app, not the test/lint tooling.
-RUN --mount=type=cache,target=/root/.cache/pip \
-    pip install -r requirements/prod.txt
+COPY pyproject.toml uv.lock ./
+# The prod extra instead of the dev group: the image only needs to run the
+# app, not the test/lint tooling. Build headers stay in this discarded stage.
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --frozen --no-default-groups --extra prod
+ENV PATH="/app/.venv/bin:$PATH"
 
 
 # --- 3. Runtime --------------------------------------------------------------
@@ -78,7 +82,7 @@ ENV PYTHONUNBUFFERED=1 \
 #   gdal-bin            GeoDjango, ogr2ogr (import_geodata), pulls libgdal32/
 #                       libgeos/libproj/proj-data
 #   libgeos-c1v5        explicit GEOS runtime for django.contrib.gis
-#   libmagic1           python-magic (requirements/bplan serializers)
+#   libmagic1           python-magic (bplan serializers)
 #   libpq5, libstdc++6  psycopg[c] / bundled native extensions
 #   postgresql-client   pg_isready in the entrypoint
 # The -dev variants from the old single-stage build are gone.

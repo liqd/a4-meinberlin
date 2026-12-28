@@ -111,6 +111,21 @@ class SearchProfile(UserGeneratedContentModel):
         related_name="search_profiles",
         blank=True,
     )
+    source_kiezradar = models.OneToOneField(
+        KiezRadar,
+        on_delete=models.SET_NULL,
+        related_name="notification_search_profile",
+        blank=True,
+        null=True,
+        help_text=_("The Kiez this search profile belongs to, if any."),
+    )
+    kiez_notification_created = models.BooleanField(
+        default=False,
+        help_text=_(
+            "Whether this search profile was created automatically by the "
+            "Kiez notifications toggle."
+        ),
+    )
     status = models.ManyToManyField(
         ProjectStatus,
         related_name="search_profiles",

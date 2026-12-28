@@ -3,6 +3,48 @@ from dateutil.parser import parse
 
 
 @pytest.mark.django_db
+def test_offline_event_item_sanitizes_description(
+    phase_factory, offline_event_item_factory
+):
+    """Editor HTML is allowed, but scripts and event handlers are stripped."""
+    phase = phase_factory(module__blueprint_type="OE")
+    item = offline_event_item_factory(
+        module=phase.module,
+        description=(
+            "<p>Hello <strong>world</strong></p>"
+            "<p>line one<br>line two</p>"
+            '<span style="font-size: 22px">big</span>'
+            "<script>alert('xss')</script>"
+            "<img src=x onerror=alert('xss')>"
+        ),
+    )
+
+    item.refresh_from_db()
+
+    assert "<p>Hello <strong>world</strong></p>" in item.description
+    assert "line one<br>line two" in item.description
+    assert "font-size" in item.description
+    assert "22px" in item.description
+    assert "<script" not in item.description
+    assert "onerror" not in item.description
+
+
+@pytest.mark.django_db
+def test_offline_event_item_save_accepts_positional_ignore_modified(
+    phase_factory, offline_event_item_factory
+):
+    phase = phase_factory(module__blueprint_type="OE")
+    item = offline_event_item_factory(module=phase.module)
+    item.description = "<p>ok</p><script>alert('xss')</script>"
+
+    # Previously this bound True to update_fields and raised TypeError.
+    item.save(True)
+
+    item.refresh_from_db()
+    assert "<script" not in item.description
+
+
+@pytest.mark.django_db
 def test_offline_event_item_save_updates_phase_dates(
     phase_factory, offline_event_item_factory
 ):

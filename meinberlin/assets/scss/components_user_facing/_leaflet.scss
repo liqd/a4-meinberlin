@@ -37,3 +37,151 @@
   border: 1px solid #737373;
   border-radius: 0;
 }
+
+.a4-show-my-location-control.leaflet-control {
+  clear: both;
+}
+
+.a4-show-my-location__button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #737373;
+  border-radius: 0;
+  background-color: $white;
+  color: $text-base;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 1px 5px rgb(0, 0, 0, 0.4);
+
+  // Keep a 44x44 tap area without changing the visual size. The button is
+  // 32px wide including its border, matching the 30px zoom buttons plus the
+  // 1px border of their control container.
+  &:before {
+    position: absolute;
+    inset: -6px;
+    content: "";
+  }
+
+  &:hover {
+    background-color: $gray-lightest;
+  }
+
+  &:focus-visible {
+    outline: 3px solid $primary;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: progress;
+  }
+}
+
+.a4-show-my-location__spinner {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba($primary, 0.3);
+  border-top-color: $primary;
+  border-radius: 50%;
+  animation: a4-show-my-location-spin 0.8s linear infinite;
+}
+
+.a4-show-my-location__status {
+  max-width: 15rem;
+  margin-top: 8px;
+  padding: 6px 8px;
+  border: 1px solid $gray-lighter;
+  background-color: $white;
+  color: $text-base;
+  font-size: $font-size-sm;
+  line-height: 1.3;
+  box-shadow: 0 1px 5px rgb(0, 0, 0, 0.2);
+}
+
+.a4-show-my-location__status--error {
+  border-color: $text-error;
+  border-left-width: 4px;
+}
+
+// Pin with a ring, based on the existing a+ ring pin, so the own position is
+// clearly different from the filled project pins.
+.show-my-location__marker {
+  filter: drop-shadow(0 2px 2px rgb(0, 0, 0, 0.35));
+}
+
+@keyframes a4-show-my-location-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a4-show-my-location__spinner {
+    animation-duration: 1.6s;
+  }
+}
+
+.a4-choose-point-map__search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.a4-choose-point-map__search .a4-address-search {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.a4-choose-point-map__location {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 43px;
+  min-height: 43px;
+  padding: 0 14px;
+  border: 2px solid $black;
+  border-radius: 0;
+  background-color: $white;
+  color: $black;
+  font-size: 16px;
+  line-height: 24px;
+  white-space: nowrap;
+}
+
+@media (max-width: $breakpoint-palm) {
+  .a4-choose-point-map__location {
+    width: 100%;
+  }
+}
+
+// Berlin's generic [class*="modul-"] rule adds a 50px bottom margin to the
+// map wrapper. Inside the location step it would create a large gap before
+// the location label.
+.a4-choose-point-map .modul-geomap {
+  margin-bottom: 0;
+}
+
+// Only size the wrapper. The inner combobox has its own borderless styles and
+// would otherwise overflow the 43px field and paint over its black border.
+.a4-choose-point-map .a4-address-search .a4-combo-box__input-wrapper {
+  height: 43px;
+  min-height: 43px;
+}
+
+// adhocracy4 adds a browser focus ring around the address field. In the wizard
+// it collides with the 2px black design border and reads as a second, thinner
+// border. Replace it with a thicker inner frame, which keeps a visible focus
+// indicator without an offset double border.
+.step-wizard__step--location .a4-combo-box__input-wrapper:has(input:focus) {
+  outline: none;
+  box-shadow: inset 0 0 0 2px $black;
+}

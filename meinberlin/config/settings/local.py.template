@@ -21,3 +21,25 @@ A4_CAPTCHA_TIMEOUT = 5
 LANGUAGE_CODE = "de-DE"
 DEBUG_TOOLBAR_ENABLED = False
 RESULTS_PUBLISH_REMINDER_DELAY_HOURS = 0
+
+# maplibre-gl v6 loads its map worker as a module worker from 'self'. The admin
+# pillar allows this for dev/stage/prod. Keep the local dev policy in sync so a
+# locally enforced CSP does not break the maps.
+CONTENT_SECURITY_POLICY_REPORT_ONLY = {
+    "DIRECTIVES": {
+        "default-src": [
+            "'self'",
+            "'unsafe-inline'",
+            "'unsafe-eval'",
+            "data:",
+            "blob:",
+            "*",
+        ],
+        "script-src": [
+            "'self'",
+            "'unsafe-inline'",
+            "'unsafe-eval'",
+        ],
+        "worker-src": ["'self'", "blob:"],
+    },
+}

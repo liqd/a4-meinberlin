@@ -8,15 +8,11 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Use your self-built image as container for the entire job
     container: ghcr.io/${{ github.repository }}/ci-base:latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
+      - uses: actions/checkout@v7
       - name: Start PostgreSQL and Redis
         run: |
           sudo service postgresql start
@@ -24,46 +20,46 @@ jobs:
 
       - name: Set up Python ${{ matrix.python-version }}
         id: setup-python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: "3.15"
 
-      - name: Cache node packages
-        uses: actions/cache@v4
-        env:
-          cache-name: cache-node-packages
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
-          path: ~/.npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package.json') }}
+          node-version: "26"
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12.30.1
+
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/share/pnpm/store
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
           restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
-      - name: Cache node Modules
+            ${{ runner.os }}-pnpm-store-
+      - name: Cache node_modules
         id: cache-node-modules
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: node_modules
-          key: ${{ runner.os }}-node_modules-${{ hashFiles('**/package-lock.json') }}
+          key: ${{ runner.os }}-node_modules-${{ hashFiles('**/pnpm-lock.yaml') }}
 
-      - name: Cache uv packages
-        uses: actions/cache@v4
-        env:
-          cache-name: cache-uv-packages
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
-          path: ~/.cache/uv
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/requirements/dev.txt') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-
+          version: '0.14.0'
+          enable-cache: true
+          cache-dependency-glob: uv.lock
 
       - name: Cache testmon data
         id: cache-testmon
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .testmondata
-          key: ${{ runner.os }}-testmon-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('**/requirements/dev.txt', 'meinberlin/config/settings/travis.py', 'meinberlin/config/settings/test.py', 'pytest.ini') }}
+          key: ${{ runner.os }}-testmon-${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('uv.lock', 'meinberlin/config/settings/travis.py', 'meinberlin/config/settings/test.py', 'pytest.ini') }}
           restore-keys: |
             ${{ runner.os }}-testmon-${{ steps.setup-python.outputs.python-version }}-
 
@@ -74,47 +70,46 @@ jobs:
           echo "testmon cache hit: ${{ steps.cache-testmon.outputs.cache-hit }}"
           ls -la .testmondata || true
           ./scripts/a4-check.sh
+          scripts/check-ci-playwright-sync.sh
+          uv lock --check
 
       - name: Install Python Dependencies
         run: |
-          uv pip install -r requirements/dev.txt --system
-          uv pip install coveralls --system
+          uv sync --frozen
 
-      - name: Clear npm cache
-        run: npm cache clean --force
-      - name: Install NPM Dependencies
+      - name: Install Dependencies
         run: |
           if [ "${{ steps.cache-node-modules.outputs.cache-hit }}" != "true" ]; then
-            echo "node_modules cache miss - running npm ci"
-            npm ci --prefer-offline --no-audit --no-fund
+            echo "node_modules cache miss - running pnpm install"
+            pnpm install --frozen-lockfile
           else
-            echo "node_modules cache hit - skipping npm ci"
+            echo "node_modules cache hit - skipping pnpm install"
           fi
 
-      - name: Build NPM
+      - name: Build
         run: |
-          npm run build
+          pnpm run build
 
       - name: Run Tests
         env:
           PGPASSWORD: postgres
           PGHOSTADDR: 127.0.0.1
         run: |
-          python manage.py collectstatic > /dev/null
+          uv run python manage.py collectstatic > /dev/null
           mkdir -p media
-          isort --diff -c meinberlin tests
-          python manage.py makemigrations --dry-run --check --noinput
-          python manage.py clear_cache
-          flake8 meinberlin tests --exclude migrations,settings
+          uv run isort --diff -c meinberlin tests
+          uv run python manage.py makemigrations --dry-run --check --noinput
+          uv run python manage.py clear_cache
+          uv run flake8 meinberlin tests --exclude migrations,settings
 
           if [ "${{ github.event_name }}" = "push" ]; then
             # Run all tests and update testmon cache for future PRs
             # Delete .testmondata to force running all tests, but still update cache
             rm -f .testmondata
-            py.test --ds=meinberlin.config.settings.travis --testmon --cov -n auto
+            uv run py.test --ds=meinberlin.config.settings.travis --testmon --cov -n auto
           elif [ "${{ github.event_name }}" = "pull_request" ]; then
             # Use testmon to run only changed tests
-            py.test --ds=meinberlin.config.settings.travis --testmon --cov -n auto
+            uv run py.test --ds=meinberlin.config.settings.travis --testmon --cov -n auto
           fi
 
       - name: Coveralls
@@ -126,12 +121,18 @@ jobs:
           git config --global --add safe.directory /__w/a4-meinberlin/a4-meinberlin
           git config --global user.name "GitHub Actions"
           git config --global user.email "actions@github.com"
-          coveralls
+          uv run coveralls
 
       - name: Run Frontend Tests
         run: |
-          npm test
-          npm run lint
+          pnpm test
+          pnpm run lint
+
+      - name: Build production assets
+        run: |
+          rm -rf meinberlin/static
+          pnpm run build:prod
+          pnpm run check:prod-assets
 
       - name: Deploy dev
         if: github.ref == 'refs/heads/dev'
@@ -148,3 +149,67 @@ jobs:
           TRAVIS_SSH_SECRET: ${{ secrets.DEPLOY }}
         run: |
           ./scripts/deploy.sh
+
+  e2e:
+    runs-on: ubuntu-26.04
+    # The official Playwright Python image bakes in Chromium and its OS deps;
+    # the playwright pin in pyproject.toml must match this tag (see
+    # scripts/check-ci-playwright-sync.sh).
+    container:
+      image: mcr.microsoft.com/playwright/python:v1.62.0-noble
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install System Dependencies
+        run: |
+          apt-get update && apt-get install -y gdal-bin libsqlite3-mod-spatialite libmagic1
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: '0.14.0'
+          enable-cache: true
+          cache-dependency-glob: uv.lock
+      # Do not use actions/setup-python here: its Python 3.15 build links
+      # against OpenSSL 3.3, which is not available in this Noble image.
+      # uv's standalone Python build is self-contained and works here.
+      - name: Install Python
+        run: uv python install 3.15
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 12.30.1
+      - name: Cache pnpm store
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/share/pnpm/store
+          key: ${{ runner.os }}-pnpm-store-${{ hashFiles('**/pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-pnpm-store-
+      - name: Install Python Dependencies
+        run: |
+          uv sync --frozen --python 3.15
+      - name: Install Frontend Dependencies
+        run: |
+          pnpm install --frozen-lockfile
+      - name: Build production assets
+        run: |
+          rm -rf meinberlin/static
+          pnpm run build:prod
+          pnpm run check:prod-assets
+      - name: Run End-to-End Smoke Tests
+        env:
+          DJANGO_ALLOW_ASYNC_UNSAFE: "1"
+        run: |
+          uv run python manage.py collectstatic --noinput > /dev/null
+          uv run py.test -m e2e -n auto --ds=meinberlin.config.settings.e2e \
+            --tracing retain-on-failure --screenshot only-on-failure
+      - name: Upload Playwright Artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-test-results
+          path: test-results/
+          if-no-files-found: ignore

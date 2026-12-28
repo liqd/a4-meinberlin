@@ -1,4 +1,3 @@
-/* eslint-disable no-restricted-syntax */
 import React, { useState, useRef, useEffect } from 'react'
 import { Typeahead } from 'react-bootstrap-typeahead'
 import django from 'django'

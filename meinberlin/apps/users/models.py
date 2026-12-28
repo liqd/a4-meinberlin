@@ -58,6 +58,15 @@ class User(auth_models.AbstractBaseUser, auth_models.PermissionsMixin):
         blank=True,
     )
 
+    last_save_search_banner_shown_at = models.DateTimeField(
+        blank=True,
+        null=True,
+        help_text=_(
+            "Last time the save-search banner was shown to this user. "
+            "Used to limit the banner to once every 30 days."
+        ),
+    )
+
     objects = auth_models.UserManager()
 
     USERNAME_FIELD = "email"

@@ -1,4 +1,6 @@
+import re
 from email.mime.image import MIMEImage
+from email.utils import formataddr
 
 from allauth.account.models import EmailAddress
 from django.apps import apps
@@ -25,7 +27,25 @@ class NewsletterEmail(ReportToAdminEmailMixin, Email):
         return super().dispatch(object, *args, **kwargs)
 
     def get_reply_to(self):
-        return [self.object.sender]
+        if not self.object.sender:
+            return []
+        sender_name = re.sub(r"[\r\n]+", " ", self.object.sender_name or "")
+        local_part, _, domain = self.object.sender.rpartition("@")
+        if local_part and domain:
+            # `formataddr` cannot encode internationalised domains, so convert
+            # only the domain part to ASCII punycode (e.g. bücher.de).
+            domain = domain.encode("idna").decode("ascii")
+            address = f"{local_part}@{domain}"
+        else:
+            address = self.object.sender
+        return [formataddr((sender_name.strip(), address))]
+
+    def render_for_receiver(self, newsletter, receiver):
+        """Render the email for a single receiver without sending it."""
+        self.object = newsletter
+        context = self.get_context()
+        context["receiver"] = receiver
+        return self.render(self.template_name, context)
 
     def get_receivers(self):
         verified_emails = EmailAddress.objects.filter(verified=True).values("email")
@@ -48,6 +68,28 @@ class NewsletterEmail(ReportToAdminEmailMixin, Email):
             attachments += [logo]
 
         return attachments
+
+
+class NewsletterPreviewEmail(NewsletterEmail):
+    """Send a newsletter to a single receiver as a test."""
+
+    subject_prefix = "[TEST]"
+    # Report failures back to the initiator instead of silently aggregating them.
+    enable_reporting = False
+
+    def __init__(self, receiver):
+        self.receiver = receiver
+
+    def get_receivers(self):
+        return [self.receiver]
+
+    def render(self, template_name, context):
+        subject, text, html = super().render(template_name, context)
+        if not subject.strip().startswith(self.subject_prefix):
+            subject = " ".join(
+                part for part in (self.subject_prefix, subject.strip()) if part
+            )
+        return subject, text, html
 
 
 class NewsletterEmailAll(NewsletterEmail):

@@ -8,8 +8,8 @@ based on [adhocracy 4](https://github.com/liqd/adhocracy4).
 
 ## Requirements
 
-- Node.js (+ npm)
-- Python 3.x (+ venv + pip)
+- Node.js (+ pnpm, installed via Corepack)
+- Python 3.12 and [uv](https://docs.astral.sh/uv/getting-started/installation/)
 - libmagic
 - libjpeg
 - libpq (only if PostgreSQL is used)
@@ -47,15 +47,35 @@ For GeoDjango to be able to find the SpatiaLite library, add the following to yo
 SPATIALITE_LIBRARY_PATH = "/usr/local/lib/mod_spatialite.dylib"
 ```
 
-#### Pyenv
+#### Python version
 
-If you are using pyenv, you need to create your venv with the following command:
+`pyproject.toml` requires Python 3.12 and `uv sync` uses the interpreter it finds. With pyenv:
 
 ```
-PYTHON_CONFIGURE_OPTS="--enable-loadable-sqlite-extensions" pyenv install 3.12.9 (with your version)
+PYTHON_CONFIGURE_OPTS="--enable-loadable-sqlite-extensions" pyenv install 3.12
+# use it for this project's uv commands in this shell; do not export it globally,
+# otherwise it may pick another 3.12 without loadable SQLite extensions
+export UV_PYTHON="$(pyenv prefix 3.12)/bin/python3"
 ```
 
 ### Steps to Install and Run Development Server
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) first
+(`curl -LsSf https://astral.sh/uv/0.14.0/install.sh | sh`; 0.14.x satisfies the
+`required-version` in `pyproject.toml`). Dependencies live in `pyproject.toml`
+and are locked in `uv.lock`. `make install` installs into `.venv`. Unset any
+inherited override first — `deactivate` if another environment is active and
+`unset UV_PROJECT_ENVIRONMENT`.
+
+Enable Corepack so `pnpm` matches the version pinned in `package.json` (on
+Node.js 25+, where Corepack is no longer bundled, run `npm install -g corepack`
+first):
+
+```
+corepack enable
+```
+
+Then:
 
 ```
 git clone https://github.com/liqd/a4-meinberlin.git
@@ -64,6 +84,101 @@ make install
 make fixtures
 make watch
 ```
+
+If you still have a `venv/` directory from the previous pip setup, remove it (`rm -rf venv`);
+the environment now lives in `.venv`.
+
+### Run Several Dev Servers in Parallel
+
+Browsers do not scope cookies by port, so two servers on `localhost` would
+overwrite each other's `sessionid` cookie and log you out of one of them when
+you log into the other. The dev settings derive the session cookie name from
+the port the server is started on (`sessionid_8003`, `sessionid_8004`, ...), so
+use a different port per server:
+
+```
+make watch 8004
+make run 127.0.0.1:8004
+```
+
+Changing the port changes the cookie name, so you have to log in again once.
+
+### Run browser smoke tests
+
+Browser smoke tests use [pytest-playwright](https://pytest-playwright.readthedocs.io/) against the Django live server. Install Chromium once, build the production frontend, then run the smoke suite:
+
+```
+make e2e-install
+pnpm run build:prod
+make e2e
+```
+
+To run a single smoke test file, use pytest directly (it requires `DJANGO_ALLOW_ASYNC_UNSAFE`):
+
+```
+DJANGO_ALLOW_ASYNC_UNSAFE=1 .venv/bin/py.test -m e2e --ds=meinberlin.config.settings.e2e tests/e2e/test_frontend_smoke.py
+```
+
+The e2e job in CI runs the same tests against `pnpm run build:prod` and an enforced production-shaped CSP policy. CI also verifies that the pinned Playwright package matches the Playwright Docker image tag via `scripts/check-ci-playwright-sync.sh`.
+
+To reproduce the CI e2e container locally (requires Docker), run:
+
+```
+make e2e-docker
+```
+
+### Run the CI checks locally
+
+`make pytest` uses the local SpatiaLite/development settings, which differ from
+CI (PostgreSQL, Redis, `meinberlin.config.settings.travis`). To run the Django
+test suite the way CI does against your local PostgreSQL and Redis:
+
+```
+make postgres-start
+redis-server --daemonize yes # or: brew services start redis
+make pytest-ci
+```
+
+`make pytest-ci` defaults to `PGHOST=127.0.0.1`, `PGPORT=5555`,
+`PGUSER=django`, `PGDATABASE=django` and `CACHE_URL=redis://127.0.0.1:6379`
+(matching `make postgres-create`). Override them via the `PG*` and `CACHE_URL`
+environment variables if your local setup differs.
+
+To run the complete CI pipeline locally (checks, frozen installs, build,
+collectstatic, linters, PostgreSQL tests, frontend tests, production assets and
+the e2e tests in the Playwright image):
+
+```
+make ci
+```
+
+`make ci` requires local PostgreSQL and Redis as above and a running Docker
+daemon for `make e2e-docker`.
+
+### Start virtual environment
+
+```
+source .venv/bin/activate
+```
+
+To add a dependency use `uv add <package>`; it updates `pyproject.toml` and `uv.lock`.
+adhocracy4 follows the commit locked in `uv.lock` and `pnpm-lock.yaml`;
+`make bump-a4` runs `uv lock --upgrade-package adhocracy4`, `pnpm update adhocracy4`,
+then `scripts/a4-check.sh` to verify both lockfiles agree.
+Inside the environment you can also use `uv run python manage.py ...` without activating it.
+
+### Production installation
+
+Build the production environment with only the `prod` extra and no dev group:
+
+```
+uv sync --frozen --no-default-groups --extra prod
+source .venv/bin/activate
+```
+
+Then run `pnpm install`, `pnpm run build:prod`, `python manage.py compilemessages`,
+`python manage.py collectstatic`. The provided `make release` target runs
+`uv sync --locked --no-default-groups --extra prod` for you.
 
 ### (Optional) PostgreSQL Database for Testing
 
@@ -81,16 +196,10 @@ make postgres-start
 make watch
 ```
 
-To remove the Python virtual environment and npm modules:
+To remove the Python virtual environment and node modules:
 
 ```
 make clean
-```
-
-If your virtual environment is located outside the project, uninstall Python packages manually:
-
-```
-pip uninstall -r requirements/dev.txt
 ```
 
 ### (Optional) celery for task queues
@@ -167,6 +276,6 @@ For style-guide alignment with the **Vertical Participation** design system ([de
 
 - Download `berlin_marketing.css` from berlin.de; update paths in `berlin_marketing.scss` as noted in the file header.
 - When the participation style guide changes, diff `berlin_participation.css` against marketing and port only what meinBerlin still needs into the override files above.
-- Run `npm run build` and regression-test key pages.
+- Run `pnpm run build` and regression-test key pages.
 
 Font Awesome and `berlin_marketing.js` are still loaded from berlin.de separately (`base.html`). Until upstream versions are pinned, update vendor CSS only before releases — breaking changes are not always announced.

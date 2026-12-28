@@ -1,0 +1,23 @@
+{% load i18n %}
+<div class="signup-step signup-success" data-step="3">
+    <div class="step-wizard__progress" aria-hidden="true">
+        <span class="step-wizard__segment"></span>
+        <span class="step-wizard__segment"></span>
+        <span class="step-wizard__segment is-active"></span>
+    </div>
+
+    <h1>{% translate "Register" %}</h1>
+
+    <div class="signup-success__message" role="status">
+        <h2>{% translate "Almost there!" %}</h2>
+        <p>
+            {% if email %}
+                {% blocktranslate with email=email %}We have sent an e-mail to <a href="mailto:{{ email }}">{{ email }}</a>. Please click the link in the e-mail to complete your registration.{% endblocktranslate %}
+            {% else %}
+                {% translate "We have sent you an e-mail. Please click the link in the e-mail to complete your registration." %}
+            {% endif %}
+        </p>
+    </div>
+
+    {% include "account/signup/_footer.html" %}
+</div>

@@ -21,6 +21,7 @@ from wagtail.contrib.sitemaps.sitemap_generator import Sitemap as WagtailSitemap
 
 from adhocracy4.api import routers as a4routers
 from adhocracy4.comments_async.api import CommentViewSet
+from adhocracy4.moderation import urls as moderation_urls
 from adhocracy4.polls.api import PollViewSet
 from adhocracy4.ratings.api import RatingViewSet
 from adhocracy4.reports.api import ReportViewSet
@@ -35,6 +36,7 @@ from meinberlin.apps.extprojects.api import ExternalProjectListViewSet
 from meinberlin.apps.ideas.api import IdeaViewSet
 from meinberlin.apps.kiezkasse.api import KiezkasseViewSet
 from meinberlin.apps.kiezradar.api import KiezRadarViewSet
+from meinberlin.apps.kiezradar.api import SaveSearchBannerMarkView
 from meinberlin.apps.kiezradar.api import SearchProfileViewSet
 from meinberlin.apps.likes.api import LikesViewSet
 from meinberlin.apps.likes.routers import LikesDefaultRouter
@@ -52,6 +54,7 @@ from meinberlin.apps.projects.api import ProjectListViewSet
 from meinberlin.apps.projects.views import FollowSuggestionClaimView
 from meinberlin.apps.topicprio.api import TopicViewSet
 from meinberlin.apps.users.decorators import user_is_project_admin
+from meinberlin.apps.users.views import CustomEmailVerificationSentView
 from meinberlin.apps.users.views import CustomLoginView
 from meinberlin.apps.users.views import CustomSignupView
 from meinberlin.apps.users.views import GuestCreateView
@@ -124,6 +127,7 @@ sitemaps = {
 urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("dashboard/", include("meinberlin.apps.dashboard.urls")),
+    path("moderation/", include(moderation_urls)),
     path("account/", include("meinberlin.apps.account.urls")),
     path("account/", include("meinberlin.apps.kiezradar.urls")),
     path("embed/", include("meinberlin.apps.embed.urls")),
@@ -137,6 +141,11 @@ urlpatterns = [
     path("admin/", include("wagtail.admin.urls")),
     path("accounts/login/", CustomLoginView.as_view(), name="account_login"),
     path("accounts/signup/", CustomSignupView.as_view(), name="account_signup"),
+    path(
+        "accounts/confirm-email/",
+        CustomEmailVerificationSentView.as_view(),
+        name="account_email_verification_sent",
+    ),
     path(
         "accounts/guests/login/",
         GuestCreateView.as_view(),
@@ -163,6 +172,13 @@ urlpatterns = [
     path("accounts/", include("allauth.urls")),
     path("documents/", include("wagtail.documents.urls")),
     path("projekte/", include("meinberlin.apps.projects.urls")),
+    path(
+        "veranstaltungen/",
+        include(
+            ("meinberlin.apps.offlineevents.urls", "meinberlin_offlineevents"),
+            "meinberlin_offlineevents",
+        ),
+    ),
     path(
         "api/geodata/",
         include(
@@ -232,6 +248,11 @@ urlpatterns = [
     path(
         "",
         include(("meinberlin.apps.plans.urls", "meinberlin_plans"), "meinberlin_plans"),
+    ),
+    path(
+        "api/save-search-banner/mark-shown/",
+        SaveSearchBannerMarkView.as_view(),
+        name="save-search-banner-mark-shown",
     ),
     path("api/", include(ct_router.urls)),
     path("api/", include(likes_router.urls)),

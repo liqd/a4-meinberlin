@@ -7,17 +7,22 @@ msgid ""
 msgstr ""
 "Project-Id-Version: a4-meinberlin\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 14:15+0100\n"
-"PO-Revision-Date: 2026-11-12 13:45+0000\n"
+"POT-Creation-Date: 2026-12-28 12:27+0100\n"
+"PO-Revision-Date: 2026-12-28 12:55+0000\n"
 "Last-Translator: Tietje Khieu <t.khieu@liqd.net>\n"
-"Language-Team: German <https://weblate.liqd.net/projects/meinberlin/main-"
-"design-dev/de/>\n"
+"Language-Team: German <https://weblate.liqd.net/projects/meinberlin/"
+"main-design-dev/de/>\n"
 "Language: de_DE\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 5.4.2\n"
+
+#: adhocracy4/captcha/templates/a4captcha/cap_captcha_widget.html:13
+#: adhocracy4/captcha/templates/a4captcha/cap_captcha_widget.html:13
+msgid "Please enable JavaScript to complete the captcha."
+msgstr "Bitte aktivieren Sie JavaScript, um das Captcha zu vervollständigen."
 
 #: adhocracy4/categories/templates/a4categories/includes/module_categories_form.html:3
 #: adhocracy4/categories/templates/a4categories/includes/module_categories_form.html:3
@@ -38,7 +43,7 @@ msgstr "Kategorie hinzufügen"
 #: adhocracy4/dashboard/templates/a4dashboard/base_dashboard.html:4
 #: adhocracy4/dashboard/templates/a4dashboard/base_dashboard.html:4
 #: meinberlin/templates/a4dashboard/base_dashboard.html:62
-#: meinberlin/templates/navigation_primary.html:84
+#: meinberlin/templates/navigation_primary.html:97
 msgid "Dashboard"
 msgstr "Dashboard"
 
@@ -58,8 +63,14 @@ msgstr "Benötigte Felder zur Veröffentlichung"
 
 #: adhocracy4/dashboard/templates/a4dashboard/base_form_module.html:18
 #: adhocracy4/dashboard/templates/a4dashboard/base_form_project.html:18
+#: adhocracy4/moderation/templates/a4moderation/includes/feedback_form.html:14
+#: adhocracy4/moderation/templates/a4moderation/includes/feedback_form_dialog.html:18
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_edit.html:28
 #: adhocracy4/dashboard/templates/a4dashboard/base_form_module.html:18
 #: adhocracy4/dashboard/templates/a4dashboard/base_form_project.html:18
+#: adhocracy4/moderation/templates/a4moderation/includes/feedback_form.html:14
+#: adhocracy4/moderation/templates/a4moderation/includes/feedback_form_dialog.html:18
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_edit.html:28
 #: meinberlin/apps/activities/templates/meinberlin_activities/activities_dashboard.html:17
 #: meinberlin/apps/bplan/templates/meinberlin_bplan/bplan_create_dashboard.html:45
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/components/moderator_form.html:26
@@ -78,6 +89,9 @@ msgstr "Benötigte Felder zur Veröffentlichung"
 #: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:297
 #: meinberlin/templates/a4dashboard/project_create_form.html:46
 #: meinberlin/templates/a4labels/includes/module_labels_form.html:44
+#: meinberlin/templates/a4moderation/includes/feedback_form.html:9
+#: meinberlin/templates/a4moderation/includes/feedback_form_dialog.html:15
+#: meinberlin/templates/a4moderation/includes/moderation_item_edit.html:43
 msgid "Save"
 msgstr "Speichern"
 
@@ -102,7 +116,26 @@ msgstr "Phase"
 msgid "Select"
 msgstr "Auswählen"
 
-#: adhocracy4/dashboard/templates/a4dashboard/includes/form_field.html:6
+#: adhocracy4/dashboard/templates/a4dashboard/includes/form_field.html:5
+#: adhocracy4/forms/templates/a4forms/includes/form_field.html:5
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:21
+#: adhocracy4/dashboard/templates/a4dashboard/includes/form_field.html:5
+#: adhocracy4/forms/templates/a4forms/includes/form_field.html:5
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:21
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_field.html:12
+#: meinberlin/apps/plans/templates/meinberlin_plans/project_plans_form.html:8
+#: meinberlin/apps/votes/templates/meinberlin_votes/token_generation_dashboard.html:26
+#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:121
+#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:147
+#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:157
+#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:227
+#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:250
+#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:260
+#: meinberlin/templates/a4forms/includes/form_field.html:5
+msgid "This field is required"
+msgstr "Dieses Feld muss ausgefüllt werden"
+
+#: adhocracy4/dashboard/templates/a4dashboard/includes/form_field.html:10
 #: adhocracy4/dashboard/templates/a4dashboard/includes/form_field.html:10
 #: meinberlin/templates/a4dashboard/includes/form_field.html:6
 msgid "Missing field for publication"
@@ -112,11 +145,13 @@ msgstr "Benötigtes Feld zur Veröffentlichung"
 #: adhocracy4/dashboard/templates/a4dashboard/project_list.html:39
 #: adhocracy4/dashboard/templates/a4dashboard/includes/preview.html:7
 #: adhocracy4/dashboard/templates/a4dashboard/project_list.html:39
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/newsletter_dashboard_form.html:46
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/restricted_newsletter_dashboard_form.html:44
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_create_dashboard.html:56
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_dashboard_list.html:57
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_update_form.html:68
-#: meinberlin/templates/a4dashboard/includes/preview.html:9
-#: meinberlin/templates/a4dashboard/includes/preview.html:24
+#: meinberlin/templates/a4dashboard/includes/preview.html:10
+#: meinberlin/templates/a4dashboard/includes/preview.html:26
 #: meinberlin/templates/a4dashboard/includes/project_list_item.html:48
 #: meinberlin/templates/meinberlin_projects/partials/project_preview_iframe.html:10
 #: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:7
@@ -131,9 +166,7 @@ msgstr "Vorschau"
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_dashboard_list.html:59
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_update_form.html:70
 #: meinberlin/apps/topicprio/templates/meinberlin_topicprio/includes/topic_dashboard_list_item.html:14
-#: meinberlin/templates/a4dashboard/includes/preview.html:11
-#: meinberlin/templates/a4dashboard/includes/preview.html:26
-#: meinberlin/templates/a4dashboard/includes/project_list_item.html:50
+#: meinberlin/templates/a4dashboard/includes/preview.html:28
 #: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:9
 msgid "View"
 msgstr "Ansicht"
@@ -195,7 +228,13 @@ msgid "Create draft"
 msgstr "Projektentwurf anlegen"
 
 #: adhocracy4/dashboard/templates/a4dashboard/project_create_form.html:27
+#: adhocracy4/moderation/templates/a4moderation/includes/feedback_form.html:10
+#: adhocracy4/moderation/templates/a4moderation/includes/feedback_form_dialog.html:14
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_edit.html:33
 #: adhocracy4/dashboard/templates/a4dashboard/project_create_form.html:27
+#: adhocracy4/moderation/templates/a4moderation/includes/feedback_form.html:10
+#: adhocracy4/moderation/templates/a4moderation/includes/feedback_form_dialog.html:14
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_edit.html:33
 #: meinberlin/apps/bplan/templates/meinberlin_bplan/bplan_create_dashboard.html:47
 #: meinberlin/apps/budgeting/templates/meinberlin_budgeting/proposal_confirm_delete.html:16
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/components/moderator_form.html:23
@@ -203,12 +242,14 @@ msgstr "Projektentwurf anlegen"
 #: meinberlin/apps/embed/templates/meinberlin_embed/embed.html:49
 #: meinberlin/apps/extprojects/templates/meinberlin_extprojects/external_project_create_dashboard.html:48
 #: meinberlin/apps/ideas/templates/meinberlin_ideas/idea_confirm_delete.html:18
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html:62
 #: meinberlin/apps/kiezkasse/templates/meinberlin_kiezkasse/proposal_confirm_delete.html:14
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html:72
 #: meinberlin/apps/mapideas/templates/meinberlin_mapideas/mapidea_confirm_delete.html:16
 #: meinberlin/apps/maptopicprio/templates/meinberlin_maptopicprio/includes/maptopic_form.html:21
 #: meinberlin/apps/maptopicprio/templates/meinberlin_maptopicprio/maptopic_confirm_delete.html:15
-#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/newsletter_dashboard_form.html:32
-#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/restricted_newsletter_dashboard_form.html:32
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/newsletter_dashboard_form.html:63
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/restricted_newsletter_dashboard_form.html:61
 #: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/includes/offlineevent_form.html:13
 #: meinberlin/apps/plans/templates/meinberlin_plans/includes/plan_form.html:69
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_confirm_delete.html:14
@@ -223,6 +264,9 @@ msgstr "Projektentwurf anlegen"
 #: meinberlin/templates/a4dashboard/includes/nav_modules_item.html:88
 #: meinberlin/templates/a4dashboard/includes/progress.html:56
 #: meinberlin/templates/a4dashboard/project_create_form.html:48
+#: meinberlin/templates/a4moderation/includes/feedback_form.html:8
+#: meinberlin/templates/a4moderation/includes/feedback_form_dialog.html:14
+#: meinberlin/templates/a4moderation/includes/moderation_item_edit.html:49
 #: meinberlin/templates/meinberlin_projects/partials/project_delete_modal_htmx.html:14
 msgid "Cancel"
 msgstr "Abbrechen"
@@ -234,7 +278,7 @@ msgstr "Abbrechen"
 #: meinberlin/apps/plans/exports.py:66
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_list.html:4
 #: meinberlin/templates/a4dashboard/base_dashboard.html:65
-#: meinberlin/templates/a4dashboard/base_project_list.html:10
+#: meinberlin/templates/a4dashboard/base_project_list.html:9
 #: meinberlin/templates/a4dashboard/project_list.html:4
 msgid "Projects"
 msgstr "Projekte"
@@ -259,7 +303,9 @@ msgid "private"
 msgstr "privat"
 
 #: adhocracy4/dashboard/templates/a4dashboard/project_list.html:48
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:71
 #: adhocracy4/dashboard/templates/a4dashboard/project_list.html:48
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:71
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/components/moderator_feedback.html:42
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/components/moderator_notes.html:65
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/item_detail_dropdown.html:12
@@ -269,13 +315,14 @@ msgstr "privat"
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_actions.html:10
 #: meinberlin/apps/topicprio/templates/meinberlin_topicprio/includes/topic_dashboard_list_item.html:19
 #: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:71
-#: meinberlin/templates/a4dashboard/includes/project_list_item.html:56
+#: meinberlin/templates/a4dashboard/includes/project_list_item.html:57
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:98
 msgid "Edit"
 msgstr "Bearbeiten"
 
 #: adhocracy4/dashboard/templates/a4dashboard/project_list.html:57
 #: adhocracy4/dashboard/templates/a4dashboard/project_list.html:57
-#: meinberlin/templates/a4dashboard/includes/project_list_item.html:80
+#: meinberlin/templates/a4dashboard/includes/project_list_item.html:81
 msgid "Duplicate"
 msgstr "Duplizieren"
 
@@ -334,31 +381,16 @@ msgstr "hier können Sie alle Kommentare exportieren"
 #: meinberlin/apps/cms/templates/meinberlin_cms/includes/hero_search.html:16
 #: meinberlin/apps/cms/templates/meinberlin_cms/includes/hero_search.html:17
 #: meinberlin/apps/cms/viewsets.py:19 meinberlin/apps/extprojects/views.py:20
-#: meinberlin/apps/ideas/views.py:37 meinberlin/apps/plans/views.py:47
+#: meinberlin/apps/ideas/views.py:37 meinberlin/apps/plans/views.py:49
 #: meinberlin/apps/projects/views.py:55 meinberlin/apps/topicprio/views.py:21
 #: meinberlin/templates/a4filters/widgets/free_text_filter.html:9
 #: meinberlin/templates/a4filters/widgets/free_text_filter.html:16
 #: meinberlin/templates/a4filters/widgets/free_text_filter.html:31
 #: meinberlin/templates/a4maps/map_choose_point_widget.html:6
 #: meinberlin/templates/a4maps/map_choose_point_widget.html:7
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:25
 msgid "Search"
 msgstr "Suche"
-
-#: adhocracy4/forms/templates/a4forms/includes/form_field.html:5
-#: adhocracy4/dashboard/templates/a4dashboard/includes/form_field.html:5
-#: adhocracy4/forms/templates/a4forms/includes/form_field.html:5
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_field.html:12
-#: meinberlin/apps/plans/templates/meinberlin_plans/project_plans_form.html:8
-#: meinberlin/apps/votes/templates/meinberlin_votes/token_generation_dashboard.html:26
-#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:121
-#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:147
-#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:157
-#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:227
-#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:250
-#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:260
-#: meinberlin/templates/a4forms/includes/form_field.html:5
-msgid "This field is required"
-msgstr "Dieses Feld muss ausgefüllt werden"
 
 #: adhocracy4/forms/templates/a4forms/includes/inline_form.html:14
 #: adhocracy4/forms/templates/a4forms/includes/inline_form.html:15
@@ -380,9 +412,10 @@ msgstr "Bild entfernen"
 
 #: adhocracy4/images/templates/a4images/image_upload_widget.html:12
 #: adhocracy4/images/templates/a4images/image_upload_widget.html:12
-#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:33
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/compact_image_upload_field.html:21
 #: meinberlin/templates/a4images/image_upload_widget.html:30
 #: meinberlin/templates/a4images/image_upload_widget.html:31
+#: meinberlin/templates/a4images/uppy_image_upload_field.html:24
 msgid "Upload a picture"
 msgstr "Bild hochladen"
 
@@ -398,6 +431,32 @@ msgstr ""
 "            Ihr Bild wird hochgeladen sobald Sie Ihre Änderungen am Ende der "
 "Seite speichern.\n"
 "            "
+
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:31
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:31
+msgid "Drop files here or"
+msgstr "Dateien hier ablegen oder"
+
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:31
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:31
+msgid "browse files"
+msgstr "Dateien auswählen"
+
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:32
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:41
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:32
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:41
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/compact_image_upload_field.html:26
+#: meinberlin/templates/a4images/uppy_image_upload_field.html:29
+msgid ""
+"Images are resized and compressed automatically before you save the form."
+msgstr ""
+"Bilder werden automatisch verkleinert und komprimiert, bevor Sie speichern."
+
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:33
+#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:33
+msgid "Change image"
+msgstr "Bild ändern"
 
 #: adhocracy4/labels/templates/a4labels/includes/module_labels_form.html:3
 #: adhocracy4/labels/templates/a4labels/includes/module_labels_form.html:3
@@ -415,6 +474,366 @@ msgstr ""
 msgid "Add label"
 msgstr "Merkmal hinzufügen"
 
+#: adhocracy4/moderation/templates/a4moderation/feedback_form.html:4
+#: adhocracy4/moderation/templates/a4moderation/includes/feedback_form.html:3
+#: adhocracy4/moderation/templates/a4moderation/includes/feedback_form_dialog.html:3
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:48
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:77
+#: adhocracy4/moderation/templates/a4moderation/feedback_form.html:4
+#: adhocracy4/moderation/templates/a4moderation/includes/feedback_form.html:3
+#: adhocracy4/moderation/templates/a4moderation/includes/feedback_form_dialog.html:3
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:48
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:77
+#: meinberlin/templates/a4moderation/feedback_form.html:4
+#: meinberlin/templates/a4moderation/feedback_form.html:7
+#: meinberlin/templates/a4moderation/includes/feedback_form.html:3
+#: meinberlin/templates/a4moderation/includes/feedback_form_dialog.html:3
+#: meinberlin/templates/a4moderation/moderation_project.html:26
+msgid "Official feedback"
+msgstr "Offizielles Feedback"
+
+#: adhocracy4/moderation/templates/a4moderation/feedback_form.html:11
+#: adhocracy4/moderation/templates/a4moderation/feedback_form.html:11
+#: meinberlin/templates/a4moderation/feedback_form.html:16
+msgid "Back to moderation"
+msgstr "Zurück zur Moderation"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:2
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_edit.html:2
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:2
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:2
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_edit.html:2
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:2
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:100
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:111
+msgid "Add feedback"
+msgstr "Feedback hinzufügen"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:16
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_tabs.html:25
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:35
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:16
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_tabs.html:25
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:35
+#: meinberlin/templates/a4moderation/includes/moderation_tabs.html:23
+msgid "Unread"
+msgstr "Ungelesen"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:22
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:22
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:31
+msgid "Open image in full size"
+msgstr "Bild in voller Größe öffnen"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:37
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:37
+msgid "Show full text"
+msgstr "Vollständigen Text anzeigen"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:38
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:38
+msgid "Show less"
+msgstr "Weniger anzeigen"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:67
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:67
+#: meinberlin/templates/a4moderation/moderation_project.html:31
+msgid "Image in full size"
+msgstr "Bild in voller Größe"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:73
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item.html:73
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/components/alert.html:13
+#: meinberlin/apps/plans/templates/meinberlin_plans/plan_update_form.html:101
+#: meinberlin/apps/projects/templates/meinberlin_projects/includes/guest_participation_warning.html:10
+#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:110
+#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:216
+#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:316
+#: meinberlin/templates/a4dashboard/includes/nav_modules.html:29
+#: meinberlin/templates/a4dashboard/includes/nav_modules_item.html:69
+#: meinberlin/templates/a4dashboard/includes/progress.html:34
+#: meinberlin/templates/a4moderation/moderation_project.html:34
+#: meinberlin/templates/account/auth_modal.html:7
+#: meinberlin/templates/meinberlin_projects/partials/project_delete_modal_htmx.html:6
+msgid "Close"
+msgstr "Schließen"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:8
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:8
+msgid "posted a"
+msgstr "veröffentlichte ein"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:9
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:9
+msgid "comment"
+msgstr "Kommentar"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:13
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:13
+msgid "submitted"
+msgstr "abgesendet"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:19
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:19
+msgid "Last edited on"
+msgstr "Zuletzt bearbeitet am"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:21
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:21
+msgid "Created on"
+msgstr "Erstellt am"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:32
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:32
+msgid "Notification menu"
+msgstr "Benachrichtigungsmenü"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:49
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:49
+#: meinberlin/templates/a4moderation/includes/moderation_item_header.html:38
+msgid "Mark as unread"
+msgstr "Als ungelesen markieren"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:52
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:52
+#: meinberlin/templates/a4moderation/includes/moderation_item_header.html:41
+msgid "Mark as read"
+msgstr "Als gelesen markieren"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:90
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:90
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:83
+msgid "Reopen"
+msgstr "Wieder öffnen"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:92
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:92
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:126
+msgid "Mark as resolved"
+msgstr "Als erledigt markieren"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:109
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_item_header.html:109
+#: meinberlin/apps/maptopicprio/templates/meinberlin_maptopicprio/includes/maptopic_dashboard_list_item.html:24
+#: meinberlin/apps/plans/templates/meinberlin_plans/plan_dashboard_list.html:85
+#: meinberlin/apps/topicprio/templates/meinberlin_topicprio/includes/topic_dashboard_list_item.html:24
+#: meinberlin/templates/a4dashboard/includes/nav_modules_item.html:57
+#: meinberlin/templates/a4dashboard/includes/nav_modules_item.html:68
+#: meinberlin/templates/a4dashboard/includes/nav_modules_item.html:83
+#: meinberlin/templates/a4dashboard/includes/project_list_item.html:96
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:141
+#: meinberlin/templates/meinberlin_projects/partials/project_delete_modal_htmx.html:5
+#: meinberlin/templates/meinberlin_projects/partials/project_delete_modal_htmx.html:19
+msgid "Delete"
+msgstr "Löschen"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_items.html:10
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_items.html:10
+#: meinberlin/templates/a4moderation/includes/moderation_items.html:13
+msgid "There are no contributions matching your filter."
+msgstr "Es gibt keine Beiträge, die Ihrem Filter entsprechen."
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_tabs.html:4
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_tabs.html:4
+#: meinberlin/templates/a4moderation/includes/moderation_tabs.html:4
+msgid "Notification filters"
+msgstr "Benachrichtigungsfilter"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_tabs.html:16
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:44
+#: adhocracy4/dashboard/filter.py:19
+#: adhocracy4/filters/widgets.py:33
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_tabs.html:16
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:44
+#: meinberlin/apps/budgeting/api.py:38 meinberlin/apps/budgeting/api.py:55
+#: meinberlin/apps/ideas/api.py:72 meinberlin/apps/ideas/api.py:115
+#: meinberlin/apps/ideas/api.py:148 meinberlin/apps/ideas/api.py:176
+#: meinberlin/apps/projects/views.py:63 meinberlin/apps/topicprio/api.py:88
+#: meinberlin/apps/topicprio/api.py:119
+#: meinberlin/templates/a4moderation/includes/moderation_tabs.html:15
+#: meinberlin/templates/a4moderation/includes/moderation_toolbar.html:18
+msgid "All"
+msgstr "Alle"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_tabs.html:34
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:37
+#: adhocracy4/moderation/templates/a4moderation/includes/moderation_tabs.html:34
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:37
+#: meinberlin/templates/a4moderation/includes/moderation_tabs.html:31
+msgid "Resolved"
+msgstr "Erledigt"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/pagination.html:3
+#: adhocracy4/moderation/templates/a4moderation/includes/project_pagination.html:4
+#: adhocracy4/moderation/templates/a4moderation/includes/pagination.html:3
+#: adhocracy4/moderation/templates/a4moderation/includes/project_pagination.html:4
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/pagination.html:4
+#: meinberlin/templates/a4moderation/includes/pagination.html:4
+#: meinberlin/templates/a4moderation/includes/project_pagination.html:4
+#: meinberlin/templates/header.html:27
+#: meinberlin/templates/navigation_primary.html:5
+msgid "Page navigation"
+msgstr "Seitennummerierung"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/pagination.html:11
+#: adhocracy4/moderation/templates/a4moderation/includes/project_pagination.html:7
+#: adhocracy4/moderation/templates/a4moderation/includes/pagination.html:11
+#: adhocracy4/moderation/templates/a4moderation/includes/project_pagination.html:7
+#: meinberlin/templates/a4moderation/includes/pagination.html:13
+#: meinberlin/templates/a4moderation/includes/pagination.html:14
+#: meinberlin/templates/a4moderation/includes/project_pagination.html:9
+#: meinberlin/templates/a4moderation/includes/project_pagination.html:10
+msgid "Previous page"
+msgstr "Vorherige Seite"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/pagination.html:17
+#: adhocracy4/moderation/templates/a4moderation/includes/project_pagination.html:12
+#: adhocracy4/moderation/templates/a4moderation/includes/pagination.html:17
+#: adhocracy4/moderation/templates/a4moderation/includes/project_pagination.html:12
+#: meinberlin/templates/a4moderation/includes/pagination.html:45
+#: meinberlin/templates/a4moderation/includes/project_pagination.html:37
+#, python-format
+msgid "Page %(current)s of %(total)s"
+msgstr "Seite %(current)s von %(total)s"
+
+#: adhocracy4/moderation/templates/a4moderation/includes/pagination.html:26
+#: adhocracy4/moderation/templates/a4moderation/includes/project_pagination.html:16
+#: adhocracy4/moderation/templates/a4moderation/includes/pagination.html:26
+#: adhocracy4/moderation/templates/a4moderation/includes/project_pagination.html:16
+#: meinberlin/templates/a4moderation/includes/pagination.html:56
+#: meinberlin/templates/a4moderation/includes/pagination.html:57
+#: meinberlin/templates/a4moderation/includes/project_pagination.html:44
+#: meinberlin/templates/a4moderation/includes/project_pagination.html:45
+msgid "Next page"
+msgstr "Nächste Seite"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:4
+#: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:9
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:4
+#: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:4
+#: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:9
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:4
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/components/moderator_notes.html:7
+#: meinberlin/templates/a4dashboard/includes/nav_project.html:42
+#: meinberlin/templates/a4moderation/includes/breadcrumbs.html:10
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:4
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:11
+#: meinberlin/templates/a4moderation/moderation_project.html:4
+#: meinberlin/templates/navigation_primary.html:36
+msgid "Moderation"
+msgstr "Moderation"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:11
+#: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:11
+msgid ""
+"Review incoming contributions, set their processing status and give official "
+"feedback."
+msgstr ""
+"Eingehende Beiträge prüfen, ihren Bearbeitungsstatus setzen und offizielles "
+"Feedback geben."
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:20
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:18
+#: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:20
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:18
+msgid "By "
+msgstr "Von· "
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:33
+#: adhocracy4/moderation/templates/a4moderation/moderation_dashboard.html:33
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:110
+msgid "You are not moderating any projects yet."
+msgstr "Sie moderieren noch keine Projekte."
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:9
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:9
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/step_wizard_header.html:6
+#: meinberlin/apps/projects/templates/meinberlin_projects/project_actions.html:6
+msgid "Back"
+msgstr "Zurück"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:13
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:13
+msgid "Moderation project"
+msgstr "Moderationsprojekt"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:23
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:23
+msgid "Notification filters and sorting"
+msgstr "Filtern und sortieren von Benachrichtigungen"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:33
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:42
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:33
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:42
+msgid "Filter"
+msgstr "Filter"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:33
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:33
+msgid "Read status"
+msgstr "Lesestatus"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:36
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:36
+msgid "View all"
+msgstr "Alle ansehen"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:38
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:38
+msgid "Read"
+msgstr "Gelesen"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:42
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:42
+msgid "Content type"
+msgstr "Inhaltstyp"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:45
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:45
+msgid "All comments"
+msgstr "Alle Kommentare"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:46
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:46
+msgid "All items"
+msgstr "Alle Beiträge"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:50
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:50
+msgid "Sorting"
+msgstr "Sortieren"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:52
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:52
+#: meinberlin/apps/budgeting/api.py:74 meinberlin/apps/budgeting/views.py:30
+#: meinberlin/apps/ideas/api.py:193 meinberlin/apps/ideas/views.py:41
+#: meinberlin/apps/kiezkasse/views.py:16 meinberlin/apps/mapideas/views.py:16
+#: meinberlin/apps/maptopicprio/views.py:19
+#: meinberlin/apps/projects/views.py:89
+#: meinberlin/templates/a4moderation/includes/moderation_toolbar.html:26
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:34
+msgid "Most recent"
+msgstr "am aktuellsten"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:53
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:53
+#: meinberlin/templates/a4moderation/includes/moderation_toolbar.html:27
+msgid "Oldest"
+msgstr "Älteste"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:57
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:57
+#: meinberlin/templates/a4moderation/includes/moderation_toolbar.html:31
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:39
+msgid "Apply"
+msgstr "Anwenden"
+
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:65
+#: adhocracy4/moderation/templates/a4moderation/moderation_project.html:65
+msgid "Notifications of comments and ideas from project"
+msgstr "Benachrichtigungen zu Kommentaren und Ideen des Projekts"
+
 #: adhocracy4/polls/templates/a4polls/poll_404.html:8
 #: adhocracy4/polls/templates/a4polls/poll_404.html:8
 msgid ""
@@ -431,10 +850,23 @@ msgstr ""
 "Legen Sie die Umfrage an indem Sie Fragen und Antwortmöglichkeiten in der "
 "Projektverwaltung hinzufügen."
 
-#: adhocracy4/polls/templates/a4polls/poll_dashboard.html:5
+#: adhocracy4/polls/templates/a4polls/poll_dashboard.html:10
 #: adhocracy4/polls/templates/a4polls/poll_dashboard.html:10
 msgid "Edit poll"
 msgstr "Umfrage bearbeiten"
+
+#: adhocracy4/polls/templates/a4polls/poll_detail.html:6
+#: adhocracy4/polls/templates/a4polls/poll_detail.html:6
+msgid "Start poll"
+msgstr "Umfrage beginnen"
+
+#: adhocracy4/captcha/fields.py:14
+#: adhocracy4/polls/api.py:170
+#: adhocracy4/polls/api.py:174
+#: adhocracy4/polls/api.py:192
+#: meinberlin/apps/captcha/fields.py:75
+msgid "Your answer to the captcha was wrong."
+msgstr "Ihre Antwort auf das Captcha war falsch."
 
 #: adhocracy4/categories/dashboard.py:13
 #: meinberlin/apps/ideas/dashboard.py:58
@@ -477,7 +909,8 @@ msgstr ""
 "Zeichenbegrenzung liegt bei maximal 25 Zeichen (mit Leerzeichen)."
 
 #: adhocracy4/categories/models.py:36
-#: meinberlin/apps/budgeting/forms.py:36
+#: meinberlin/apps/budgeting/forms.py:36 meinberlin/apps/ideas/forms.py:25
+#: meinberlin/apps/mapideas/forms.py:27
 msgid ""
 "Assign your proposal to a category. This automatically appears in the "
 "display of your proposal. The list of all proposals can be filtered by "
@@ -504,36 +937,39 @@ msgstr ""
 "ihre Ideen zuordnen müssen. Die Zeichenbegrenzung liegt bei maximal 300 "
 "Zeichen (mit Leerzeichen)."
 
-#: adhocracy4/comments/models.py:54
+#: adhocracy4/comments/models.py:58
 #: adhocracy4/polls/exports.py:43
 msgctxt "noun"
 msgid "Comment"
 msgstr "Kommentar"
 
-#: adhocracy4/comments/models.py:55
+#: adhocracy4/comments/models.py:59
 #: adhocracy4/exports/mixins/comments.py:48
 #: meinberlin/apps/documents/templates/meinberlin_documents/chapter_detail.html:51
 #: meinberlin/apps/maptopicprio/templates/meinberlin_maptopicprio/maptopic_detail.html:52
 #: meinberlin/apps/topicprio/templates/meinberlin_topicprio/topic_detail.html:38
+#: meinberlin/templates/a4moderation/includes/moderation_toolbar.html:20
 msgid "Comments"
 msgstr "Kommentare"
 
-#: adhocracy4/comments/serializers.py:78
-#: adhocracy4/comments/serializers.py:178
+#: adhocracy4/comments/serializers.py:83
+#: adhocracy4/comments/serializers.py:183
 msgid "Please choose a category"
 msgstr "Bitte wählen Sie eine Kategorie"
 
-#: adhocracy4/comments/serializers.py:87
-#: adhocracy4/comments_async/serializers.py:92
+#: adhocracy4/comments/serializers.py:92
+#: adhocracy4/comments_async/serializers.py:116
+#: adhocracy4/moderation/utils.py:300
+#: adhocracy4/moderation/utils.py:302
 msgid "unknown user"
 msgstr "unbekannte*r Nutzer*in"
 
-#: adhocracy4/comments_async/api.py:150
-#: adhocracy4/polls/api.py:203
+#: adhocracy4/comments_async/api.py:166
+#: adhocracy4/polls/api.py:210
 msgid "Please agree to the organisation's terms of use."
 msgstr "Bitte stimmen Sie den Nutzungsbedingungen der Organisation zu."
 
-#: adhocracy4/comments_async/serializers.py:15
+#: adhocracy4/comments_async/serializers.py:39
 msgid "Please choose one or more categories."
 msgstr "Bitte wählen Sie eine oder mehrere Kategorien aus."
 
@@ -547,8 +983,8 @@ msgid "The project has been updated."
 msgstr "Das Projekt wurde aktualisiert."
 
 #: adhocracy4/dashboard/components/forms/views.py:51
-#: meinberlin/apps/offlineevents/views.py:57
-#: meinberlin/apps/offlineevents/views.py:83
+#: meinberlin/apps/offlineevents/views.py:120
+#: meinberlin/apps/offlineevents/views.py:146
 msgid "The module has been updated."
 msgstr "Das Modul wurde aktualisiert."
 
@@ -605,20 +1041,10 @@ msgstr "Kartenbereich bearbeiten"
 
 #: adhocracy4/dashboard/filter.py:15
 #: meinberlin/apps/budgeting/api.py:36
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:18
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:23
 #: meinberlin/apps/projects/views.py:59
 msgid "Archived"
 msgstr "Archiviert"
-
-#: adhocracy4/dashboard/filter.py:19
-#: adhocracy4/filters/widgets.py:33
-#: meinberlin/apps/budgeting/api.py:38 meinberlin/apps/budgeting/api.py:55
-#: meinberlin/apps/ideas/api.py:72 meinberlin/apps/ideas/api.py:115
-#: meinberlin/apps/ideas/api.py:148 meinberlin/apps/ideas/api.py:176
-#: meinberlin/apps/projects/views.py:63 meinberlin/apps/topicprio/api.py:88
-#: meinberlin/apps/topicprio/api.py:119
-msgid "All"
-msgstr "Alle"
 
 #: adhocracy4/dashboard/filter.py:20
 #: meinberlin/apps/budgeting/api.py:39 meinberlin/apps/projects/views.py:64
@@ -744,7 +1170,7 @@ msgid "Project successfully created."
 msgstr "Projekt erfolgreich erstellt."
 
 #: adhocracy4/dashboard/views.py:164
-#: meinberlin/apps/dashboard/views.py:143 meinberlin/apps/plans/views.py:338
+#: meinberlin/apps/dashboard/views.py:143 meinberlin/apps/plans/views.py:359
 msgid "Invalid action"
 msgstr "Ungültige Aktion"
 
@@ -851,7 +1277,7 @@ msgid "Labels"
 msgstr "Merkmale"
 
 #: adhocracy4/exports/mixins/items.py:61
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:63
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:68
 #: meinberlin/apps/maptopicprio/templates/meinberlin_maptopicprio/maptopic_detail.html:38
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_detail.html:84
 #: meinberlin/apps/topicprio/templates/meinberlin_topicprio/topic_detail.html:24
@@ -862,6 +1288,7 @@ msgstr "Referenznr."
 #: meinberlin/apps/ideas/api.py:77 meinberlin/apps/kiezradar/models.py:88
 #: meinberlin/apps/plans/models.py:108
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/project_details_summary.html:47
+#: meinberlin/templates/a4moderation/includes/moderation_item_edit.html:32
 msgid "Status"
 msgstr "Status"
 
@@ -982,12 +1409,6 @@ msgstr "Bitte fügen Sie Angaben zur Urheber*in hinzu."
 msgid "Please add an alternative text for this image"
 msgstr "Bitte fügen Sie einen Alternativtext zu diesem Bild hinzu"
 
-#: adhocracy4/images/templates/a4images/uppy_image_upload_field.html:38
-msgid ""
-"Images are resized and compressed automatically before you save the form."
-msgstr ""
-"Bilder werden automatisch verkleinert und komprimiert, bevor Sie speichern."
-
 #: adhocracy4/images/validators.py:36
 #, python-brace-format
 msgid "Unsupported file format. Supported formats are {}."
@@ -1029,7 +1450,7 @@ msgstr "Bitte fügen Sie jedem Bild einen Alternativtext hinzu."
 
 #: adhocracy4/images/widgets.py:27
 msgid "Select a picture from a local folder."
-msgstr "Wählen Sie ein Bild von Ihrem Gerät aus."
+msgstr "Wählen Sie ein Bild"
 
 #: adhocracy4/labels/dashboard.py:15
 #: meinberlin/templates/a4labels/includes/module_labels_form.html:6
@@ -1056,7 +1477,8 @@ msgstr ""
 "Zeichenbegrenzung liegt bei maximal 25 Zeichen (mit Leerzeichen)."
 
 #: adhocracy4/labels/models.py:22
-#: meinberlin/apps/budgeting/forms.py:42
+#: meinberlin/apps/budgeting/forms.py:42 meinberlin/apps/ideas/forms.py:30
+#: meinberlin/apps/mapideas/forms.py:32
 msgid ""
 "Specify your proposal with one or more labels. These will automatically "
 "appear in the display of your proposal. In addition, the list of all "
@@ -1118,6 +1540,80 @@ msgstr "Telefonnummer der Ersteller*in"
 #: adhocracy4/models/base.py:76
 msgid "Creator contact consent"
 msgstr "Einwilligung zur Kontaktaufnahme der Ersteller*in"
+
+#: adhocracy4/moderation/checks.py:22
+msgid "Fix the model name or remove the entry from A4_MODERATION_ITEMABLES."
+msgstr "Fix the model name or remove the entry from A4_MODERATION_ITEMABLES."
+
+#: adhocracy4/moderation/checks.py:53
+msgid "Add the field or remove the model from A4_MODERATION_ITEMABLES."
+msgstr "Add the field or remove the model from A4_MODERATION_ITEMABLES."
+
+#: adhocracy4/moderation/checks.py:75
+msgid ""
+"Add a nullable DateTimeField 'resolved_at' or remove the model from "
+"A4_MODERATION_ITEMABLES."
+msgstr ""
+"Add a nullable DateTimeField 'resolved_at' or remove the model from "
+"A4_MODERATION_ITEMABLES."
+
+#: adhocracy4/moderation/forms.py:20
+#: adhocracy4/moderation/forms.py:51
+#: meinberlin/apps/moderatorfeedback/models.py:40
+msgid "Status (public)"
+msgstr "Status (öffentlich)"
+
+#: adhocracy4/moderation/forms.py:25
+#: adhocracy4/moderation/forms.py:138
+#: meinberlin/apps/moderatorfeedback/models.py:21
+msgid "Feedback (public)"
+msgstr "Rückmeldung (öffentlich)"
+
+#: adhocracy4/moderation/forms.py:45
+msgid "No status"
+msgstr "Kein Status"
+
+#: adhocracy4/moderation/forms.py:113
+#: adhocracy4/moderation/utils.py:403
+#: meinberlin/apps/budgeting/exports.py:115
+#: meinberlin/apps/documents/exports.py:40 meinberlin/apps/ideas/exports.py:79
+#: meinberlin/apps/kiezkasse/exports.py:81
+#: meinberlin/apps/mapideas/exports.py:79
+#: meinberlin/apps/maptopicprio/exports.py:75
+#: meinberlin/apps/projects/templatetags/meinberlin_project_tags.py:180
+#: meinberlin/apps/topicprio/exports.py:74
+msgid "Comment"
+msgid_plural "Comments"
+msgstr[0] "Kommentar"
+msgstr[1] "Kommentare"
+
+#: adhocracy4/moderation/views.py:255
+msgid "Marked as read"
+msgstr "Als gelesen markiert"
+
+#: adhocracy4/moderation/views.py:255
+msgid "Marked as unread"
+msgstr "Als ungelesen markiert"
+
+#: adhocracy4/moderation/views.py:386
+msgid "Feedback saved"
+msgstr "Feedback gespeichert"
+
+#: adhocracy4/moderation/views.py:431
+msgid "Marked as resolved"
+msgstr "Als erledigt markieren"
+
+#: adhocracy4/moderation/views.py:431
+msgid "Reopened"
+msgstr "Erneut geöffnet"
+
+#: adhocracy4/moderation/views.py:470
+msgid "Deleted"
+msgstr "Gelöscht"
+
+#: adhocracy4/moderation/views.py:541
+msgid "Saved"
+msgstr "Gespeichert"
 
 #: adhocracy4/modules/models.py:75
 msgid "Title of the module"
@@ -1220,9 +1716,9 @@ msgstr ""
 "Die Phasen müssen in der gleichen Reihenfolge wie im Formular angegeben sein."
 
 #: adhocracy4/phases/models.py:59
-#: meinberlin/apps/newsletters/models.py:28
-#: meinberlin/apps/offlineevents/models.py:14
-#: meinberlin/apps/platformemails/models.py:15
+#: meinberlin/apps/newsletters/models.py:29
+#: meinberlin/apps/offlineevents/models.py:15
+#: meinberlin/apps/platformemails/models.py:16
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/removeable_user_list.html:7
 #: meinberlin/templates/header.html:110
 msgid "Name"
@@ -1232,7 +1728,7 @@ msgstr "Name"
 #: meinberlin/apps/activities/models.py:22 meinberlin/apps/ideas/models.py:138
 #: meinberlin/apps/maptopicprio/forms.py:33
 #: meinberlin/apps/maptopicprio/models.py:39
-#: meinberlin/apps/offlineevents/models.py:22
+#: meinberlin/apps/offlineevents/models.py:23
 #: meinberlin/apps/topicprio/forms.py:25 meinberlin/apps/topicprio/models.py:39
 msgid "Description"
 msgstr "Beschreibung"
@@ -1247,42 +1743,44 @@ msgid "Either both or no date has to be set."
 msgstr ""
 "Entweder müssen Start- und Enddatum angegeben werden oder keines der beiden."
 
-#: adhocracy4/polls/api.py:167
-#: adhocracy4/polls/api.py:185
-#: meinberlin/apps/captcha/fields.py:44
-msgid "Your answer to the captcha was wrong."
-msgstr "Ihre Antwort auf das Captcha war falsch."
-
-#: adhocracy4/polls/api.py:172
-#: adhocracy4/polls/api.py:181
-#: meinberlin/apps/captcha/fields.py:33 meinberlin/apps/captcha/fields.py:40
+#: adhocracy4/polls/api.py:179
+#: adhocracy4/polls/api.py:188
+#: meinberlin/apps/captcha/fields.py:64 meinberlin/apps/captcha/fields.py:71
 msgid "Something about the answer to the captcha was wrong."
 msgstr "Etwas an der Antwort auf das Captcha war falsch."
 
-#: adhocracy4/polls/api.py:252
+#: adhocracy4/polls/api.py:220
+msgid "Please provide your votes."
+msgstr "Bitte geben Sie Ihre Antworten an."
+
 #: adhocracy4/polls/api.py:264
+#: adhocracy4/polls/api.py:276
 #, python-format
 msgid "Answer must be at most %(max_length)d characters long."
-msgstr ""
+msgstr "Antworten dürfen maximal %(max_length)d Zeichen lang sein."
 
-#: adhocracy4/polls/api.py:300
+#: adhocracy4/polls/api.py:312
 msgid "Please specify your answer."
 msgstr "Bitte geben Sie eine Antwort ein."
 
-#: adhocracy4/polls/api.py:314
+#: adhocracy4/polls/api.py:326
 #, python-brace-format
 msgid "Key error for {}"
 msgstr "Key error für {}"
 
-#: adhocracy4/polls/api.py:316
+#: adhocracy4/polls/api.py:328
 msgid "Choice not found."
 msgstr "Choice nicht gefunden."
 
-#: adhocracy4/polls/api.py:337
+#: adhocracy4/polls/api.py:369
+msgid "Please answer this question to continue."
+msgstr "Bitte beantworten Sie diese Frage, um fortzufahren."
+
+#: adhocracy4/polls/api.py:440
 msgid "Duplicate choices detected."
 msgstr "Doppelte choices erkannt."
 
-#: adhocracy4/polls/api.py:340
+#: adhocracy4/polls/api.py:443
 msgid "Multiple choice disabled for question."
 msgstr "Mehrfachantworten nicht möglich für diese Frage."
 
@@ -1371,23 +1869,31 @@ msgstr ""
 "Einzelne Antworten werden nicht öffentlich angezeigt. Nur die Gesamtzahl der "
 "Einreichungen ist sichtbar."
 
-#: adhocracy4/polls/models.py:96
+#: adhocracy4/polls/models.py:91
+msgid "Mandatory question"
+msgstr "Pflichtfrage"
+
+#: adhocracy4/polls/models.py:92
+msgid "Participants have to answer this question before submitting."
+msgstr "Teilnehmer*innen müssen diese Frage beantworten, bevor sie absenden."
+
+#: adhocracy4/polls/models.py:101
 msgid "Image for Question"
 msgstr "Bild für Frage"
 
-#: adhocracy4/polls/models.py:97
+#: adhocracy4/polls/models.py:102
 msgid "The image will be shown with the question"
 msgstr "Das Bild wird mit der Frage angezeigt."
 
-#: adhocracy4/polls/models.py:103
+#: adhocracy4/polls/models.py:108
 msgid "Question image"
 msgstr "Fragebild"
 
-#: adhocracy4/polls/models.py:120
+#: adhocracy4/polls/models.py:125
 msgid "Questions with open answers cannot have multiple choices."
 msgstr "Offene Fragen können nicht multiple-choice sein."
 
-#: adhocracy4/polls/models.py:128
+#: adhocracy4/polls/models.py:133
 msgid ""
 "Question with choices cannot become open question. Delete choices or add new "
 "open question."
@@ -1395,37 +1901,37 @@ msgstr ""
 "Fragen mit Auswahlantworten können nicht offen sein. Entfernen Sie die "
 "Auswahlmöglichkeiten oder fügen Sie eine neue offene Frage hinzu."
 
-#: adhocracy4/polls/models.py:189
-#: adhocracy4/polls/models.py:309
+#: adhocracy4/polls/models.py:194
+#: adhocracy4/polls/models.py:314
 msgid "Answer"
 msgstr "Antwort"
 
-#: adhocracy4/polls/models.py:200
+#: adhocracy4/polls/models.py:205
 msgid "Only open questions can have answers."
 msgstr "Nur offene Fragen können Antworten haben."
 
-#: adhocracy4/polls/models.py:236
+#: adhocracy4/polls/models.py:241
 msgid "Open questions cannot have choices."
 msgstr "Offene Fragen können keine Auswahlantworten haben."
 
-#: adhocracy4/polls/models.py:242
+#: adhocracy4/polls/models.py:247
 msgid ""
 "\"Other\" cannot be the only choice. Use open question or add more choices."
 msgstr ""
 "\"Sonsige\" kann nicht die einzige Auswahlmöglichkeit sein. Benutzen Sie "
 "eine offene Frage oder fügen Sie mehr Auswahlmöglichkeiten hinzu."
 
-#: adhocracy4/polls/models.py:253
+#: adhocracy4/polls/models.py:258
 msgid "Question already has \"other\" choice."
 msgstr "Frage hat bereits eine \"sonstige\" Option."
 
-#: adhocracy4/polls/models.py:316
+#: adhocracy4/polls/models.py:321
 msgid "Other vote can only be created for vote on \"other\" choice."
 msgstr ""
 "Sonstige Stimme kann nur für eine \"sonstige\" Auswahlmöglichkeit abgegeben "
 "werden."
 
-#: adhocracy4/polls/models.py:338
+#: adhocracy4/polls/models.py:343
 msgid "other"
 msgstr "sonstige"
 
@@ -1445,15 +1951,15 @@ msgstr ""
 msgid "polls"
 msgstr "Umfragen"
 
-#: adhocracy4/polls/serializers.py:233
+#: adhocracy4/polls/serializers.py:234
 #: adhocracy4/polls/services.py:124
 msgid "Please provide a descriptive alt text for the question image."
 msgstr ""
 "Bitte geben Sie einen beschreibenden Alternativtext für das Fragenbild an."
 
-#: adhocracy4/polls/templates/a4polls/poll_detail.html:6
-msgid "Start poll"
-msgstr "Umfrage beginnen"
+#: adhocracy4/polls/services.py:135
+msgid "A mandatory question needs at least one answer option."
+msgstr "Eine Pflichtfrage benötigt mindestens eine Antwortoption."
 
 #: adhocracy4/polls/validators.py:50
 msgid "The uploaded file is not a valid image."
@@ -1488,8 +1994,8 @@ msgstr "Es ist nur eine Stimme pro Auswahl für jede*n Nutzer*in erlaubt."
 
 #: adhocracy4/projects/admin.py:11
 #: meinberlin/apps/adminlog/models.py:43
-#: meinberlin/apps/newsletters/forms.py:54
-#: meinberlin/apps/newsletters/forms.py:101
+#: meinberlin/apps/newsletters/forms.py:61
+#: meinberlin/apps/newsletters/forms.py:111
 #: meinberlin/templates/a4dashboard/includes/nav_project.html:10
 msgid "Project"
 msgstr "Projekt"
@@ -1679,7 +2185,7 @@ msgstr "Nutzereinstellungen"
 
 #: meinberlin/apps/account/templates/meinberlin_account/account_dashboard.html:11
 #: meinberlin/apps/account/templates/meinberlin_account/account_dashboard.html:17
-#: meinberlin/templates/navigation_primary.html:56
+#: meinberlin/templates/navigation_primary.html:73
 msgid "Account & Security"
 msgstr "Konto & Sicherheit"
 
@@ -1764,7 +2270,7 @@ msgstr "Benachrichtigungsoptionen"
 #: meinberlin/apps/account/templates/meinberlin_account/notifications.html:5
 #: meinberlin/apps/account/templates/meinberlin_account/notifications.html:8
 #: meinberlin/apps/account/templates/meinberlin_account/notifications.html:19
-#: meinberlin/apps/users/forms.py:94 meinberlin/apps/users/forms.py:243
+#: meinberlin/apps/users/forms.py:137 meinberlin/apps/users/forms.py:290
 #: meinberlin/templates/header.html:35
 #: meinberlin/templates/navigation_primary.html:16
 msgid "Notifications"
@@ -2063,7 +2569,7 @@ msgstr "Alle Bebauungspläne"
 
 #: meinberlin/apps/bplan/templates/meinberlin_bplan/bplan_list_dashboard.html:4
 #: meinberlin/apps/bplan/templates/meinberlin_bplan/bplan_list_dashboard.html:9
-#: meinberlin/templates/a4dashboard/base_project_list.html:22
+#: meinberlin/templates/a4dashboard/base_project_list.html:21
 msgid "Development plans"
 msgstr "Bebauungspläne"
 
@@ -2075,7 +2581,7 @@ msgstr "Neuer Bebauungsplan"
 msgid "We could not find any development plans."
 msgstr "Wir konnten keine Bebauungspläne finden."
 
-#: meinberlin/apps/bplan/views.py:43 meinberlin/apps/dashboard/views.py:436
+#: meinberlin/apps/bplan/views.py:43 meinberlin/apps/dashboard/views.py:457
 #: meinberlin/apps/extprojects/views.py:39
 msgid "Project was created."
 msgstr "Das Projekt wurde angelegt."
@@ -2099,14 +2605,6 @@ msgstr "Abstimmung"
 #: meinberlin/apps/budgeting/api.py:56
 msgid "My votes"
 msgstr "Meine Auswahl"
-
-#: meinberlin/apps/budgeting/api.py:74 meinberlin/apps/budgeting/views.py:30
-#: meinberlin/apps/ideas/api.py:193 meinberlin/apps/ideas/views.py:41
-#: meinberlin/apps/kiezkasse/views.py:16 meinberlin/apps/mapideas/views.py:16
-#: meinberlin/apps/maptopicprio/views.py:19
-#: meinberlin/apps/projects/views.py:89
-msgid "Most recent"
-msgstr "am aktuellsten"
 
 #: meinberlin/apps/budgeting/api.py:79 meinberlin/apps/budgeting/views.py:32
 #: meinberlin/apps/ideas/api.py:198 meinberlin/apps/ideas/views.py:43
@@ -2140,18 +2638,6 @@ msgstr "meiste Stimmen"
 #: meinberlin/apps/budgeting/exports.py:61
 msgid "Support"
 msgstr "Unterstützung"
-
-#: meinberlin/apps/budgeting/exports.py:115
-#: meinberlin/apps/documents/exports.py:40 meinberlin/apps/ideas/exports.py:79
-#: meinberlin/apps/kiezkasse/exports.py:81
-#: meinberlin/apps/mapideas/exports.py:79
-#: meinberlin/apps/maptopicprio/exports.py:75
-#: meinberlin/apps/projects/templatetags/meinberlin_project_tags.py:180
-#: meinberlin/apps/topicprio/exports.py:74
-msgid "Comment"
-msgid_plural "Comments"
-msgstr[0] "Kommentar"
-msgstr[1] "Kommentare"
 
 #: meinberlin/apps/budgeting/exports.py:133
 msgid "Votes"
@@ -2341,12 +2827,8 @@ msgstr "Einen neuen Vorschlag für dieses Projekt anlegen"
 
 #: meinberlin/apps/budgeting/templates/meinberlin_budgeting/proposal_create_form.html:16
 #: meinberlin/apps/budgeting/templates/meinberlin_budgeting/proposal_update_form.html:16
-#: meinberlin/apps/ideas/templates/meinberlin_ideas/idea_create_form.html:16
-#: meinberlin/apps/ideas/templates/meinberlin_ideas/idea_update_form.html:16
 #: meinberlin/apps/kiezkasse/templates/meinberlin_kiezkasse/proposal_create_form.html:15
 #: meinberlin/apps/kiezkasse/templates/meinberlin_kiezkasse/proposal_update_form.html:16
-#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/mapidea_create_form.html:16
-#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/mapidea_update_form.html:16
 #: meinberlin/apps/topicprio/templates/meinberlin_topicprio/topic_create_form.html:12
 #: meinberlin/apps/topicprio/templates/meinberlin_topicprio/topic_update_form.html:11
 msgid "Error during validation. Please check your entries."
@@ -2499,13 +2981,9 @@ msgid "Response"
 msgstr "Antwort"
 
 #: meinberlin/apps/cms/models/email_form.py:25
-#: meinberlin/apps/users/forms.py:105 meinberlin/apps/users/forms.py:140
+#: meinberlin/apps/users/forms.py:148 meinberlin/apps/users/forms.py:185
 msgid "I am not a robot"
 msgstr "Ich bin kein Roboter"
-
-#: adhocracy4/captcha/templates/a4captcha/cap_captcha_widget.html:12
-msgid "Please enable JavaScript to complete the captcha."
-msgstr "Bitte aktivieren Sie JavaScript, um das Captcha zu vervollständigen."
 
 #: meinberlin/apps/cms/models/pages.py:46
 msgid "Project teaser"
@@ -2547,6 +3025,8 @@ msgstr "Zusätzliche Information über Barrierefreiheit"
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/plan_tile.html:39
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/project_tile.html:43
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/project_tile.html:45
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:70
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:72
 msgid "copyright by"
 msgstr "Urheberrecht:"
 
@@ -2555,6 +3035,7 @@ msgstr "Urheberrecht:"
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/plan_tile.html:41
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/project_tile.html:47
 #: meinberlin/templates/a4dashboard/includes/project_list_item.html:19
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:74
 msgid "copyright missing"
 msgstr "Urheber*in fehlt"
 
@@ -2579,6 +3060,7 @@ msgstr ""
 
 #: meinberlin/apps/cms/templates/meinberlin_cms/includes/hero_search.html:7
 #: meinberlin/apps/cms/templates/meinberlin_cms/includes/hero_search.html:12
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:24
 msgid "Search term"
 msgstr "Suchbegriff"
 
@@ -2599,8 +3081,6 @@ msgid "You have signed out."
 msgstr "Sie haben sich abgemeldet."
 
 #: meinberlin/apps/contrib/django_standard_messages.py:7
-#: meinberlin/templates/account/verification_sent.html:5
-#: meinberlin/templates/account/verification_sent.html:9
 msgid "Verify Your E-mail Address"
 msgstr "Bestätigen Sie Ihre E-Mail-Adresse"
 
@@ -2627,7 +3107,6 @@ msgstr ""
 "diese nicht in ein paar Minuten erhalten haben."
 
 #: meinberlin/apps/contrib/django_standard_messages.py:16
-#: meinberlin/templates/account/verification_sent.html:11
 msgid ""
 "We have sent an e-mail to you for verification. Follow the link provided to "
 "finalize the signup process. If you do not see the verification e-mail in "
@@ -2772,20 +3251,6 @@ msgstr "Einwilligung zur Speicherung der Daten"
 msgid "Please consent to the storage of your contact information."
 msgstr "Bitte stimmen Sie der Speicherung Ihrer Kontaktinformationen zu."
 
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/components/alert.html:13
-#: meinberlin/apps/plans/templates/meinberlin_plans/plan_update_form.html:101
-#: meinberlin/apps/projects/templates/meinberlin_projects/includes/guest_participation_warning.html:10
-#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:110
-#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:216
-#: meinberlin/templates/a4dashboard/includes/module_areasettings_form.html:316
-#: meinberlin/templates/a4dashboard/includes/nav_modules.html:29
-#: meinberlin/templates/a4dashboard/includes/nav_modules_item.html:69
-#: meinberlin/templates/a4dashboard/includes/progress.html:34
-#: meinberlin/templates/account/auth_modal.html:7
-#: meinberlin/templates/meinberlin_projects/partials/project_delete_modal_htmx.html:6
-msgid "Close"
-msgstr "Schließen"
-
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/components/hero.html:21
 msgid "More information"
 msgstr "Mehr Informationen"
@@ -2810,21 +3275,17 @@ msgstr "Um Feedback abzugeben, bitte klicken Sie auf bearbeiten."
 
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/components/moderator_feedback.html:29
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/components/moderator_notes.html:46
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:51
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:56
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_detail.html:87
 msgid "updated on "
 msgstr "bearbeitet am "
 
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/components/moderator_feedback.html:32
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/components/moderator_notes.html:48
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:54
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:59
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_detail.html:89
 msgid "created on "
 msgstr "erstellt am "
-
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/components/moderator_notes.html:7
-msgid "Moderation"
-msgstr "Moderation"
 
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/components/moderator_notes.html:13
 #: meinberlin/apps/moderationtasks/forms.py:18
@@ -2852,6 +3313,7 @@ msgid "No moderation remark has been filled yet."
 msgstr "Es wurde noch keine Moderationsnotiz hinterlegt."
 
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/breadcrumbs.html:4
+#: meinberlin/templates/a4moderation/includes/breadcrumbs.html:3
 msgid "Breadcrumb"
 msgstr "Breadcrumb-Navigation"
 
@@ -2859,7 +3321,7 @@ msgstr "Breadcrumb-Navigation"
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_detail.html:125
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_information.html:45
 msgid "Contact Information"
-msgstr "Kontaktinformation"
+msgstr "Kontaktinformationen"
 
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/contact_information.html:15
 #, python-format
@@ -2890,19 +3352,23 @@ msgstr "Erfüllt"
 msgid "Not met"
 msgstr "Nicht erfüllt"
 
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_criteria.html:11
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_criteria.html:10
+msgid "Please meet all password requirements."
+msgstr "Bitte erfüllen Sie alle Passwortanforderungen."
+
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_criteria.html:12
 msgid "Password requirements:"
 msgstr "Passwortanforderungen:"
 
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_criteria.html:16
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_criteria.html:17
 msgid "At least 10 characters"
 msgstr "Mindestens 10 Zeichen"
 
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_criteria.html:21
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_criteria.html:22
 msgid "Doesn't contain your username"
 msgstr "Enthält nicht Ihren Benutzernamen"
 
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_criteria.html:26
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_criteria.html:27
 msgid "Must contain at least 3 of these 4 character types:"
 msgstr "Muss mindestens 3 dieser 4 Zeichentypen enthalten:"
 
@@ -2910,10 +3376,16 @@ msgstr "Muss mindestens 3 dieser 4 Zeichentypen enthalten:"
 msgid "required"
 msgstr "erforderlich"
 
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_field.html:13
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_field.html:15
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_field.html:17
 #: meinberlin/templates/account/auth_modal.html:5
 msgid "Show password"
 msgstr "Passwort anzeigen"
+
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/form_password_field.html:16
+#: meinberlin/templates/account/auth_modal.html:6
+msgid "Hide password"
+msgstr "Passwort verbergen"
 
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/item_detail_dropdown.html:4
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/item_detail_dropdown.html:5
@@ -2940,26 +3412,31 @@ msgstr "Kartenansicht"
 msgid "Map"
 msgstr "Karte"
 
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/includes/pagination.html:4
-#: meinberlin/templates/header.html:27
-#: meinberlin/templates/navigation_primary.html:5
-msgid "Page navigation"
-msgstr "Seitennummerierung"
-
 #: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:17
+msgid "Your idea has been created."
+msgstr "Ihre Idee wurde erstellt."
+
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:18
+msgid "You can edit it anytime: click the ⋯ menu and choose Edit."
+msgstr ""
+"Sie können sie jederzeit bearbeiten: Klicken Sie dazu auf das Menü ⋯ und "
+"wählen Sie Bearbeiten."
+
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:22
 msgid "This idea has been archived."
 msgstr "Diese Idee wurde archiviert."
 
-#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:37
+#: meinberlin/apps/contrib/templates/meinberlin_contrib/item_detail.html:42
 msgid "(Archived)"
 msgstr "(Archiviert)"
 
 #: meinberlin/apps/contrib/templatetags/breadcrumbs_tags.py:54
+#: meinberlin/templates/a4moderation/includes/breadcrumbs.html:6
 msgid "Home page"
 msgstr "Startseite"
 
 #: meinberlin/apps/contrib/templatetags/breadcrumbs_tags.py:70
-#: meinberlin/templates/navigation_primary.html:50
+#: meinberlin/templates/navigation_primary.html:67
 msgid "User Account Settings"
 msgstr "Nutzerkontoeinstellungen"
 
@@ -3260,7 +3737,7 @@ msgstr "Zurück zum Kapitel"
 #: meinberlin/templates/account/login.html:5
 #: meinberlin/templates/account/login.html:15
 #: meinberlin/templates/account/login.html:41
-#: meinberlin/templates/account/signup.html:96
+#: meinberlin/templates/account/signup/_footer.html:5
 msgid "Login"
 msgstr "Anmelden"
 
@@ -3328,7 +3805,7 @@ msgstr "Alle Verlinkungen"
 
 #: meinberlin/apps/extprojects/templates/meinberlin_extprojects/extproject_list_dashboard.html:4
 #: meinberlin/apps/extprojects/templates/meinberlin_extprojects/extproject_list_dashboard.html:9
-#: meinberlin/templates/a4dashboard/base_project_list.html:34
+#: meinberlin/templates/a4dashboard/base_project_list.html:33
 msgid "Linkages"
 msgstr "Verlinkungen"
 
@@ -3354,6 +3831,10 @@ msgstr ""
 msgid "Open tasks"
 msgstr "offene Aufgaben"
 
+#: meinberlin/apps/ideas/forms.py:23 meinberlin/apps/mapideas/forms.py:25
+msgid "File upload"
+msgstr "Datei Upload"
+
 #: meinberlin/apps/ideas/models.py:98
 msgid "budget not specified"
 msgstr "Kosten: keine Angabe"
@@ -3365,6 +3846,10 @@ msgstr "Bild hinzufügen"
 #: meinberlin/apps/ideas/models.py:144
 msgid "Visualize your idea."
 msgstr "Visualisieren Sie Ihre Idee."
+
+#: meinberlin/apps/ideas/models.py:191 meinberlin/apps/mapideas/models.py:37
+msgid "Reviewed"
+msgstr "Überprüft"
 
 #: meinberlin/apps/ideas/phases.py:15 meinberlin/apps/mapideas/phases.py:15
 msgid "Issue phase"
@@ -3432,13 +3917,8 @@ msgstr "Bestätigung der Löschung der Idee"
 msgid "Are you sure you want to delete the idea?"
 msgstr "Sind Sie sicher, dass Sie diese Idee löschen möchten?"
 
-#: meinberlin/apps/ideas/templates/meinberlin_ideas/idea_create_form.html:7
-#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/mapidea_create_form.html:7
-msgid "Create idea"
-msgstr "Idee anlegen"
-
-#: meinberlin/apps/ideas/templates/meinberlin_ideas/idea_create_form.html:13
-#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/mapidea_create_form.html:13
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/idea_create_form.html:10
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/mapidea_create_form.html:10
 msgid "Submit a new idea for this project"
 msgstr "Eine neue Idee für dieses Projekt anlegen"
 
@@ -3460,20 +3940,57 @@ msgstr "Idee moderieren"
 msgid "Feedback on this idea"
 msgstr "Rückmeldung zu dieser Idee"
 
-#: meinberlin/apps/ideas/templates/meinberlin_ideas/idea_update_form.html:7
-#: meinberlin/apps/ideas/templates/meinberlin_ideas/idea_update_form.html:13
-#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/mapidea_update_form.html:7
-#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/mapidea_update_form.html:13
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/idea_update_form.html:10
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/mapidea_update_form.html:10
 msgid "Edit idea"
 msgstr "Idee bearbeiten"
 
-#: meinberlin/apps/ideas/views.py:183 meinberlin/apps/mapideas/views.py:79
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html:9
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html:9
+msgid "Step"
+msgstr "Schritt"
+
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html:9
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html:9
+msgid "of"
+msgstr "von"
+
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html:21
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html:21
+msgid "Title and description"
+msgstr "Titel und Beschreibung"
+
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html:31
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html:31
+msgid "Image and details"
+msgstr "Bild und Angaben"
+
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html:51
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html:61
+msgid "Contact information"
+msgstr "Kontaktinformationen"
+
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html:65
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html:75
+#: meinberlin/templates/account/signup/_wizard.html:109
+msgid "Next"
+msgstr "Weiter"
+
+#: meinberlin/apps/ideas/templates/meinberlin_ideas/includes/idea_form.html:66
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html:76
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/newsletter_dashboard_form.html:60
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/restricted_newsletter_dashboard_form.html:58
+#: meinberlin/apps/platformemails/templates/meinberlin_platformemails/platformemail_form.html:28
+msgid "Send"
+msgstr "Senden"
+
+#: meinberlin/apps/ideas/views.py:186 meinberlin/apps/mapideas/views.py:82
 msgid "Your Idea has been deleted"
 msgstr "Ihre Idee wurde gelöscht"
 
 #: meinberlin/apps/initiators/forms.py:11
-#: meinberlin/apps/newsletters/forms.py:58
-#: meinberlin/apps/newsletters/forms.py:108 meinberlin/apps/plans/exports.py:69
+#: meinberlin/apps/newsletters/forms.py:67
+#: meinberlin/apps/newsletters/forms.py:120 meinberlin/apps/plans/exports.py:69
 #: meinberlin/apps/plans/forms.py:173 meinberlin/apps/plans/models.py:40
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/project_details_summary.html:16
 #: meinberlin/apps/projects/views.py:47
@@ -3585,6 +4102,7 @@ msgid "decision-making"
 msgstr "Entscheidung"
 
 #: meinberlin/apps/kiezradar/models.py:69
+#: meinberlin/templates/a4moderation/includes/moderation_toolbar.html:16
 msgid "Type"
 msgstr "Art"
 
@@ -3606,7 +4124,19 @@ msgstr "zukünftig"
 msgid "done"
 msgstr "abgeschlossen"
 
-#: meinberlin/apps/kiezradar/models.py:164
+#: meinberlin/apps/kiezradar/models.py:120
+msgid "The Kiez this search profile belongs to, if any."
+msgstr "Der Kiez, zu dem diese gespeicherte Suche gehört, falls zutreffend."
+
+#: meinberlin/apps/kiezradar/models.py:125
+msgid ""
+"Whether this search profile was created automatically by the Kiez "
+"notifications toggle."
+msgstr ""
+"Ob diese gespeicherte Suche automatisch durch den Kiez-Benachrichtigungs-"
+"Toggle erstellt wurde."
+
+#: meinberlin/apps/kiezradar/models.py:179
 #, python-format
 msgid "Searchprofile %d"
 msgstr "Gespeicherte Suche %d"
@@ -3614,7 +4144,7 @@ msgstr "Gespeicherte Suche %d"
 #: meinberlin/apps/kiezradar/templates/meinberlin_kiezradar/followed_projects_list.html:4
 #: meinberlin/apps/kiezradar/templates/meinberlin_kiezradar/followed_projects_list.html:7
 #: meinberlin/apps/kiezradar/templates/meinberlin_kiezradar/followed_projects_list.html:12
-#: meinberlin/templates/navigation_primary.html:65
+#: meinberlin/templates/navigation_primary.html:27
 msgid "Followed Projects"
 msgstr "Gefolgte Projekte"
 
@@ -3764,7 +4294,7 @@ msgstr ""
 "bestätige ich, dass ich die {}Nutzungsbedingungen{} und die {}"
 "Datenschutzerklärung{} gelesen habe und akzeptiere."
 
-#: meinberlin/apps/mapideas/forms.py:29
+#: meinberlin/apps/mapideas/forms.py:40
 #: meinberlin/apps/maptopicprio/forms.py:31
 msgid "Please locate your proposal on the map."
 msgstr "Bitte verorten Sie Ihren Vorschlag auf der Karte."
@@ -3804,29 +4334,34 @@ msgstr ""
 "Sie können eigene Ideen auf der Karte eintragen und die Ideen der anderen "
 "Teilnehmer*innen kommentieren und bewerten."
 
+#: meinberlin/apps/mapideas/templates/meinberlin_mapideas/includes/mapidea_form.html:50
+#: meinberlin/apps/plans/templates/meinberlin_plans/plan_detail.html:51
+msgid "Location"
+msgstr "Ort"
+
 #: meinberlin/apps/mapideas/templates/meinberlin_mapideas/mapidea_list.html:18
 msgid "Submit Idea"
 msgstr "Idee anlegen"
 
-#: meinberlin/apps/maps/dashboard.py:83 meinberlin/apps/maps/dashboard.py:86
-#: meinberlin/apps/maps/dashboard.py:96
+#: meinberlin/apps/maps/dashboard.py:86 meinberlin/apps/maps/dashboard.py:89
+#: meinberlin/apps/maps/dashboard.py:99
 msgid "The map layers could not be read."
 msgstr "Die Kartenebenen konnten nicht gelesen werden."
 
-#: meinberlin/apps/maps/dashboard.py:89
+#: meinberlin/apps/maps/dashboard.py:92
 #, python-format
 msgid "You can add at most %(count)s map layers."
 msgstr "Sie können höchstens %(count)s Kartenebenen hinzufügen."
 
-#: meinberlin/apps/maps/dashboard.py:102
+#: meinberlin/apps/maps/dashboard.py:105
 msgid "Please select a layer for every map service."
 msgstr "Bitte wählen Sie für jeden Kartendienst eine Kartenebene aus."
 
-#: meinberlin/apps/maps/dashboard.py:126
+#: meinberlin/apps/maps/dashboard.py:128
 msgid "The selected map layer is not available."
 msgstr "Die ausgewählte Kartenebene ist nicht verfügbar."
 
-#: meinberlin/apps/maps/dashboard.py:130 meinberlin/apps/maps/dashboard.py:150
+#: meinberlin/apps/maps/dashboard.py:132 meinberlin/apps/maps/dashboard.py:152
 msgid "This map layer has already been added."
 msgstr "Diese Kartenebene wurde bereits hinzugefügt."
 
@@ -3892,7 +4427,6 @@ msgstr "Ortsbezeichnung"
 
 #: meinberlin/apps/maptopicprio/forms.py:44
 #: meinberlin/apps/offlineevents/forms.py:48
-#: meinberlin/apps/platformemails/forms.py:13
 #: meinberlin/apps/topicprio/forms.py:32
 msgid ""
 "If you add an image, please provide an alternate text. It serves as a "
@@ -3916,18 +4450,6 @@ msgstr "Sie können die Orte/ Vorschläge kommentieren und bewerten."
 #: meinberlin/apps/maptopicprio/phases.py:17
 msgid "place prioritization"
 msgstr "Ortspriorisierung"
-
-#: meinberlin/apps/maptopicprio/templates/meinberlin_maptopicprio/includes/maptopic_dashboard_list_item.html:24
-#: meinberlin/apps/plans/templates/meinberlin_plans/plan_dashboard_list.html:85
-#: meinberlin/apps/topicprio/templates/meinberlin_topicprio/includes/topic_dashboard_list_item.html:24
-#: meinberlin/templates/a4dashboard/includes/nav_modules_item.html:57
-#: meinberlin/templates/a4dashboard/includes/nav_modules_item.html:68
-#: meinberlin/templates/a4dashboard/includes/nav_modules_item.html:83
-#: meinberlin/templates/a4dashboard/includes/project_list_item.html:95
-#: meinberlin/templates/meinberlin_projects/partials/project_delete_modal_htmx.html:5
-#: meinberlin/templates/meinberlin_projects/partials/project_delete_modal_htmx.html:19
-msgid "Delete"
-msgstr "Löschen"
 
 #: meinberlin/apps/maptopicprio/templates/meinberlin_maptopicprio/maptopic_confirm_delete.html:4
 msgid "Confirm Place Deletion"
@@ -3972,6 +4494,7 @@ msgstr "Ort bearbeiten"
 
 #: meinberlin/apps/maptopicprio/views.py:51
 #: meinberlin/apps/topicprio/views.py:28 meinberlin/apps/topicprio/views.py:68
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:35
 msgid "Alphabetical"
 msgstr "Alphabetisch"
 
@@ -4041,10 +4564,6 @@ msgstr "wird nicht umgesetzt"
 msgid "Accepted"
 msgstr "wird umgesetzt"
 
-#: meinberlin/apps/moderatorfeedback/models.py:21
-msgid "Feedback (public)"
-msgstr "Rückmeldung (öffentlich)"
-
 #: meinberlin/apps/moderatorfeedback/models.py:23
 msgid ""
 "The feedback appears below the idea or proposal, indicating your "
@@ -4053,10 +4572,6 @@ msgstr ""
 "Die Rückmeldung erscheint unterhalb der Idee oder dem Vorschlag unter "
 "Nennung Ihrer Organisation. Der*die Verfasser*in des Beitrags erhält eine "
 "Benachrichtigung."
-
-#: meinberlin/apps/moderatorfeedback/models.py:40
-msgid "Status (public)"
-msgstr "Status (öffentlich)"
 
 #: meinberlin/apps/moderatorfeedback/models.py:42
 msgid ""
@@ -4086,22 +4601,7 @@ msgstr "Der Vorschlag wurde erfolgreich gelöscht."
 msgid "The idea was successfully deleted."
 msgstr "Die Idee wurde erfolgreich gelöscht."
 
-#: meinberlin/apps/platformemails/forms.py:12
-msgid ""
-"Use headings to structure longer emails. Start with Heading 1 and do not "
-"skip heading levels. If you add an image, please provide an alternate text. "
-"It serves as a textual description of the image content and is read out by "
-"screen readers. Describe the image in approx. 80 characters. Example: A busy "
-"square with people in summer."
-msgstr ""
-"Verwenden Sie Überschriften, um längere E-Mails zu strukturieren. Beginnen "
-"Sie mit Überschrift 1 und überspringen Sie keine Überschriftsebenen. Wenn Sie "
-"ein Bild hinzufügen, geben Sie bitte einen alternativen Text an. Er dient als "
-"textliche Beschreibung des Bildinhaltes und wird von Screenreadern "
-"vorgelesen. Beschreiben Sie das Bild mit ca. 80 Zeichen. Beispiel: Ein "
-"belebter Platz mit Menschen im Sommer."
-
-#: meinberlin/apps/newsletters/forms.py:27
+#: meinberlin/apps/newsletters/forms.py:12
 msgid ""
 "Use headings to structure longer newsletters. Start with Heading 1 and do "
 "not skip heading levels. If you add an image, please ensure to set the width "
@@ -4110,66 +4610,67 @@ msgid ""
 "read out by screen readers. Describe the image in approx. 80 characters. "
 "Example: A busy square with people in summer."
 msgstr ""
-"Verwenden Sie Überschriften, um längere Newsletter zu strukturieren. Beginnen "
-"Sie mit Überschrift 1 und überspringen Sie keine Überschriftsebenen. Wenn Sie "
-"ein Bild hinzufügen, achten Sie bitte darauf, dass die Breite nicht größer "
-"als 650px ist und dass Sie einen alternativen Text zum Bild angeben. Ein "
-"Alternativtext dient als textliche Beschreibung des Bildinhaltes und wird "
-"von Screenreadern vorgelesen. Beschreiben Sie das Bild mit ca. 80 Zeichen. "
-"Beispiel: Ein belebter Platz mit Menschen im Sommer."
+"Verwenden Sie Überschriften, um längere Newsletter zu strukturieren. "
+"Beginnen Sie mit Überschrift 1 und überspringen Sie keine "
+"Überschriftsebenen. Wenn Sie ein Bild hinzufügen, achten Sie bitte darauf, "
+"dass die Breite nicht größer als 650px ist und dass Sie einen alternativen "
+"Text zum Bild angeben. Ein Alternativtext dient als textliche Beschreibung "
+"des Bildinhaltes und wird von Screenreadern vorgelesen. Beschreiben Sie das "
+"Bild mit ca. 80 Zeichen. Beispiel: Ein belebter Platz mit Menschen im Sommer."
 
-#: meinberlin/apps/newsletters/forms.py:44
-#: meinberlin/apps/newsletters/models.py:40
+#: meinberlin/apps/newsletters/forms.py:53
+#: meinberlin/apps/newsletters/models.py:41
 msgid "Receivers"
 msgstr "Empfänger*innen"
 
-#: meinberlin/apps/newsletters/forms.py:69
+#: meinberlin/apps/newsletters/forms.py:78
 msgid "Select a Project"
 msgstr "Suchen Sie ein Projekt aus"
 
-#: meinberlin/apps/newsletters/forms.py:104
+#: meinberlin/apps/newsletters/forms.py:116
 msgid "Receivers are all users which follow the following project:"
 msgstr "Empfänger*innen sind alle, die diesem Projekt folgen:"
 
-#: meinberlin/apps/newsletters/models.py:20
+#: meinberlin/apps/newsletters/models.py:21
 msgid "Users following a specific project"
 msgstr "Nutzer*innen die einem bestimmten Projekt folgen"
 
-#: meinberlin/apps/newsletters/models.py:21
+#: meinberlin/apps/newsletters/models.py:22
 msgid "Users following a project of your organisation"
 msgstr "Nutzer*innen die einem Projekt Ihrer Organisation folgen"
 
-#: meinberlin/apps/newsletters/models.py:22
+#: meinberlin/apps/newsletters/models.py:23
 msgid "Every initiator of your organisation"
 msgstr "Initiator*innen Ihrer Organisation"
 
-#: meinberlin/apps/newsletters/models.py:23
+#: meinberlin/apps/newsletters/models.py:24
 msgid "Every user of the platform"
 msgstr "Alle Nutzer*innen der Plattform"
 
-#: meinberlin/apps/newsletters/models.py:29
-#: meinberlin/apps/platformemails/models.py:16
+#: meinberlin/apps/newsletters/models.py:30
+#: meinberlin/apps/platformemails/models.py:17
 msgid "Sender"
 msgstr "Absender"
 
-#: meinberlin/apps/newsletters/models.py:30
-#: meinberlin/apps/platformemails/models.py:17
+#: meinberlin/apps/newsletters/models.py:31
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:60
+#: meinberlin/apps/platformemails/models.py:18
 msgid "Subject"
 msgstr "Betreff"
 
-#: meinberlin/apps/newsletters/models.py:34
-#: meinberlin/apps/platformemails/models.py:21
+#: meinberlin/apps/newsletters/models.py:35
+#: meinberlin/apps/platformemails/models.py:22
 msgid "Email body"
 msgstr "Inhalt der E-Mail"
 
-#: meinberlin/apps/newsletters/models.py:37
-#: meinberlin/apps/platformemails/models.py:24
+#: meinberlin/apps/newsletters/models.py:38
+#: meinberlin/apps/platformemails/models.py:25
 msgid "Sent"
 msgstr "Senden"
 
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/newsletter_dashboard_form.html:4
 #: meinberlin/apps/newsletters/templates/meinberlin_newsletters/restricted_newsletter_dashboard_form.html:4
-#: meinberlin/apps/users/forms.py:85 meinberlin/apps/users/forms.py:235
+#: meinberlin/apps/users/forms.py:128 meinberlin/apps/users/forms.py:282
 #: meinberlin/templates/a4dashboard/base_dashboard.html:69
 msgid "Newsletter"
 msgstr "Newsletter"
@@ -4179,23 +4680,106 @@ msgstr "Newsletter"
 msgid "Create Newsletter"
 msgstr "Newsletter erstellen"
 
-#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/newsletter_dashboard_form.html:30
-#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/restricted_newsletter_dashboard_form.html:30
-#: meinberlin/apps/platformemails/templates/meinberlin_platformemails/platformemail_form.html:28
-msgid "Send"
-msgstr "Senden"
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/newsletter_dashboard_form.html:55
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/restricted_newsletter_dashboard_form.html:53
+msgid "Send test email to me"
+msgstr "Test-E-Mail an mich senden"
 
-#: meinberlin/apps/newsletters/views.py:137
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/newsletter_dashboard_form.html:80
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/restricted_newsletter_dashboard_form.html:78
+msgid "Newsletter preview"
+msgstr "Newsletter-Vorschau"
+
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/newsletter_dashboard_form.html:85
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/restricted_newsletter_dashboard_form.html:83
+msgid "Loading preview"
+msgstr "Lädt Vorschau"
+
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:6
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:7
+msgid "Back to editing"
+msgstr "Zurück zum Bearbeiten"
+
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:9
+#: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:12
+msgid "Preview device size"
+msgstr "Vorschau in Gerätegröße"
+
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:14
+#: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:17
+msgid "Desktop"
+msgstr "Desktop"
+
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:23
+#: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:26
+msgid "Mobile"
+msgstr "Mobil"
+
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:37
+msgid "Send test email"
+msgstr "Test-E-Mail senden"
+
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:43
+msgid "Send newsletter"
+msgstr "Newsletter verschicken"
+
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:50
+msgid "From"
+msgstr "Von"
+
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:55
+msgid "Reply-To"
+msgstr "Antworten an"
+
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_preview_modal.html:64
+msgid "Recipients"
+msgstr "Empfänger*innen"
+
+#: meinberlin/apps/newsletters/templates/meinberlin_newsletters/partials/newsletter_test_status.html:4
+#, python-format
+msgid "Test email sent to %(email)s."
+msgstr "Test-E-Mail an %(email)s gesendet."
+
+#: meinberlin/apps/newsletters/views.py:76
+#, python-format
+msgid ""
+"This project has %(count)s follower who has opted to receive newsletters. "
+"Your newsletter will be sent to this person."
+msgid_plural ""
+"This project has %(count)s followers who have opted to receive newsletters. "
+"Your newsletter will be sent to these people."
+msgstr[0] ""
+"Diesem Projekt folgt %(count)s Nutzer*in, der/die den Newsletter abonniert "
+"hat. Ihr Newsletter wird an diese Person gesendet."
+msgstr[1] ""
+"Diesem Projekt folgen %(count)s Nutzer*innen, die den Newsletter abonniert "
+"haben. Ihr Newsletter wird an diese Personen gesendet."
+
+#: meinberlin/apps/newsletters/views.py:209
 msgid "Newsletter has been saved and will be sent to the recipients."
 msgstr ""
 "Der Newsletter wurde gespeichert und wird an die Empfänger*innen gesendet."
+
+#: meinberlin/apps/newsletters/views.py:330
+msgid "Please add a subject before sending a test email."
+msgstr ""
+"Bitte geben Sie einen Betreff an, bevor Sie eine Test-E-Mail verschicken."
+
+#: meinberlin/apps/newsletters/views.py:332
+msgid "Your account has no email address."
+msgstr "Ihrem Account ist keine E-Mailadresse hinterlegt."
+
+#: meinberlin/apps/newsletters/views.py:344
+msgid "The test email could not be sent. Please try again."
+msgstr ""
+"Die Test-E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es erneut."
 
 #: meinberlin/apps/offlineevents/dashboard.py:60
 msgid "Date And Time"
 msgstr "Datum und Uhrzeit"
 
 #: meinberlin/apps/offlineevents/forms.py:17
-#: meinberlin/apps/offlineevents/models.py:16
+#: meinberlin/apps/offlineevents/models.py:17
 #: meinberlin/apps/projects/templates/meinberlin_projects/includes/removeable_invite_list.html:8
 msgid "Date"
 msgstr "Datum"
@@ -4216,8 +4800,12 @@ msgstr ""
 "Beschreiben Sie in maximal 30 Zeichen die Art der Veranstaltung, z.B. "
 "Informationsveranstaltung oder 3. öffentlicher Workshop."
 
-#: meinberlin/apps/offlineevents/models.py:18
-#: meinberlin/apps/projects/templates/meinberlin_projects/project_event.html:29
+#: meinberlin/apps/offlineevents/ical.py:24
+msgid "Event"
+msgstr "Veranstaltung"
+
+#: meinberlin/apps/offlineevents/models.py:19
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:36
 msgid "Event type"
 msgstr "Art der Veranstaltung"
 
@@ -4232,6 +4820,12 @@ msgstr "Veranstaltung bearbeiten"
 #: meinberlin/apps/offlineevents/templates/meinberlin_offlineevents/offlineevent_settings_dashboard_form.html:4
 msgid "Edit date and time"
 msgstr "Datum und Uhrzeit bearbeiten"
+
+#: meinberlin/apps/offlineevents/views.py:94
+msgid "The calendar file could not be created. Please try again."
+msgstr ""
+"Die Kalenderdatei konnte nicht erstellt werden. Bitte versuchen Sie es "
+"erneut."
 
 #: meinberlin/apps/organisations/forms.py:22
 msgid "Groups"
@@ -4273,14 +4867,14 @@ msgstr "Änderungen speichern"
 msgid "Organisation successfully updated."
 msgstr "Organisation erfolgreich aktualisiert"
 
-#: meinberlin/apps/plans/dashboard.py:12 meinberlin/apps/plans/forms.py:177
+#: meinberlin/apps/plans/dashboard.py:13 meinberlin/apps/plans/forms.py:177
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_dashboard_list.html:4
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_dashboard_list.html:9
-#: meinberlin/templates/a4dashboard/base_project_list.html:28
+#: meinberlin/templates/a4dashboard/base_project_list.html:27
 msgid "Plans"
 msgstr "Vorhaben"
 
-#: meinberlin/apps/plans/dashboard.py:14
+#: meinberlin/apps/plans/dashboard.py:15
 msgid "Edit Plan"
 msgstr "Vorhaben bearbeiten"
 
@@ -4305,7 +4899,7 @@ msgstr "Themen"
 
 #: meinberlin/apps/plans/exports.py:74
 #: meinberlin/apps/plans/templatetags/react_map_teaser.py:18
-#: meinberlin/apps/plans/views.py:112 meinberlin/apps/projects/admin.py:219
+#: meinberlin/apps/plans/views.py:114 meinberlin/apps/projects/admin.py:219
 #: meinberlin/apps/projects/serializers.py:21
 msgid "City wide"
 msgstr "Gesamtstädtisch"
@@ -4591,8 +5185,8 @@ msgstr "Hier finden Sie ein dekoratives Bild."
 
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_dashboard_list.html:76
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_dashboard_list.html:78
-#: meinberlin/templates/a4dashboard/includes/project_list_item.html:68
-#: meinberlin/templates/a4dashboard/includes/project_list_item.html:70
+#: meinberlin/templates/a4dashboard/includes/project_list_item.html:69
+#: meinberlin/templates/a4dashboard/includes/project_list_item.html:71
 msgid "more"
 msgstr "mehr"
 
@@ -4604,17 +5198,13 @@ msgstr "Dieses Vorhaben ist noch nicht veröffentlicht."
 msgid "Plan details"
 msgstr "Vorhabendetails"
 
-#: meinberlin/apps/plans/templates/meinberlin_plans/plan_detail.html:51
-msgid "Location"
-msgstr "Ort"
-
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_detail.html:78
 msgid "see participation projects"
 msgstr "siehe Beteiligungsprojekte"
 
 #: meinberlin/apps/plans/templates/meinberlin_plans/plan_detail.html:136
-#: meinberlin/templates/a4dashboard/base_project_list.html:7
-#: meinberlin/templates/a4dashboard/base_project_list.html:16
+#: meinberlin/templates/a4dashboard/base_project_list.html:6
+#: meinberlin/templates/a4dashboard/base_project_list.html:15
 #: meinberlin/templates/a4dashboard/project_list.html:9
 msgid "Participation projects"
 msgstr "Beteiligungsprojekte"
@@ -4648,33 +5238,48 @@ msgstr ""
 "Bitte geben Sie an, zu welchem Vorhaben das Projekt gehört. Das Projekt wird "
 "entsprechend in der Vorhabenliste angezeigt."
 
-#: meinberlin/apps/plans/views.py:268
+#: meinberlin/apps/plans/views.py:289
 msgid "The plan was created"
 msgstr "Das Vorhaben wurde angelegt"
 
-#: meinberlin/apps/plans/views.py:293
+#: meinberlin/apps/plans/views.py:314
 msgid "The plan has been updated"
 msgstr "Das Vorhaben wurde aktualisiert"
 
-#: meinberlin/apps/plans/views.py:303
+#: meinberlin/apps/plans/views.py:324
 msgid "The plan has been deleted"
 msgstr "Das Vorhaben wurde gelöscht"
 
-#: meinberlin/apps/plans/views.py:353
+#: meinberlin/apps/plans/views.py:374
 msgid "The plan is already published"
 msgstr "Das Vorhaben wurde bereits veröffentlicht"
 
-#: meinberlin/apps/plans/views.py:361
+#: meinberlin/apps/plans/views.py:382
 msgid "The plan is published."
 msgstr "Das Vorhaben wurde veröffentlicht."
 
-#: meinberlin/apps/plans/views.py:366
+#: meinberlin/apps/plans/views.py:387
 msgid "The plan is already unpublished"
 msgstr "Das Vorhaben wurde bereits depubliziert."
 
-#: meinberlin/apps/plans/views.py:372
+#: meinberlin/apps/plans/views.py:393
 msgid "The plan is unpublished."
 msgstr "Das Vorhaben wurde depubliziert."
+
+#: meinberlin/apps/platformemails/forms.py:13
+msgid ""
+"Use headings to structure longer emails. Start with Heading 1 and do not "
+"skip heading levels. If you add an image, please provide an alternate text. "
+"It serves as a textual description of the image content and is read out by "
+"screen readers. Describe the image in approx. 80 characters. Example: A busy "
+"square with people in summer."
+msgstr ""
+"Verwenden Sie Überschriften, um längere E-Mails zu strukturieren. Beginnen "
+"Sie mit Überschrift 1 und überspringen Sie keine Überschriftsebenen. Wenn "
+"Sie ein Bild hinzufügen, geben Sie bitte einen alternativen Text an. Er "
+"dient als textliche Beschreibung des Bildinhaltes und wird von Screenreadern "
+"vorgelesen. Beschreiben Sie das Bild mit ca. 80 Zeichen. Beispiel: Ein "
+"belebter Platz mit Menschen im Sommer."
 
 #: meinberlin/apps/platformemails/templates/meinberlin_platformemails/platformemail_form.html:4
 #: meinberlin/apps/platformemails/templates/meinberlin_platformemails/platformemail_form.html:8
@@ -5098,9 +5703,11 @@ msgstr "Weiter zur Anmeldung"
 #: meinberlin/apps/users/templates/meinberlin_users/initiator_indicator.html:55
 #: meinberlin/templates/account/login.html:47
 #: meinberlin/templates/account/signup.html:5
-#: meinberlin/templates/account/signup.html:15
-#: meinberlin/templates/account/signup.html:85
-#: meinberlin/templates/navigation_primary.html:134
+#: meinberlin/templates/account/signup/_success.html:9
+#: meinberlin/templates/account/signup/_wizard.html:24
+#: meinberlin/templates/account/signup/_wizard.html:107
+#: meinberlin/templates/account/verification_sent.html:5
+#: meinberlin/templates/navigation_primary.html:147
 #: meinberlin/templates/socialaccount/signup.html:54
 msgid "Register"
 msgstr "Registrieren"
@@ -5127,20 +5734,37 @@ msgstr "Ablehnen"
 #: meinberlin/apps/projects/templates/meinberlin_projects/partials/project_bplan_detail_preview.html:4
 #: meinberlin/apps/projects/templates/meinberlin_projects/partials/project_detail_preview.html:4
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_detail.html:13
-#: meinberlin/apps/projects/templates/meinberlin_projects/project_event.html:9
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_information.html:11
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_results.html:11
 #: meinberlin/templates/a4modules/module_detail.html:20
 msgid "This project has not yet been published."
 msgstr "Dieses Projekt wurde noch nicht veröffentlicht."
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:34
-msgid "Event Type:"
-msgstr "Veranstaltungsart:"
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:41
+msgid "Date and time"
+msgstr "Datum und Uhrzeit"
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:38
-msgid "Date:"
-msgstr "Datum:"
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:43
+#, python-format
+msgid "%(date)s Uhr"
+msgstr "%(date)s Uhr"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:55
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:56
+msgid "Add to calendar"
+msgstr "Zum Kalender hinzufügen"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:66
+msgid "Apple Calendar"
+msgstr "Apple Kalender"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:75
+msgid "Google Calendar"
+msgstr "Google Kalender"
+
+#: meinberlin/apps/projects/templates/meinberlin_projects/module_offline_event_detail.html:92
+msgid "Calendar file (.ics)"
+msgstr "Kalenderdatei (.ics)"
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/participantinvite_detail.html:4
 #: meinberlin/apps/projects/templates/meinberlin_projects/participantinvite_form.html:4
@@ -5179,10 +5803,6 @@ msgstr ""
 "möchten, melden Sie sich ab und folgen Sie dem Einladungslink erneut. Wenn "
 "Sie die Einladung ablehnen, verliert der Link seine Gültigkeit."
 
-#: meinberlin/apps/projects/templates/meinberlin_projects/project_actions.html:6
-msgid "Back"
-msgstr "zurück"
-
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_confirm_delete.html:4
 msgid "Confirm Project Deletion"
 msgstr "Bestätigen Sie die Löschung des Projekts"
@@ -5190,14 +5810,6 @@ msgstr "Bestätigen Sie die Löschung des Projekts"
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_confirm_delete.html:7
 msgid "Are you sure you want to delete the project?"
 msgstr "Sind Sie sicher, dass Sie das Projekt löschen wollen?"
-
-#: meinberlin/apps/projects/templates/meinberlin_projects/project_event.html:24
-msgid "Event Description"
-msgstr "Beschreibung der Veranstaltung"
-
-#: meinberlin/apps/projects/templates/meinberlin_projects/project_event.html:35
-msgid "Date and time"
-msgstr "Datum und Uhrzeit"
 
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_information.html:23
 #: meinberlin/apps/projects/templates/meinberlin_projects/project_information.html:32
@@ -5376,7 +5988,7 @@ msgstr ""
 "Bitte geben Sie eine gültige E-Mail-Adresse ein. Unterschiedliche E-Mail-"
 "Adressen werden durch ein Komma getrennt."
 
-#: meinberlin/apps/users/forms.py:33
+#: meinberlin/apps/users/forms.py:34
 #, python-format
 msgid ""
 "User is member in more than one group in this organisation: %(duplicates)s."
@@ -5389,12 +6001,18 @@ msgstr[1] ""
 "Benutzer gehört in diesen Organisationen mehr als einer Gruppe an: "
 "%(duplicates)s."
 
-#: meinberlin/apps/users/forms.py:83 meinberlin/apps/users/forms.py:139
-#: meinberlin/apps/users/forms.py:233 meinberlin/templates/email_base.html:87
+#: meinberlin/apps/users/forms.py:120 meinberlin/apps/users/forms.py:184
+#: meinberlin/apps/users/forms.py:280 meinberlin/templates/email_base.html:87
 msgid "Terms of use"
 msgstr "Nutzungsbedingungen"
 
-#: meinberlin/apps/users/forms.py:87
+#: meinberlin/apps/users/forms.py:123
+msgid "Please accept the terms of use and privacy policy to continue."
+msgstr ""
+"Bitte akzeptieren Sie die Nutzungsbedingungen und die Datenschutzerklärung, "
+"um fortzufahren."
+
+#: meinberlin/apps/users/forms.py:130
 msgid ""
 "Yes, I would like to receive e-mail newsletters about the projects I am "
 "following. I can undo this at any time in my user account settings."
@@ -5402,7 +6020,7 @@ msgstr ""
 "Ja, ich möchte E-Mail-Newsletter erhalten zu den Projekten, denen ich folge. "
 "Ich kann dies in meinen Nutzerkontoeinstellungen jederzeit rückgängig machen."
 
-#: meinberlin/apps/users/forms.py:96
+#: meinberlin/apps/users/forms.py:139
 msgid ""
 "Yes, I would like to be notified by e-mail about the start and end of "
 "participation opportunities. This applies to all projects I follow. I also "
@@ -5415,31 +6033,31 @@ msgstr ""
 "kommentiert. Ich kann die Benachrichtigungen in meinen "
 "Nutzerkontoeinstellungen anpassen."
 
-#: meinberlin/apps/users/forms.py:110 meinberlin/apps/users/forms.py:259
+#: meinberlin/apps/users/forms.py:153 meinberlin/apps/users/forms.py:306
 #: meinberlin/apps/users/models.py:18
 msgid "Your username will appear publicly next to your posts."
 msgstr "Ihr Benutzername erscheint öffentlich neben Ihren Beiträgen."
 
-#: meinberlin/apps/users/forms.py:113 meinberlin/apps/users/models.py:33
+#: meinberlin/apps/users/forms.py:156 meinberlin/apps/users/models.py:33
 msgid "Email address"
 msgstr "E-Mail-Adresse"
 
-#: meinberlin/apps/users/forms.py:171
+#: meinberlin/apps/users/forms.py:218
 msgid "Email already in use."
 msgstr "E-Mailadresse existiert bereits."
 
-#: meinberlin/apps/users/forms.py:194
+#: meinberlin/apps/users/forms.py:241
 msgid "Username or email"
 msgstr "Benutzername oder E-Mail-Adresse"
 
-#: meinberlin/apps/users/forms.py:237
+#: meinberlin/apps/users/forms.py:284
 msgid ""
 "Yes, I would like to receive e-mail newsletters about the projects I am "
 "following."
 msgstr ""
 "Ja, ich möchte E-Mail-Newsletter erhalten zu den Projekten, denen ich folge."
 
-#: meinberlin/apps/users/forms.py:245
+#: meinberlin/apps/users/forms.py:292
 msgid ""
 "Yes, I would like to be notified by e-mail about the start and end of "
 "participation opportunities. This applies to all projects I follow. I also "
@@ -5489,6 +6107,15 @@ msgstr ""
 "Bitte setzen Sie einen Haken, um den Nutzer aktiv zu schalten. Nehmen Sie "
 "den Haken raus, um den Nutzer inaktiv zu schalten."
 
+#: meinberlin/apps/users/models.py:59
+msgid ""
+"Last time the save-search banner was shown to this user. Used to limit the "
+"banner to once every 30 days."
+msgstr ""
+"Das Banner zum Speichern von Suchanfragen wurde diesem Nutzer zuletzt "
+"angezeigt. Dies dient dazu, die Anzeige des Banners auf einmal alle 30 Tage "
+"zu beschränken."
+
 #: meinberlin/apps/users/templates/meinberlin_users/guest_create.html:5
 #: meinberlin/apps/users/templates/meinberlin_users/guest_create.html:10
 #: meinberlin/apps/users/templates/meinberlin_users/guest_create.html:73
@@ -5517,7 +6144,7 @@ msgstr ""
 "Gastkonto in ein reguläres Konto umwandeln."
 
 #: meinberlin/apps/users/templates/meinberlin_users/guest_create.html:40
-#: meinberlin/templates/account/signup.html:53
+#: meinberlin/templates/account/signup/_wizard.html:76
 #, python-format
 msgid ""
 "I hereby expressly consent to the collection and processing (storage) of my "
@@ -5539,7 +6166,6 @@ msgstr ""
 "gelesen habe und akzeptiere."
 
 #: meinberlin/apps/users/templates/meinberlin_users/guest_create.html:81
-#: meinberlin/templates/account/signup.html:95
 msgid "Already have an account?"
 msgstr "Sie haben bereits ein Konto?"
 
@@ -5704,63 +6330,63 @@ msgstr ""
 "Bitte passen Sie die Anzahl der Codes an. Pro Modul können Sie bis zu {} "
 "Codes erstellen."
 
-#: meinberlin/config/settings/base.py:536
+#: meinberlin/config/settings/base.py:557
 msgid "Pin without icon"
 msgstr "Pin ohne Icon"
 
-#: meinberlin/config/settings/base.py:537
+#: meinberlin/config/settings/base.py:558
 msgid "Diamond"
 msgstr "Diamant"
 
-#: meinberlin/config/settings/base.py:538
+#: meinberlin/config/settings/base.py:559
 msgid "Triangle up"
 msgstr "Dreieck Spitze oben"
 
-#: meinberlin/config/settings/base.py:539
+#: meinberlin/config/settings/base.py:560
 msgid "Triangle down"
 msgstr "Dreieck Spitze unten"
 
-#: meinberlin/config/settings/base.py:540
+#: meinberlin/config/settings/base.py:561
 msgid "Ellipse"
 msgstr "Ellipse"
 
-#: meinberlin/config/settings/base.py:541
+#: meinberlin/config/settings/base.py:562
 msgid "Semi circle"
 msgstr "Halbkreis"
 
-#: meinberlin/config/settings/base.py:542
+#: meinberlin/config/settings/base.py:563
 msgid "Hexagon"
 msgstr "Sechseck"
 
-#: meinberlin/config/settings/base.py:543
+#: meinberlin/config/settings/base.py:564
 msgid "Rhomboid"
 msgstr "Parallelogramm"
 
-#: meinberlin/config/settings/base.py:544
+#: meinberlin/config/settings/base.py:565
 msgid "Star"
 msgstr "Stern"
 
-#: meinberlin/config/settings/base.py:545
+#: meinberlin/config/settings/base.py:566
 msgid "Square"
 msgstr "Quadrat"
 
-#: meinberlin/config/settings/base.py:546
+#: meinberlin/config/settings/base.py:567
 msgid "Octothorpe"
 msgstr "Raute"
 
-#: meinberlin/config/settings/base.py:547
+#: meinberlin/config/settings/base.py:568
 msgid "Rectangle"
 msgstr "Viereck"
 
-#: meinberlin/config/settings/base.py:548
+#: meinberlin/config/settings/base.py:569
 msgid "Circle"
 msgstr "Kreis"
 
-#: meinberlin/config/settings/base.py:549
+#: meinberlin/config/settings/base.py:570
 msgid "Right triangle"
 msgstr "Dreieck Spitze rechts"
 
-#: meinberlin/config/settings/base.py:550
+#: meinberlin/config/settings/base.py:571
 msgid "Zigzag"
 msgstr "ZickZack"
 
@@ -5781,11 +6407,11 @@ msgstr ""
 msgid "This page could not be found."
 msgstr "Diese Seite konnte nicht gefunden werden."
 
-#: meinberlin/templates/500.html:4 meinberlin/templates/base.html:34
+#: meinberlin/templates/500.html:4 meinberlin/templates/base.html:38
 msgid "meinBerlin"
 msgstr "meinBerlin"
 
-#: meinberlin/templates/500.html:9 meinberlin/templates/base.html:48
+#: meinberlin/templates/500.html:9 meinberlin/templates/base.html:52
 msgid "Skip to content "
 msgstr "Zum Inhalt springen"
 
@@ -5987,6 +6613,13 @@ msgstr "Projekt bereit zur Veröffentlichung"
 msgid "Project not ready for publication"
 msgstr "Projekt noch nicht bereit zur Veröffentlichung"
 
+#: meinberlin/templates/a4dashboard/includes/preview.html:13
+#: meinberlin/templates/a4dashboard/includes/preview.html:37
+#: meinberlin/templates/a4dashboard/includes/project_list_item.html:51
+#: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:39
+msgid "View Live"
+msgstr "Live ansehen"
+
 #: meinberlin/templates/a4dashboard/includes/progress.html:40
 msgid "Are you sure you want to publish your project?"
 msgstr "Möchten Sie Ihr Projekt veröffentlichen?"
@@ -6109,6 +6742,96 @@ msgstr ""
 "Merkmal hinzufügen, damit Merkmale automatisch in der Anzeige der Ideen "
 "erscheinen. Die Liste aller Ideen kann nach Merkmalen gefiltert werden."
 
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:8
+msgid "Reply to"
+msgstr "Antworten an"
+
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:21
+msgid "View More"
+msgstr "Mehr anzeigen"
+
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:22
+msgid "View Less"
+msgstr "Weniger anzeigen"
+
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:58
+msgid "Deleted by moderator"
+msgstr "Von der Moderation gelöscht"
+
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:65
+msgid "Marked as resolved by"
+msgstr "Als erledigt markiert von"
+
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:69
+msgid "Moderator"
+msgstr "Moderator"
+
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:135
+msgid "Do you really want to delete this comment?"
+msgstr "Möchten Sie diesen Kommentar wirklich löschen?"
+
+#: meinberlin/templates/a4moderation/includes/moderation_item.html:135
+msgid "Do you really want to delete this contribution?"
+msgstr "Möchten Sie diesen Beitrag wirklich löschen?"
+
+#: meinberlin/templates/a4moderation/includes/moderation_item_header.html:13
+msgid "commented on"
+msgstr "hat kommentiert zu"
+
+#: meinberlin/templates/a4moderation/includes/moderation_item_header.html:15
+msgid "submitted the idea at"
+msgstr "hat die Idee eingereicht bei"
+
+#: meinberlin/templates/a4moderation/includes/moderation_item_header.html:22
+msgid "More actions"
+msgstr "Weitere Aktionen"
+
+#: meinberlin/templates/a4moderation/includes/moderation_item_header.html:54
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:94
+msgid "reports"
+msgstr "Meldungen"
+
+#: meinberlin/templates/a4moderation/includes/moderation_toolbar.html:19
+msgid "Ideas"
+msgstr "Ideen"
+
+#: meinberlin/templates/a4moderation/includes/moderation_toolbar.html:24
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:31
+msgid "Sort"
+msgstr "Sortieren"
+
+#: meinberlin/templates/a4moderation/includes/pagination.html:33
+#: meinberlin/templates/a4moderation/includes/project_pagination.html:25
+#, python-format
+msgid "Page %(page)s"
+msgstr "Seite %(page)s"
+
+#: meinberlin/templates/a4moderation/includes/pagination.html:34
+#: meinberlin/templates/a4moderation/includes/project_pagination.html:26
+msgid "Page"
+msgstr "Seite"
+
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:17
+msgid "Search projects"
+msgstr "Projekte suchen"
+
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:33
+msgid "Recently reported"
+msgstr "Zuletzt gemeldet"
+
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:90
+msgid "Open contributions"
+msgstr "Offene Beiträge"
+
+#: meinberlin/templates/a4moderation/moderation_dashboard.html:99
+#, python-format
+msgid "%(days)s days left"
+msgstr "noch %(days)s Tage"
+
+#: meinberlin/templates/a4moderation/moderation_project.html:14
+msgid "Moderation overview"
+msgstr "Moderationsübersicht"
+
 #: meinberlin/templates/a4modules/includes/module_detail_phase.html:17
 msgid ""
 "This project is not publicly visible. Only invited users can see content and "
@@ -6164,10 +6887,6 @@ msgstr "Mehr aus diesem Projekt"
 #: meinberlin/templates/account/auth_modal.html:4
 msgid "Login or register"
 msgstr "Anmelden oder Registrieren"
-
-#: meinberlin/templates/account/auth_modal.html:6
-msgid "Hide password"
-msgstr "Passwort verbergen"
 
 #: meinberlin/templates/account/email.html:5
 msgid "Email Addresses"
@@ -6320,9 +7039,45 @@ msgstr ""
 msgid "Your password is now changed."
 msgstr "Ihr Passwort wurde erfolgreich geändert."
 
-#: meinberlin/templates/account/signup.html:89
+#: meinberlin/templates/account/signup/_footer.html:4
+msgid "Already registered or want to continue without an account?"
+msgstr "Bereits registriert oder ohne Konto weiter?"
+
+#: meinberlin/templates/account/signup/_footer.html:7
 msgid "Or continue as a guest"
 msgstr "Oder als Gast fortfahren"
+
+#: meinberlin/templates/account/signup/_success.html:12
+msgid "Almost there!"
+msgstr "Fast geschafft!"
+
+#: meinberlin/templates/account/signup/_success.html:15
+#, python-format
+msgid ""
+"We have sent an e-mail to <a href=\"mailto:%(email)s\">%(email)s</a>. Please "
+"click the link in the e-mail to complete your registration."
+msgstr ""
+"Wir haben Ihnen eine E-Mail an <a href=\"mailto:%(email)s\">%(email)s</a> "
+"gesendet. Bitte klicken Sie auf den Link in der E-Mail, um Ihre "
+"Registrierung abzuschließen."
+
+#: meinberlin/templates/account/signup/_success.html:17
+msgid ""
+"We have sent you an e-mail. Please click the link in the e-mail to complete "
+"your registration."
+msgstr ""
+"Wir haben Ihnen eine E-Mail gesendet. Bitte klicken Sie auf den Link in der "
+"E-Mail, um Ihre Registrierung abzuschließen."
+
+#: meinberlin/templates/account/signup/_wizard.html:11
+msgctxt "registration"
+msgid "Back"
+msgstr "Zurück"
+
+#: meinberlin/templates/account/signup/_wizard.html:15
+#, python-format
+msgid "Step %(current)s of %(total)s"
+msgstr "Schritt %(current)s von %(total)s"
 
 #: meinberlin/templates/base_errors.html:4
 msgid "Error"
@@ -6455,65 +7210,53 @@ msgid "Sind Sie sicher dass Sie das Projekt '%(project_name)s' löschen wollen?"
 msgstr ""
 "Sind Sie sicher dass Sie das Projekt '%(project_name)s' löschen wollen?"
 
-#: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:12
-msgid "Preview device size"
-msgstr "Vorschau in Gerätegröße"
-
-#: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:17
-msgid "Desktop"
-msgstr "Desktop"
-
-#: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:26
-msgid "Mobile"
-msgstr "Mobil"
-
-#: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:35
+#: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:45
 msgid "Close preview mode"
 msgstr "Vorschaufenster schließen"
 
-#: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:43
+#: meinberlin/templates/meinberlin_projects/partials/project_preview_modal_htmx.html:54
 msgid "Project preview"
 msgstr "Projektvorschau"
 
-#: meinberlin/templates/navigation_primary.html:27
+#: meinberlin/templates/navigation_primary.html:44
 msgid "FAQ & Support"
 msgstr "FAQ & Support"
 
-#: meinberlin/templates/navigation_primary.html:43
-#: meinberlin/templates/navigation_primary.html:111
+#: meinberlin/templates/navigation_primary.html:60
+#: meinberlin/templates/navigation_primary.html:124
 msgid "Create an account"
 msgstr "Account erstellen"
 
-#: meinberlin/templates/navigation_primary.html:61
+#: meinberlin/templates/navigation_primary.html:78
 msgid "Notification Settings"
 msgstr "Benachrichtigungsoptionen"
 
-#: meinberlin/templates/navigation_primary.html:69
+#: meinberlin/templates/navigation_primary.html:82
 msgid "Searchprofiles"
 msgstr "Gespeicherte Suchen"
 
-#: meinberlin/templates/navigation_primary.html:74
+#: meinberlin/templates/navigation_primary.html:87
 msgid "Kiez Selection"
 msgstr "Kiezauswahl"
 
-#: meinberlin/templates/navigation_primary.html:95
+#: meinberlin/templates/navigation_primary.html:108
 msgid "Platform Mail"
 msgstr "Plattform-Mail"
 
-#: meinberlin/templates/navigation_primary.html:106
+#: meinberlin/templates/navigation_primary.html:119
 msgid "Account"
 msgstr "Konto"
 
-#: meinberlin/templates/navigation_primary.html:115
-#: meinberlin/templates/navigation_primary.html:118
+#: meinberlin/templates/navigation_primary.html:128
+#: meinberlin/templates/navigation_primary.html:131
 msgid "Log out"
 msgstr "Abmelden"
 
-#: meinberlin/templates/navigation_primary.html:127
+#: meinberlin/templates/navigation_primary.html:140
 msgid "Log in"
 msgstr "Anmelden"
 
-#: meinberlin/templates/navigation_primary.html:137
+#: meinberlin/templates/navigation_primary.html:150
 msgid "Forgot Password?"
 msgstr "Passwort vergessen?"
 

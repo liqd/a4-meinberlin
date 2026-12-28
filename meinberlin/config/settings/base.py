@@ -94,6 +94,7 @@ INSTALLED_APPS = (
     "adhocracy4.labels",
     "adhocracy4.maps",
     "adhocracy4.maps_react",
+    "adhocracy4.moderation",
     "adhocracy4.modules",
     "adhocracy4.organisations",
     "adhocracy4.phases",
@@ -332,6 +333,10 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 LOGIN_URL = "account_login"
 LOGIN_REDIRECT_URL = "/"
 
+# Comments: the meinBerlin design has no placeholder inside the textarea.
+# adhocracy4 defaults to the shared "Share your thoughts" placeholder.
+A4_COMMENTS_SHOW_PLACEHOLDER = False
+
 # Guest users (django-guest-user)
 A4_ENABLE_GUEST_USERS = True
 GUEST_USER_NAME_SUFFIX_DIGITS = 5
@@ -411,6 +416,7 @@ BLEACH_LIST = {
     "collapsible-image-editor": {
         "tags": [
             "a",
+            "br",
             "div",
             "em",
             "figcaption",
@@ -438,6 +444,7 @@ BLEACH_LIST = {
         "styles": [
             "aspect-ratio",
             "float",
+            "font-size",
             "height",
             "margin",
             "margin-bottom",
@@ -461,10 +468,11 @@ BLEACH_LIST = {
 }
 
 # Email bodies (newsletters, platform emails) may additionally contain
-# headings. Derived from "image-editor" so both profiles stay in sync.
+# headings and soft line breaks. Derived from "image-editor" so both
+# profiles stay in sync.
 BLEACH_LIST["email-editor"] = {
     **BLEACH_LIST["image-editor"],
-    "tags": sorted(BLEACH_LIST["image-editor"]["tags"] + ["h2", "h3", "h4"]),
+    "tags": sorted(BLEACH_LIST["image-editor"]["tags"] + ["br", "h2", "h3", "h4"]),
 }
 
 # adhocracy4
@@ -501,6 +509,11 @@ A4_REPORTABLES = (
     ("meinberlin_mapideas", "mapidea"),
     ("meinberlin_budgeting", "proposal"),
     ("meinberlin_kiezkasse", "proposal"),
+)
+
+A4_MODERATION_ITEMABLES = (
+    ("meinberlin_ideas", "idea"),
+    ("meinberlin_mapideas", "mapidea"),
 )
 
 A4_ACTIONABLES = (
@@ -566,6 +579,7 @@ A4_MAPBOX_TOKEN = ""
 A4_MAP_ATTRIBUTION = "&copy; 2024 basemap.de / BKG | Datenquellen: &copy; GeoBasis-DE"
 A4_PROJECT_TOPICS = "meinberlin.apps.contrib.enums.TopicEnum"
 A4_POLL_QUESTION_IMAGES = True
+A4_POLL_ENABLE_LIKERT = True
 
 A4_BLUEPRINT_TYPES = [
     ("BS", "brainstorming"),
@@ -603,6 +617,12 @@ CAPTCHA_URL = ""
 def add_csp_nonce_to_policies(settings_globals):
     """Add django-csp's per-request nonce to the effective CSP directives."""
     from csp.constants import NONCE
+    from csp.constants import UNSAFE_INLINE
+
+    directive_fallbacks = {
+        "script-src-elem": ("script-src", "default-src"),
+        "style-src-elem": ("style-src", "default-src"),
+    }
 
     for setting_name in (
         "CONTENT_SECURITY_POLICY",
@@ -612,10 +632,19 @@ def add_csp_nonce_to_policies(settings_globals):
         if not policy:
             continue
         directives = policy.setdefault("DIRECTIVES", {})
-        for directive in ("script-src-elem", "style-src-elem"):
+        for directive, fallbacks in directive_fallbacks.items():
             values = directives.get(directive)
             if values is None:
-                values = ["'self'"]
+                inherited = next(
+                    (directives[name] for name in fallbacks if name in directives),
+                    None,
+                )
+                if inherited is None:
+                    values = ["'self'"]
+                elif isinstance(inherited, str):
+                    values = [inherited]
+                else:
+                    values = list(inherited)
                 directives[directive] = values
             elif isinstance(values, str):
                 values = [values]
@@ -623,8 +652,11 @@ def add_csp_nonce_to_policies(settings_globals):
             elif not isinstance(values, list):
                 values = list(values)
                 directives[directive] = values
-            if NONCE not in values:
-                values.append(NONCE)
+            # Browsers ignore 'unsafe-inline' when a nonce is present, which
+            # would block inline scripts or styles on pages that rely on it.
+            if NONCE in values or UNSAFE_INLINE in values:
+                continue
+            values.append(NONCE)
 
 
 # Celery configuration

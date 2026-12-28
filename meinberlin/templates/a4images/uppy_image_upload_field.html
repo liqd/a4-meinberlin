@@ -1,0 +1,37 @@
+{% load i18n %}
+
+{% comment %}
+meinBerlin override of the adhocracy4 Uppy field.
+
+adhocracy4 owns the upload behaviour and provides a dropzone template by
+default (used by aplus). meinBerlin keeps the compact upload row used by the
+platform: the existing image widget stays visible and the shared Uppy trigger
+is moved into its action parent by the a4 JavaScript.
+{% endcomment %}
+
+<div class="uppy-image-upload-field{% if field.value and not field.field.required %} has-image{% endif %}">
+    {% if form_field_template %}
+        {% include form_field_template with field=field %}
+    {% else %}
+        {{ field }}
+    {% endif %}
+    <button
+        type="button"
+        class="{{ trigger_class|default:'btn btn--primary' }} upload-wrapper__action input-group__after uppy-image-upload-field__trigger"
+        data-uppy-trigger
+    >
+        <i class="fas fa-cloud-upload-alt" aria-hidden="true"></i>
+        <span class="visually-hidden">{% translate "Upload a picture" %}</span>
+    </button>
+    <div
+        data-uppy-image-upload
+        data-input-id="{{ field.id_for_label }}"
+        data-note="{% translate 'Images are resized and compressed automatically before you save the form.' %}"
+        {% if aspect_ratio %}data-aspect-ratio="{{ aspect_ratio }}"{% endif %}
+        {% if output_width %}data-output-width="{{ output_width }}"{% endif %}
+        {% if output_height %}data-output-height="{{ output_height }}"{% endif %}
+        {% if max_width %}data-max-width="{{ max_width }}"{% endif %}
+        {% if max_height %}data-max-height="{{ max_height }}"{% endif %}
+        hidden
+    ></div>
+</div>

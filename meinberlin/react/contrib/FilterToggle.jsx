@@ -24,7 +24,7 @@ export const FilterToggle = (props) => {
           />
           <span id="span-id" className="visually-hidden">{showFiltersString}</span>
           {btnString}
-        </button> // eslint-disable-line react/jsx-closing-tag-location
+        </button> // eslint-disable-line @stylistic/jsx-closing-tag-location
         : <button
             className="btn btn--icon btn--light"
             type="button"
@@ -37,7 +37,7 @@ export const FilterToggle = (props) => {
           />
           <span id="span-id" className="visually-hidden">{hideFiltersString}</span>
           {btnString}
-          {/* eslint-disable-next-line react/jsx-closing-tag-location */}
+          {/* eslint-disable-next-line @stylistic/jsx-closing-tag-location */}
         </button>}
     </>
 

@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-// eslint-disable-next-line space-before-function-paren -- linter erroneously treating this like anonymous function
+// eslint-disable-next-line @stylistic/space-before-function-paren -- linter erroneously treating this like anonymous function
   function toggleDropdown(element, button) {
     const isOpen = element.style.display === 'block' || element.classList.contains('active')
     if (isOpen) {

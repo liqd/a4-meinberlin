@@ -1,0 +1,4 @@
+{% load react_map_tags %}
+
+{% react_choose_point_with_layer module polygon point name %}
+<input id="id_{{ name }}" type="hidden" name="{{ name }}" {% if point %}value="{{ point }}"{% endif %}>

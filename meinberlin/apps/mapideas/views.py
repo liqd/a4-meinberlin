@@ -66,6 +66,9 @@ class MapIdeaCreateView(idea_views.AbstractIdeaCreateView):
     permission_required = "meinberlin_mapideas.add_mapidea"
     template_name = "meinberlin_mapideas/mapidea_create_form.html"
 
+    def get_success_url(self):
+        return f"{self.object.get_absolute_url()}?created=1"
+
 
 class MapIdeaUpdateView(idea_views.AbstractIdeaUpdateView):
     model = models.MapIdea

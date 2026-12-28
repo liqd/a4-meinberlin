@@ -4,6 +4,10 @@
     }
 }
 
+.a4-choose-point-map > .a4-address-search {
+    margin-bottom: 0.5 * $spacer;
+}
+
 .a4-address-search__search-form {
     @extend .searchform-slot
 }

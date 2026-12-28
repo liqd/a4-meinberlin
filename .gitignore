@@ -24,6 +24,7 @@ coverage/
 *.pot
 
 # Environments
+.venv/
 venv/
 /venv
 /pyvenv.cfg
@@ -33,6 +34,8 @@ venv/
 # Node
 node_modules/
 npm-debug.log*
+.pnpm-debug.log*
+package-lock.json
 /webpack-stats.json
 
 # IDEs
@@ -46,7 +49,6 @@ opencode.json
 .env.playwright.example
 .playwright-mcp/
 .testmondata
-e2e/
 test-results/
 
 # Django databases
@@ -73,3 +75,6 @@ media/
 
 # sass
 .sass-cache
+
+# CodeRabbit local review output
+.coderabbit/

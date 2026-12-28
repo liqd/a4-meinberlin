@@ -61,6 +61,20 @@ function updatePills (container, categoryDetails) {
 function updateSubmit (container, allMet) {
   const form = container.closest('form')
   if (!form) return
+
+  // Inside a step wizard the next button is shared by all steps, so disabling
+  // it here would also block the first step. Use native constraint validation
+  // instead; the wizard checks it when advancing and on submit.
+  if (form.hasAttribute('data-step-wizard')) {
+    const input = findField(container, 'data-password-input')
+    if (input) {
+      input.setCustomValidity(
+        allMet ? '' : container.getAttribute('data-invalid-message') || ''
+      )
+    }
+    return
+  }
+
   const submit = form.querySelector('[type="submit"]')
   if (submit) submit.disabled = !allMet
 }
@@ -91,6 +105,10 @@ export function update (container) {
 function syncVisibility (container) {
   const input = findField(container, 'data-password-input')
   if (!input) return
+  if (container.hasAttribute('data-always-visible')) {
+    container.hidden = false
+    return
+  }
   const focused = document.activeElement === input
   container.hidden = !(focused || input.value.length > 0)
 }
@@ -112,7 +130,12 @@ function bindContainer (container) {
     update(container)
     syncVisibility(container)
   })
+  input.addEventListener('change', function () {
+    update(container)
+    syncVisibility(container)
+  })
   input.addEventListener('blur', function () {
+    update(container)
     syncVisibility(container)
   })
 

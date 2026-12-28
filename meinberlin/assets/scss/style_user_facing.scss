@@ -10,6 +10,15 @@
 @import "~bootstrap/scss/maps"; // to be deleted after menues changes
 @import "~bootstrap/scss/mixins"; // to be deleted after menues changes
 
+// The shared multi step form wizard lives in adhocracy4. Map its design tokens
+// to the meinBerlin palette before importing it.
+$brand-primary: $primary;
+$brand-danger: $text-error;
+$text-color: $text-base;
+$breakpoint: $breakpoint-palm;
+$font-family-serif: $font-family-base;
+
+
 // New styles begin
 @import "../berlin_css/berlin_marketing";
 
@@ -32,6 +41,8 @@
 @import "components_user_facing/content-footer";
 @import "components_user_facing/details";
 @import "components_user_facing/dropdown";
+@import "components_user_facing/event_calendar";
+@import "components_user_facing/event_details";
 @import "components_user_facing/figures-box";
 @import "components_user_facing/follow_suggestion";
 @import "components_user_facing/form-submit-flex-end";
@@ -49,6 +60,7 @@
 @import "components_user_facing/moderator_feedback";
 @import "components_user_facing/moderator_notes";
 @import "components_user_facing/moderator_status";
+@import "components_user_facing/moderation";
 @import "components_user_facing/notifications";
 @import "components_user_facing/narrow-wrapper";
 @import "components_user_facing/navigation-meta";
@@ -58,10 +70,24 @@
 @import "components_user_facing/phase_info";
 @import "components_user_facing/pill";
 @import "components_user_facing/rating";
+@import "components_user_facing/save-search-banner";
 @import "components_user_facing/search-profiles";
 @import "components_user_facing/searchform-slot";
 @import "components_user_facing/stat-items";
+
+// The multi step form wizard lives in adhocracy4. Map its design tokens onto
+// the meinBerlin palette before importing the shared styles.
+$brand-primary: $primary;
+$brand-danger: $text-error;
+$text-color: $text-base;
+$breakpoint: $breakpoint-palm;
+$font-family-serif: $font-family-base;
+
+@import "~adhocracy4/adhocracy4/static/step_wizard";
+@import "components_user_facing/step-wizard";
+
 @import "components_user_facing/service-panel";
+@import "components_user_facing/signup-wizard";
 @import "components_user_facing/sticky_cta";
 @import "components_user_facing/tabnavigation";
 @import "components_user_facing/teaser-block";

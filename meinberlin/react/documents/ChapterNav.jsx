@@ -1,5 +1,5 @@
 const React = require('react')
-const FlipMove = require('react-flip-move').default
+const { useAutoAnimate } = require('@formkit/auto-animate/react')
 const django = require('django')
 const ChapterNavItem = require('./ChapterNavItem')
 const chapterNavigationStr = django.gettext('Chapter navigation')
@@ -7,9 +7,10 @@ const addChapterStr = django.gettext('Add a new chapter')
 
 const ChapterNav = (props) => {
   const activeKey = props.activeChapter.id || props.activeChapter.key
+  const [listRef] = useAutoAnimate({ easing: 'cubic-bezier(0.25, 0.5, 0.75, 1)' })
   return (
     <nav aria-label={chapterNavigationStr}>
-      <FlipMove easing="cubic-bezier(0.25, 0.5, 0.75, 1)" typeName="ol" className="u-list-reset">
+      <ol ref={listRef} className="u-list-reset">
         {
           props.chapters.map((chapter, index, arr) => {
             const key = chapter.id || chapter.key
@@ -29,7 +30,7 @@ const ChapterNav = (props) => {
             )
           })
         }
-      </FlipMove>
+      </ol>
 
       <p>
         <button

@@ -3,9 +3,8 @@ from django.apps import apps
 from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
-from adhocracy4.projects.models import Project
-
 from . import models
+from .scoping import projects_for_user
 
 Organisation = apps.get_model(settings.A4_ORGANISATIONS_MODEL)
 
@@ -38,7 +37,10 @@ class NewsletterForm(forms.ModelForm):
         }
 
     class Media:
-        js = ("ckeditor_heading_shortcuts.js",)
+        js = (
+            "ckeditor_heading_shortcuts.js",
+            "newsletter_recipient_count.js",
+        )
 
     def __init__(self, user=None, organisation=None, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -53,13 +55,13 @@ class NewsletterForm(forms.ModelForm):
             widget=forms.RadioSelect(),
         )
 
-        project_qs = Project.objects
-        if organisation:
-            project_qs = Project.objects.filter(organisation=organisation.id)
+        project_qs = projects_for_user(user, organisation)
 
         self.fields["project"] = forms.ModelChoiceField(
             label=_("Project"), queryset=project_qs, required=False, empty_label=None
         )
+        project_field = self.fields["project"]
+        project_field.widget.attrs["aria-describedby"] = "newsletter-recipient-count"
 
         self.fields["organisation"] = forms.ModelChoiceField(
             label=_("Organisation"),
@@ -93,27 +95,24 @@ class RestrictedNewsletterForm(forms.ModelForm):
         }
 
     class Media:
-        js = ("ckeditor_heading_shortcuts.js",)
+        js = (
+            "ckeditor_heading_shortcuts.js",
+            "newsletter_recipient_count.js",
+        )
 
     def __init__(self, user=None, organisation=None, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
         self.fields["receivers"].widget = forms.HiddenInput()
 
-        project_qs = Project.objects
-        if organisation:
-            project_qs = Project.objects.filter(organisation=organisation.id)
-            if user and not user.is_superuser:
-                user_groups = user.groups.all()
-                org_groups = organisation.groups.all()
-                shared_groups = user_groups & org_groups
-                group = shared_groups.distinct().first()
-                project_qs = project_qs.filter(group=group)
+        project_qs = projects_for_user(user, organisation)
 
         self.fields["project"] = forms.ModelChoiceField(
             label=_("Project"), queryset=project_qs, required=False, empty_label=None
         )
-        self.fields["project"].label = _(
+        project_field = self.fields["project"]
+        project_field.widget.attrs["aria-describedby"] = "newsletter-recipient-count"
+        project_field.label = _(
             "Receivers are all users " "which follow the following project:"
         )
 

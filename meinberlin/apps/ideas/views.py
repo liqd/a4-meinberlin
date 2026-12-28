@@ -143,6 +143,9 @@ class IdeaCreateView(AbstractIdeaCreateView):
     permission_required = "meinberlin_ideas.add_idea"
     template_name = "meinberlin_ideas/idea_create_form.html"
 
+    def get_success_url(self):
+        return f"{self.object.get_absolute_url()}?created=1"
+
 
 class AbstractIdeaUpdateView(
     ProjectMixin, rules_mixins.PermissionRequiredMixin, generic.UpdateView
@@ -238,19 +241,23 @@ class AbstractIdeaModerateView(
         if not feedback_text.pk:
             feedback_text.creator = self.request.user
 
+        content_changed = (
+            "moderator_status" in forms["moderateable"].changed_data
+            or "feedback_text" in forms["feedback_text"].changed_data
+        )
+
         with transaction.atomic():
             feedback_text.save()
             moderateable.moderator_feedback_text = feedback_text
+            if content_changed:
+                moderateable.is_reviewed = True
             moderateable.save()
             # FIXME: remove "if"-condition when form used for all ideas
             if remark:
                 remark.item = moderateable
                 remark.save()
 
-            if (
-                "moderator_status" in forms["moderateable"].changed_data
-                or "feedback_text" in forms["feedback_text"].changed_data
-            ):
+            if content_changed:
                 NotifyCreatorOrContactOnModeratorFeedback.send(self.object)
         return objects
 

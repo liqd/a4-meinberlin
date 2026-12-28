@@ -1,0 +1,20 @@
+{% load i18n %}
+
+<div class="step-wizard-header">
+    <a href="{{ back_url }}" class="step-wizard-header__back" data-step-wizard-back-link data-wizard-anchor>
+        <i class="fa fa-arrow-left" aria-hidden="true"></i>
+        {% translate 'Back' %}
+    </a>
+
+    <div class="step-wizard-intro">
+        <h1 class="step-wizard-intro__title">{{ title }}</h1>
+        <div class="step-wizard-intro__details">
+            <h2 class="step-wizard-intro__module">{{ module.name }}</h2>
+            {% if module.description %}
+                <p class="step-wizard-intro__description">{{ module.description }}</p>
+            {% else %}
+                <p class="step-wizard-intro__description">{{ project.description }}</p>
+            {% endif %}
+        </div>
+    </div>
+</div>

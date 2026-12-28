@@ -13,6 +13,11 @@
 
 {% block content %}
     <div id="layout-grid__area--maincontent">
+        {% if request.GET.created == '1' %}
+            {% translate 'Your idea has been created.' as success_headline %}
+            {% translate 'You can edit it anytime: click the ⋯ menu and choose Edit.' as success_message %}
+            {% include 'meinberlin_contrib/components/alert.html' with alert_headline=success_headline alert_message=success_message alert_type='success' %}
+        {% endif %}
         {% if object.is_archived %}
             {% translate 'This idea has been archived.' as archived_message %}
             {% translate 'Archived' as archived_title %}

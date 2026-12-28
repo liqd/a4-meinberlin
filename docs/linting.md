@@ -97,7 +97,7 @@ It is run as part of the commit hook and checks all staged code. It can also be
 invoked manually via `npm run lint` to check the code and via `npm run lint-fix`
 to attempt to automatically fix issues in all js files.
 
-For configuration specifics see the eslint config file `.eslintrc`.
+For configuration specifics see the eslint config file `eslint.config.mjs`.
 
 For details on eslint see https://github.com/eslint/eslint
 

@@ -1,6 +1,6 @@
 import React from 'react'
 import django from 'django'
-import { useParams } from 'react-router-dom'
+import { useParams } from 'react-router'
 import Kiezradar from './Kiezradar'
 import { alert as Alert } from 'adhocracy4'
 

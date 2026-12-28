@@ -1,6 +1,6 @@
 .block {
     margin-bottom: 2.8em;
-    page-break-inside: avoid;
+    break-inside: avoid;
 }
 
 .block--cta {
@@ -202,7 +202,7 @@
 }
 
 .block--map-teaser_background {
-    background-image: radial-gradient($white-shadow, rgba(0, 0, 0, 0));
+    background-image: radial-gradient($white-shadow, rgb(0, 0, 0, 0));
     border-radius: 100px;
     text-align: center;
 }

@@ -1,4 +1,5 @@
 import pytest
+from bs4 import BeautifulSoup
 from django.conf import settings
 from django.test import override_settings
 from django.urls import reverse
@@ -7,8 +8,121 @@ from meinberlin.apps.users.models import User
 
 
 @pytest.mark.django_db
-def test_signup_renders_password_criteria(client):
+def test_signup_renders_first_step(client):
     resp = client.get(reverse("account_signup"))
+    assert resp.status_code == 200
+
+    soup = BeautifulSoup(resp.content, "html.parser")
+    block = soup.select_one("#signup-wizard")
+    assert block is not None
+    step = block.select_one("[data-step]")
+    assert step["data-step"] == "1"
+    assert step.select_one(".step-wizard__segment.is-active")
+    assert not step.select_one(".signup-wizard__back")
+    step_label = step.select_one(".signup-step__top .a4-sr-only").get_text()
+    assert "1" in step_label
+    assert "3" in step_label
+
+    form = step.find("form")
+    assert form is not None
+    assert form["hx-post"] == reverse("account_signup")
+    assert form["hx-target"] == "#signup-wizard"
+    assert form.find(attrs={"name": "email"})
+    assert form.find(attrs={"name": "username"})
+    assert not form.find(attrs={"name": "password1"})
+    assert not form.find(attrs={"name": "terms_of_use"})
+
+
+@pytest.mark.django_db
+def test_signup_wizard_moves_to_password_step(client):
+    resp = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "mail@example.com",
+            "username": "dauser",
+        },
+    )
+    assert resp.status_code == 200
+
+    soup = BeautifulSoup(resp.content, "html.parser")
+    step = soup.select_one("#signup-wizard [data-step]")
+    assert step["data-step"] == "2"
+    assert step.find(attrs={"name": "password1"})
+    assert step.find(attrs={"name": "password2"})
+    assert step.find(attrs={"data-password-criteria": True})
+    username = step.find("input", {"name": "username", "type": "hidden"})
+    assert username is not None
+    assert username["value"] == "dauser"
+    step_label = step.select_one(".signup-step__top .a4-sr-only").get_text()
+    assert "2" in step_label
+    assert "3" in step_label
+    back = step.find("a", class_="signup-wizard__back")
+    assert back is not None
+    assert back["href"].endswith("?step=1")
+
+
+@pytest.mark.django_db
+def test_signup_password_error_keeps_username_for_criteria(client):
+    client.post(
+        reverse("account_signup"),
+        {"signup_step": "1", "email": "mail@example.com", "username": "dauser"},
+    )
+    resp = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "2",
+            "password1": "Longenough1!",
+            "password2": "Different1!",
+        },
+    )
+    assert resp.status_code == 200
+
+    soup = BeautifulSoup(resp.content, "html.parser")
+    step = soup.select_one('#signup-wizard [data-step="2"]')
+    username = step.find("input", {"name": "username", "type": "hidden"})
+    assert username["value"] == "dauser"
+
+
+@pytest.mark.django_db
+def test_signup_footer_keeps_next_parameter(client):
+    resp = client.get(reverse("account_signup") + "?next=/projects/")
+    assert resp.status_code == 200
+
+    soup = BeautifulSoup(resp.content, "html.parser")
+    footer_links = soup.select(".narrow-wrapper__footer a")
+    assert any("next=%2Fprojects%2F" in a["href"] for a in footer_links)
+
+
+@pytest.mark.django_db
+def test_signup_renders_server_errors_inside_their_step(client):
+    resp = client.post(
+        reverse("account_signup"),
+        {
+            "username": "dauser",
+            "email": "mail@example.com",
+            "password1": "Longenough1!",
+            "password2": "Longenough1!",
+            "captcha": "testpass:0",
+        },
+    )
+
+    soup = BeautifulSoup(resp.content, "html.parser")
+    step_three = soup.select_one('[data-step="3"]')
+    assert step_three.select_one(".errorlist, .alert--danger")
+    assert step_three.find(attrs={"name": "terms_of_use"}).get("aria-invalid") == "true"
+
+
+@pytest.mark.django_db
+def test_signup_renders_password_criteria(client):
+    resp = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "mail@example.com",
+            "username": "dauser",
+        },
+    )
     assert resp.status_code == 200
     content = resp.content.decode()
     assert "data-password-criteria" in content
@@ -17,6 +131,153 @@ def test_signup_renders_password_criteria(client):
     assert 'data-criterion="length"' in content
     assert 'data-criterion="username"' in content
     assert 'data-criterion="categories"' in content
+
+
+@pytest.mark.django_db
+def test_signup_final_step_carries_staged_credentials(client):
+    client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "staged@example.com",
+            "username": "stageduser",
+        },
+    )
+    resp = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "2",
+            "password1": "Longenough1!",
+            "password2": "Longenough1!",
+        },
+    )
+    assert resp.status_code == 200
+
+    wizard_data = client.session["signup_wizard"]
+    assert "password1" not in wizard_data
+    assert "password2" not in wizard_data
+
+    soup = BeautifulSoup(resp.content, "html.parser")
+    step_three = soup.select_one('[data-step="3"]')
+    hidden_email = step_three.find("input", {"name": "email", "type": "hidden"})
+    hidden_username = step_three.find("input", {"name": "username", "type": "hidden"})
+    assert hidden_email["value"] == "staged@example.com"
+    assert hidden_username["value"] == "stageduser"
+    assert step_three.find("input", {"name": "password1", "type": "hidden"})
+    assert step_three.find("input", {"name": "password2", "type": "hidden"})
+
+    response = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "3",
+            "email": hidden_email["value"],
+            "username": hidden_username["value"],
+            "password1": "Longenough1!",
+            "password2": "Longenough1!",
+            "terms_of_use": "on",
+            "captcha": "testpass:0",
+        },
+    )
+
+    assert response.status_code == 302
+    user = User.objects.get()
+    assert user.email == "staged@example.com"
+    assert user.username == "stageduser"
+    assert user.check_password("Longenough1!")
+
+
+@pytest.mark.django_db
+def test_signup_final_step_keeps_its_own_identity(client):
+    client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "first@example.com",
+            "username": "firstuser",
+        },
+    )
+    resp = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "2",
+            "password1": "Longenough1!",
+            "password2": "Longenough1!",
+        },
+    )
+    soup = BeautifulSoup(resp.content, "html.parser")
+    step_three = soup.select_one('[data-step="3"]')
+    hidden_email = step_three.find("input", {"name": "email", "type": "hidden"})
+    hidden_username = step_three.find("input", {"name": "username", "type": "hidden"})
+
+    # Another tab overwrites the identity staged in the shared session.
+    client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "second@example.com",
+            "username": "seconduser",
+        },
+    )
+
+    response = client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "3",
+            "email": hidden_email["value"],
+            "username": hidden_username["value"],
+            "password1": "Longenough1!",
+            "password2": "Longenough1!",
+            "terms_of_use": "on",
+            "captcha": "testpass:0",
+        },
+    )
+
+    assert response.status_code == 302
+    user = User.objects.get()
+    assert user.email == "first@example.com"
+    assert user.username == "firstuser"
+
+
+@pytest.mark.django_db
+def test_signup_footer_keeps_next_after_back(client):
+    client.get(reverse("account_signup") + "?next=/projects/")
+    client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "mail@example.com",
+            "username": "dauser",
+        },
+    )
+
+    resp = client.get(reverse("account_signup") + "?step=2")
+    assert resp.status_code == 200
+    soup = BeautifulSoup(resp.content, "html.parser")
+    footer_links = soup.select(".narrow-wrapper__footer a")
+    assert any("next=%2Fprojects%2F" in a["href"] for a in footer_links)
+
+
+@pytest.mark.django_db
+def test_signup_pipeline_resets_expired_staged_data(client):
+    client.post(
+        reverse("account_signup"),
+        {
+            "signup_step": "1",
+            "email": "expired@example.com",
+            "username": "expireduser",
+        },
+    )
+
+    session = client.session
+    wizard_data = session["signup_wizard"]
+    wizard_data["staged_at"] = 0
+    session["signup_wizard"] = wizard_data
+    session.save()
+
+    resp = client.get(reverse("account_signup") + "?step=2")
+    assert resp.status_code == 200
+    soup = BeautifulSoup(resp.content, "html.parser")
+    assert soup.select_one("#signup-wizard [data-step]")["data-step"] == "1"
 
 
 @pytest.mark.django_db

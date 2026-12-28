@@ -222,7 +222,11 @@ class NotifyUserOnSearchProfileMatch(Email):
     template_name = "meinberlin_notifications/emails/notify_new_search_profile_project"
 
     def get_receivers(self):
+        from meinberlin.apps.kiezradar.services import email_notifications_disabled
+
         profile = self.object
+        if email_notifications_disabled(profile.creator):
+            return []
         return [profile.creator]
 
     def get_context(self):

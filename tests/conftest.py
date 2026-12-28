@@ -6,6 +6,7 @@ from celery import Celery
 from django.contrib.gis.geos import Point
 from django.core.cache import cache
 from django.urls import reverse
+from faker import Faker
 from pytest_factoryboy import register
 from rest_framework.test import APIClient
 
@@ -33,9 +34,30 @@ def _create_unique_group(cls, model_class, *args, **kwargs):
 
 a4_factories.GroupFactory._create = classmethod(_create_unique_group)
 
+# The alias models limit title to 25 characters, which PostgreSQL enforces but
+# SQLite does not. Faker("name") regularly exceeds that limit, so use a short
+# deterministic value instead.
+a4_category_factories.CategoryAliasFactory.title = factory.Sequence(
+    lambda n: f"Category alias {n % 1000}"
+)
+a4_label_factories.LabelAliasFactory.title = factory.Sequence(
+    lambda n: f"Label alias {n % 1000}"
+)
+
 
 def pytest_configure(config):
     Celery(task_always_eager=True)
+    Faker.seed(0)
+
+
+def pytest_collection_modifyitems(config, items):
+    # Do not run browser e2e tests by default. Run them explicitly with
+    # `py.test -m e2e` (which sets config.option.markexpr).
+    if config.option.markexpr:
+        return
+    for item in items:
+        if "e2e" in item.keywords:
+            item.add_marker(pytest.mark.skip(reason="e2e: run with `py.test -m e2e`"))
 
 
 register(factories.UserFactory)

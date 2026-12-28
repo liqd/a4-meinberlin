@@ -115,12 +115,11 @@ function setupBanner (banner) {
     }
   })
 
-  if (banner.dataset.initialTrigger === 'true') {
+  if (banner.dataset.autoFollow === 'true') {
+    followProject(banner)
+  } else if (banner.dataset.initialTrigger === 'true') {
     setHeadline(banner, banner.dataset.initialType)
     claim(banner)
-  } else if (!banner.hidden) {
-    // Server-rendered confirmation after login/registration.
-    banner.dataset.shown = 'true'
   }
 }
 

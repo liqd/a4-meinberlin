@@ -123,9 +123,21 @@ def test_anonymous_session_limit_expires_after_thirty_days(client, project_facto
 
 
 @pytest.mark.django_db
-def test_follow_marker_follows_project_and_shows_confirmation(
-    client, project_factory, user
-):
+def test_follow_marker_get_does_not_follow(client, project_factory, user):
+    project = project_factory(access=Access.PUBLIC, is_draft=False)
+    client.force_login(user)
+    url = reverse("project-detail", kwargs={"slug": project.slug})
+
+    response = client.get(url, {"follow": project.slug})
+
+    assert response.status_code == 302
+    assert not Follow.objects.filter(
+        project=project, creator=user, enabled=True
+    ).exists()
+
+
+@pytest.mark.django_db
+def test_follow_marker_sets_pending_follow_for_banner(client, project_factory, user):
     project = project_factory(access=Access.PUBLIC, is_draft=False)
     client.force_login(user)
     url = reverse("project-detail", kwargs={"slug": project.slug})
@@ -134,13 +146,18 @@ def test_follow_marker_follows_project_and_shows_confirmation(
 
     assert response.status_code == 302
     assert response.url == url
-    assert Follow.objects.filter(project=project, creator=user, enabled=True).exists()
+    assert (
+        client.session.get(
+            follow_suggestions.FOLLOW_SUGGESTION_CONFIRMATION_SESSION_KEY
+        )
+        == project.pk
+    )
 
-    response = client.get(response.url)
+    response = client.get(url)
 
     content = response.content.decode()
     assert "data-follow-suggestion" in content
-    assert 'data-follow-suggestion-state="confirmation-auth"' in content
+    assert 'data-auto-follow="true"' in content
     assert 'class="alert__headline"' in content
     assert gettext("You now are following the project") in content
     body = gettext(
@@ -149,6 +166,35 @@ def test_follow_marker_follows_project_and_shows_confirmation(
         'href="%(notification_settings_url)s">notification settings</a>.'
     ) % {"notification_settings_url": reverse("notification_settings")}
     assert body in content
+    assert (
+        follow_suggestions.FOLLOW_SUGGESTION_CONFIRMATION_SESSION_KEY
+        not in client.session
+    )
+
+
+@pytest.mark.django_db
+def test_pending_follow_survives_unrelated_authenticated_requests(
+    client, project_factory, user
+):
+    project = project_factory(access=Access.PUBLIC, is_draft=False)
+    client.force_login(user)
+    url = reverse("project-detail", kwargs={"slug": project.slug})
+    client.get(url, {"follow": project.slug})
+
+    # An unrelated authenticated request must not consume the pending marker.
+    response = client.get(reverse("javascript-catalog"))
+
+    assert response.status_code == 200
+    assert (
+        client.session.get(
+            follow_suggestions.FOLLOW_SUGGESTION_CONFIRMATION_SESSION_KEY
+        )
+        == project.pk
+    )
+
+    response = client.get(url)
+
+    assert 'data-auto-follow="true"' in response.content.decode()
 
 
 @pytest.mark.django_db

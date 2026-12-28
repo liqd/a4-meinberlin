@@ -15,11 +15,16 @@ def follow_suggestion(context, project):
         return {"render": False}
 
     confirmed_project = getattr(request, "follow_suggestion_confirmed_project", None)
-    confirmation_auth = confirmed_project == project.pk
+    auto_follow = confirmed_project == project.pk
 
     initial_type = None
-    if confirmation_auth:
+    if auto_follow:
         initial_trigger = False
+        # Consume the marker now that the matching project banner renders.
+        request.session.pop(
+            follow_suggestions.FOLLOW_SUGGESTION_CONFIRMATION_SESSION_KEY, None
+        )
+        request.follow_suggestion_confirmed_project = None
     else:
         initial_type = follow_suggestions.pop_trigger(request, project)
         initial_trigger = initial_type is not None
@@ -40,7 +45,7 @@ def follow_suggestion(context, project):
         "request": request,
         "project": project,
         "guest": guest,
-        "confirmation_auth": confirmation_auth,
+        "auto_follow": auto_follow,
         "initial_trigger": initial_trigger,
         "initial_type": initial_type or "",
         "claim_url": reverse("follow_suggestion_claim", kwargs={"slug": project.slug}),

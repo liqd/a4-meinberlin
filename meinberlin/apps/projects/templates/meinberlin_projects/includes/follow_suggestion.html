@@ -6,15 +6,15 @@
      data-follow-url="{{ follow_url }}"
      data-initial-trigger="{{ initial_trigger|yesno:'true,false' }}"
      data-initial-type="{{ initial_type }}"
-     {% if not confirmation_auth %}hidden{% endif %}>
+     data-auto-follow="{{ auto_follow|yesno:'true,false' }}"
+     hidden>
     {# Makes sure the CSRF cookie exists before the banner talks to the API. #}
     <div hidden aria-hidden="true">{% csrf_token %}</div>
     <div class="alert follow-suggestion__alert"
          data-follow-suggestion-state="initial"
          role="status"
          aria-live="polite"
-         aria-atomic="true"
-         {% if confirmation_auth %}hidden{% endif %}>
+         aria-atomic="true">
         <div class="alert__content">
             <p class="alert__headline"
                data-follow-suggestion-headline
@@ -60,28 +60,6 @@
          aria-live="polite"
          aria-atomic="true"
          hidden>
-        <div class="alert__content">
-            <p class="alert__headline">
-                {% translate "You now are following the project" %}
-            </p>
-            <p class="alert__text">
-                {% blocktranslate %}From now on, we'll keep you informed about all changes. Please make sure that email notifications are enabled in your <a href="{{ notification_settings_url }}">notification settings</a>.{% endblocktranslate %}
-            </p>
-            <button type="button"
-                    class="alert__close follow-suggestion__close"
-                    data-follow-suggestion-close
-                    aria-label="{% translate 'Close notice' %}">
-                <i class="fa fa-times" aria-hidden="true"></i>
-            </button>
-        </div>
-    </div>
-
-    <div class="alert alert--success follow-suggestion__alert"
-         data-follow-suggestion-state="confirmation-auth"
-         role="status"
-         aria-live="polite"
-         aria-atomic="true"
-         {% if not confirmation_auth %}hidden{% endif %}>
         <div class="alert__content">
             <p class="alert__headline">
                 {% translate "You now are following the project" %}

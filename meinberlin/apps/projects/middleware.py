@@ -1,6 +1,5 @@
 from django.shortcuts import redirect
 
-from adhocracy4.follows.models import Follow
 from adhocracy4.projects.models import Project
 
 from . import follow_suggestions
@@ -10,8 +9,9 @@ class FollowSuggestionMiddleware:
     """Handle the follow marker used by the guest follow suggestion.
 
     Guest visitors are sent to registration/login with ``?follow=<project>`` in
-    the return URL. Once they are a regular user, the project is followed and
-    the confirmation banner is shown on the returned page.
+    the return URL. Once they are a regular user, the request is remembered in
+    the session and the banner follows the project through the CSRF-protected
+    follows API. ``GET`` requests never change the follow state themselves.
     """
 
     def __init__(self, get_response):
@@ -28,11 +28,6 @@ class FollowSuggestionMiddleware:
         ):
             project = Project.objects.filter(slug=follow_slug).first()
             if project:
-                Follow.objects.update_or_create(
-                    project=project,
-                    creator=request.user,
-                    defaults={"enabled": True},
-                )
                 request.session[
                     follow_suggestions.FOLLOW_SUGGESTION_CONFIRMATION_SESSION_KEY
                 ] = project.pk
@@ -45,9 +40,8 @@ class FollowSuggestionMiddleware:
                 return redirect(url)
 
         if request.user.is_authenticated:
-            request.follow_suggestion_confirmed_project = request.session.pop(
-                follow_suggestions.FOLLOW_SUGGESTION_CONFIRMATION_SESSION_KEY,
-                None,
+            request.follow_suggestion_confirmed_project = request.session.get(
+                follow_suggestions.FOLLOW_SUGGESTION_CONFIRMATION_SESSION_KEY
             )
         else:
             request.session.pop(

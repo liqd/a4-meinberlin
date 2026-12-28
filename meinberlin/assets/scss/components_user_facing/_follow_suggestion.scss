@@ -65,6 +65,10 @@
             align-items: stretch;
         }
 
+        .alert__text {
+            flex: 1 1 auto;
+        }
+
         .follow-suggestion__actions {
             width: 100%;
         }

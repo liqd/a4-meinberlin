@@ -28,7 +28,7 @@ dependencies = [
     # Inherited a4-core requirements
     "celery[redis]==5.7.0",
     "kombu==5.7.0",
-    "granian==2.8.10",
+    "granian==3.0.0",
     "django-allauth==65.23.2",
     "django-autoslug==1.9.9",
     "django-ckeditor-5",

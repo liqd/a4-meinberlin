@@ -271,6 +271,17 @@ msgstr "Click to view rest of comment text."
 msgid "Click to hide expanded text."
 msgstr "Click to hide expanded text."
 
+#: adhocracy4/comments_async/static/comments_async/comment_legacy.jsx:34
+msgid "hide replies"
+msgstr "hide replies"
+
+#: adhocracy4/comments_async/static/comments_async/comment_legacy.jsx:46
+#, javascript-format
+msgid "1 reply"
+msgid_plural "%s replies"
+msgstr[0] "1 reply"
+msgstr[1] "%s replies"
+
 #: adhocracy4/comments_async/static/comments_async/comment.jsx:42
 msgid "Hide 1 reply"
 msgstr "Hide 1 reply"
@@ -365,6 +376,10 @@ msgid "entry found for "
 msgid_plural "entries found for "
 msgstr[0] "entry found for "
 msgstr[1] "entries found for "
+
+#: adhocracy4/comments_async/static/comments_async/comment_form_legacy.jsx:11
+msgid "Join the discussion"
+msgstr "Join the discussion"
 
 #: adhocracy4/comments_async/static/comments_async/comment_form.jsx:11
 msgid "Your comment"

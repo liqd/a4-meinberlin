@@ -8,8 +8,8 @@ conflicts = [[
 
 [[package]]
 name = "adhocracy4"
-version = "2612.1"
-source = { git = "https://github.com/liqd/adhocracy4.git?rev=aa02caeb90119067782efafcafbb0621c716110e#aa02caeb90119067782efafcafbb0621c716110e" }
+version = "2612.2.dev1+g1c0574d8b"
+source = { git = "https://github.com/liqd/adhocracy4.git?rev=1c0574d8b5aca82914cae5bdd7cafd5e98ec77fc#1c0574d8b5aca82914cae5bdd7cafd5e98ec77fc" }
 dependencies = [
     { name = "beautifulsoup4" },
     { name = "bleach", extra = ["css"] },
@@ -1767,7 +1767,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "adhocracy4", git = "https://github.com/liqd/adhocracy4.git?rev=aa02caeb90119067782efafcafbb0621c716110e" },
+    { name = "adhocracy4", git = "https://github.com/liqd/adhocracy4.git?rev=1c0574d8b5aca82914cae5bdd7cafd5e98ec77fc" },
     { name = "beautifulsoup4", specifier = ">=4.13.3" },
     { name = "brotli", specifier = "==1.2.1" },
     { name = "celery", extras = ["redis"], specifier = "==5.7.0" },

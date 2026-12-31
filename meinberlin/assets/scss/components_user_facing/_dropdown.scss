@@ -88,6 +88,13 @@
 }
 
 // a4-comments dropdown - bootstrap overwrites
+.a4-comments__widget:not(.a4-comments__widget--compact)
+.a4-comments__dropdown .dropdown-toggle {
+    // legacy comment layout (pre adhocracy4 #1907)
+    position: absolute;
+    top: -40px;
+}
+
 .a4-comments__dropdown {
     .dropdown-menu {
         --bs-dropdown-min-width: 0; // Bootstrap custom property overwrite

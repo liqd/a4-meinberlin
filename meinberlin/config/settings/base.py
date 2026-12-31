@@ -333,8 +333,12 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 LOGIN_URL = "account_login"
 LOGIN_REDIRECT_URL = "/"
 
-# Comments: the meinBerlin design has no placeholder inside the textarea.
-# adhocracy4 defaults to the shared "Share your thoughts" placeholder.
+# Comments: the compact comment layout from adhocracy4 #1907 is opt-in for
+# meinBerlin. When False, the pre-#1907 comment markup and behaviour are used.
+A4_COMMENTS_COMPACT_LAYOUT = False
+
+# Only applies to the compact layout: the meinBerlin design has no placeholder
+# inside the textarea. adhocracy4 defaults to "Share your thoughts".
 A4_COMMENTS_SHOW_PLACEHOLDER = False
 
 # Guest users (django-guest-user)

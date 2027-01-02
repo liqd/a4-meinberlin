@@ -108,6 +108,7 @@ def create_insight(project: Project) -> ProjectInsight:
             unregistered_participants = unregistered_participants.union(content_ids)
 
     insight.unregistered_participants = len(unregistered_participants)
+    insight.save(update_fields=["unregistered_participants"])
     return insight
 
 

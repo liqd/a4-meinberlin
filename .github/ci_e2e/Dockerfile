@@ -1,4 +1,4 @@
-ARG PLAYWRIGHT_IMAGE=mcr.microsoft.com/playwright/python:v1.62.0-noble
+ARG PLAYWRIGHT_IMAGE=mcr.microsoft.com/playwright/python:v1.66.1-noble
 
 FROM ghcr.io/astral-sh/uv:0.14.0 AS uv
 FROM node:26-bookworm-slim AS node

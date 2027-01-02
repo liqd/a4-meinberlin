@@ -31,7 +31,7 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.30.1
+          version: 12.31.0
 
       - name: Cache pnpm store
         uses: actions/cache@v6
@@ -156,7 +156,7 @@ jobs:
     # the playwright pin in pyproject.toml must match this tag (see
     # scripts/check-ci-playwright-sync.sh).
     container:
-      image: mcr.microsoft.com/playwright/python:v1.62.0-noble
+      image: mcr.microsoft.com/playwright/python:v1.66.1-noble
     steps:
       - uses: actions/checkout@v7
       - name: Install System Dependencies
@@ -180,7 +180,7 @@ jobs:
       - name: Set up pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 12.30.1
+          version: 12.31.0
       - name: Cache pnpm store
         uses: actions/cache@v6
         with:
